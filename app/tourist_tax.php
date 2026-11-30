@@ -32,12 +32,20 @@ function rmt_tt_cities(): array {
         'berlin' => ['name' => 'Berlin', 'cur' => 'EUR', 'dest' => 'berlin-germany', 'note' => 'berlin-city-tax-2026',
             'rate' => '7.5% of the room price', 'tiers' => $one(['pct' => 7.5]),
             'tip' => 'Worked out on the net room price. Business stays pay it too.'],
+        'boston' => ['name' => 'Boston', 'cur' => 'USD', 'dest' => 'boston-usa', 'note' => 'boston-hotel-tax-2026',
+            'rate' => '14.95% of the room price', 'tiers' => $one(['pct' => 14.95]),
+            'tip' => 'The 5.7% Massachusetts room occupancy excise, the 6.5% Boston local option and the 2.75% convention center financing fee.'],
         'budapest' => ['name' => 'Budapest', 'cur' => 'HUF', 'dest' => 'budapest-hungary', 'note' => 'budapest-tourism-tax-2026',
             'rate' => '4% of the room price in the centre', 'tiers' => $one(['pct' => 4.0]),
             'tip' => 'Worked out on the gross room price. District XVI charges a flat 400 forints per person per night instead.'],
         'buenos-aires' => ['name' => 'Buenos Aires', 'cur' => 'USD', 'dest' => 'buenos-aires-argentina', 'note' => 'buenos-aires-tourist-tax-2026',
             'rate' => '1.50 dollars per person per night', 'tiers' => $one(['pp' => 1.5]),
             'tip' => 'For foreign visitors over 12.'],
+        'chicago' => ['name' => 'Chicago', 'cur' => 'USD', 'dest' => 'chicago-usa', 'note' => 'chicago-hotel-tax-2026',
+            'rate' => 'about 17.4% to 18.9% of the room price', 'tiers' => [
+                'std' => ['label' => 'Most hotels', 'pct' => 17.4],
+                'tid' => ['label' => 'Downtown hotel with 100 rooms or more', 'pct' => 18.9]],
+            'tip' => 'Six state, city, county and authority taxes, about 17.4% in all. Since 1 May 2026 big downtown hotels add a 1.5% district charge.'],
         'dubrovnik' => ['name' => 'Dubrovnik', 'cur' => 'EUR', 'dest' => 'dubrovnik-croatia', 'note' => 'dubrovnik-tourist-tax-2026',
             'rate' => '1.85 to 2.65 euros per person per night', 'tiers' => [
                 'high' => ['label' => '1 April to 30 September', 'pp' => 2.65],
@@ -48,6 +56,9 @@ function rmt_tt_cities(): array {
             'tip' => 'Worked out on the accommodation cost before VAT, for bookings made on or after 1 October 2025. Meals and parking are not included.'],
         'hong-kong' => ['name' => 'Hong Kong', 'cur' => 'HKD', 'dest' => 'hong-kong', 'note' => 'hong-kong-hotel-accommodation-tax-2026',
             'rate' => '3% of the room price', 'tiers' => $one(['pct' => 3.0]), 'tip' => ''],
+        'honolulu' => ['name' => 'Honolulu', 'cur' => 'USD', 'dest' => 'honolulu-usa', 'note' => 'honolulu-hotel-tax-2026',
+            'rate' => '18.712% of the room price', 'tiers' => $one(['pct' => 18.712]),
+            'tip' => 'The 11% Hawaii accommodations tax (green fee included), the 3% Oahu county tax and 4.712% general excise pass on. Resort fees are usually taxed too.'],
         'istanbul' => ['name' => 'Istanbul', 'cur' => 'TRY', 'dest' => 'istanbul-turkiye', 'note' => 'istanbul-accommodation-tax-2026',
             'rate' => '1% of the room price', 'tiers' => $one(['pct' => 1.0]),
             'tip' => 'This rate runs until 31 December 2026.'],
@@ -62,6 +73,11 @@ function rmt_tt_cities(): array {
         'lisbon' => ['name' => 'Lisbon', 'cur' => 'EUR', 'dest' => 'lisbon-portugal', 'note' => 'lisbon-tourist-tax-2026',
             'rate' => '4 euros per person per night, first 7 nights', 'cap' => 7, 'tiers' => $one(['pp' => 4.0]),
             'tip' => 'Guests aged 13 and over.'],
+        'los-angeles' => ['name' => 'Los Angeles', 'cur' => 'USD', 'dest' => 'los-angeles-usa', 'note' => 'los-angeles-hotel-tax-2026',
+            'rate' => '14% to 16% of the room price', 'tiers' => [
+                'small' => ['label' => 'Hotel under 50 rooms', 'pct' => 14.0],
+                'large' => ['label' => 'Hotel with 50 rooms or more', 'pct' => 16.0]],
+            'tip' => 'City of Los Angeles 14% transient occupancy tax; hotels with 50 or more rooms add a 2% Tourism Marketing District assessment.'],
         'maldives' => ['name' => 'Maldives', 'cur' => 'USD', 'dest' => 'maldives', 'note' => 'maldives-green-tax-2026',
             'rate' => '6 to 12 dollars per person per night', 'tiers' => [
                 'resort' => ['label' => 'Resort', 'pp' => 12.0],
@@ -72,6 +88,9 @@ function rmt_tt_cities(): array {
                 'hotel' => ['label' => 'Hotel', 'pct' => 3.5],
                 'platform' => ['label' => 'Apartment or house paid through a platform', 'pct' => 5.0]],
             'tip' => ''],
+        'miami' => ['name' => 'Miami', 'cur' => 'USD', 'dest' => 'miami-usa', 'note' => 'miami-hotel-tax-2026',
+            'rate' => '13% of the room price', 'tiers' => $one(['pct' => 13.0]),
+            'tip' => 'City of Miami and most of Miami-Dade County. Miami Beach, Bal Harbour and Surfside follow different rules.'],
         'milan' => ['name' => 'Milan', 'cur' => 'EUR', 'dest' => 'milan-italy', 'note' => 'milan-tourist-tax-2026',
             'rate' => '3 to 12 euros per person per night', 'tiers' => [
                 '5' => ['label' => 'Five star hotel', 'pp' => 12.0],
@@ -93,6 +112,12 @@ function rmt_tt_cities(): array {
                 'other' => ['label' => 'Other accommodation', 'pp' => 5.5],
                 'rental' => ['label' => 'Short term rental', 'pp' => 6.0]],
             'tip' => ''],
+        'new-orleans' => ['name' => 'New Orleans', 'cur' => 'USD', 'dest' => 'new-orleans-usa', 'note' => 'new-orleans-hotel-tax-2026',
+            'rate' => '15% or 17% of the room price plus 0.50 or 1 dollar per room per night', 'tiers' => [
+                'mid' => ['label' => 'Hotel with 10 to 299 rooms', 'pct' => 15.0, 'room' => 0.5],
+                'big' => ['label' => 'Hotel with 300 rooms or more', 'pct' => 15.0, 'room' => 1.0],
+                'small' => ['label' => 'Guest house with 9 rooms or fewer', 'pct' => 17.0, 'room' => 0.5]],
+            'tip' => 'The flat Hotel Occupancy Privilege Tax is per room, so a couple sharing pays it once.'],
         'new-york' => ['name' => 'New York City', 'cur' => 'USD', 'dest' => 'new-york-city-usa', 'note' => 'new-york-city-hotel-tax-2026',
             'rate' => '5.875% plus 3.50 dollars per room per night', 'tiers' => $one(['pct' => 5.875, 'room' => 3.5]),
             'tip' => 'City occupancy tax, the 2 dollar flat charge and the 1.50 dollar state unit fee, for rooms of 40 dollars or more. State and city sales tax come on top.'],
@@ -140,6 +165,9 @@ function rmt_tt_cities(): array {
         'vienna' => ['name' => 'Vienna', 'cur' => 'EUR', 'dest' => 'vienna-austria', 'note' => 'vienna-ortstaxe-2026',
             'rate' => '5% of the room price', 'tiers' => $one(['pct' => 5.0]),
             'tip' => 'Worked out on the net accommodation charge, from 1 July 2026. A rise to 8% is scheduled for 1 July 2027.'],
+        'washington-dc' => ['name' => 'Washington DC', 'cur' => 'USD', 'dest' => 'washington-dc-usa', 'note' => 'washington-dc-hotel-tax-2026',
+            'rate' => '15.95% of the room price', 'tiers' => $one(['pct' => 15.95]),
+            'tip' => 'Transient lodging tax, kept at 15.95% through 30 September 2027 by the Hotel Surtax Amendment Act of 2025.'],
     ];
     return $c;
 }

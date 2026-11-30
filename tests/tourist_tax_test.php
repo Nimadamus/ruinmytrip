@@ -18,6 +18,10 @@ $cases = [
     ['kyoto', '', 1, 1, 1, 5999, 200.0], ['lisbon', '', 10, 2, 1, 0, 56.0], ['porto', '', 9, 1, 1, 0, 21.0],
     ['edinburgh', '', 7, 1, 1, 100, 25.0], ['reykjavik', '', 2, 3, 2, 0, 3200.0],
     // Barcelona taxes at most 7 nights per person (ATC, base imposable, checked 2026-11-07).
+    // US notes' worked examples (2026-11-30).
+    ['new-orleans', 'mid', 4, 2, 1, 220, 134.0], ['new-orleans', 'small', 4, 2, 1, 220, 151.60],
+    ['honolulu', '', 1, 2, 1, 350, 65.49], ['miami', '', 5, 2, 1, 250, 162.50],
+    ['chicago', 'tid', 4, 2, 1, 250, 189.0], ['chicago', 'std', 1, 2, 1, 250, 43.50],
     ['barcelona', '4', 3, 2, 1, 0, 50.40], ['barcelona', '4', 10, 2, 1, 0, 117.60], ['barcelona', '5', 8, 1, 1, 0, 84.0],
 ];
 foreach ($cases as [$k, $t, $n, $p, $r, $price, $want]) {
@@ -35,7 +39,7 @@ if (preg_match('/[\x{2013}\x{2014}]/u', $copy)) { echo "FAIL dash in copy\n"; $f
 if (rmt_tt_money(1234.5, 'EUR') !== '€1,234.50' || rmt_tt_money(7200, 'HUF') !== '7,200 HUF') { echo "FAIL money\n"; $fail++; }
 if (rmt_tt_key_for_dest('paris-france') !== 'paris' || rmt_tt_key_for_dest('nowhere') !== null) { echo "FAIL dest key\n"; $fail++; }
 $nb = array_column(rmt_tt_neighbours('vienna', 2), 'name');
-if ($nb !== ['Amsterdam', 'Barcelona']) { echo "FAIL neighbours wrap\n"; $fail++; }
+if ($nb !== ['Washington DC', 'Amsterdam']) { echo "FAIL neighbours wrap\n"; $fail++; }
 // Same trip table (2026-11-09): euro cities only, highest first, 2027 only where a change is stated.
 $cmp = rmt_tt_compare();
 $byKey = array_column($cmp, null, 'key');
