@@ -236,7 +236,7 @@ function rmt_p1_preview(array $warnings): ?array {
 function rmt_p1_top_cities(int $limit = 6): array {
     $slugs = array_keys(rmt_city_scams_all());
     if (function_exists('rmt_byb_all')) $slugs = array_merge($slugs, array_keys(rmt_byb_all()));
-    foreach (rmt_tt_cities() as $c) $slugs[] = (string) $c['dest'];
+    foreach (rmt_tt_cities() as $c) if ((string) $c['dest'] !== '') $slugs[] = (string) $c['dest'];
     $slugs = array_values(array_unique($slugs));
     if (!$slugs) return [];
     $rows = q_all('SELECT slug, name, country, hero_url FROM destinations WHERE hero_url IS NOT NULL AND hero_url <> \'\' AND slug IN ('

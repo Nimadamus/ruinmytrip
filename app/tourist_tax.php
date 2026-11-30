@@ -23,6 +23,9 @@ function rmt_tt_cities(): array {
         'amsterdam' => ['name' => 'Amsterdam', 'cur' => 'EUR', 'dest' => 'amsterdam-netherlands', 'note' => 'amsterdam-tourist-tax-2026',
             'rate' => '12.5% of the room price', 'tiers' => $one(['pct' => 12.5]),
             'tip' => 'Worked out on the room price without VAT. Accommodation VAT in the Netherlands is 21% from 1 January 2026 (campsites stay at 9%), on top of this.'],
+        'austin' => ['name' => 'Austin', 'cur' => 'USD', 'dest' => '', 'note' => 'austin-hotel-tax-2026',
+            'rate' => '17% of the room price', 'tiers' => $one(['pct' => 17.0]),
+            'tip' => '6% Texas state tax plus 11% City of Austin tax. Hotels outside the city limits apply their own city rate.'],
         'barcelona' => ['name' => 'Barcelona', 'cur' => 'EUR', 'dest' => 'barcelona-spain', 'note' => 'barcelona-tourist-tax-2026',
             'rate' => '8.40 to 12 euros per person per night, first 7 nights', 'cap' => 7, 'tiers' => [
                 '5' => ['label' => 'Five star hotel', 'pp' => 12.0],
@@ -51,6 +54,11 @@ function rmt_tt_cities(): array {
                 'high' => ['label' => '1 April to 30 September', 'pp' => 2.65],
                 'low' => ['label' => '1 October to 31 March', 'pp' => 1.85]],
             'tip' => ''],
+        'denver' => ['name' => 'Denver', 'cur' => 'USD', 'dest' => '', 'note' => 'denver-hotel-tax-2026',
+            'rate' => '14.75% or 15.75% of the room price', 'tiers' => [
+                'small' => ['label' => 'Hotel under 50 rooms', 'pct' => 14.75],
+                'large' => ['label' => 'Hotel with 50 rooms or more', 'pct' => 15.75]],
+            'tip' => 'Stays of 30 consecutive days or more are generally not charged the city tax.'],
         'edinburgh' => ['name' => 'Edinburgh', 'cur' => 'GBP', 'dest' => 'edinburgh-scotland', 'note' => 'edinburgh-visitor-levy-2026',
             'rate' => '5% of the room price, first 5 nights', 'cap' => 5, 'tiers' => $one(['pct' => 5.0]),
             'tip' => 'Worked out on the accommodation cost before VAT, for bookings made on or after 1 October 2025. Meals and parking are not included.'],
@@ -112,6 +120,9 @@ function rmt_tt_cities(): array {
                 'other' => ['label' => 'Other accommodation', 'pp' => 5.5],
                 'rental' => ['label' => 'Short term rental', 'pp' => 6.0]],
             'tip' => ''],
+        'nashville' => ['name' => 'Nashville', 'cur' => 'USD', 'dest' => '', 'note' => 'nashville-hotel-tax-2026',
+            'rate' => '16.75% of the room price plus 2.50 dollars per room per night', 'tiers' => $one(['pct' => 16.75, 'room' => 2.5]),
+            'tip' => 'Hotels outside Davidson County follow their own county and city rates.'],
         'new-orleans' => ['name' => 'New Orleans', 'cur' => 'USD', 'dest' => 'new-orleans-usa', 'note' => 'new-orleans-hotel-tax-2026',
             'rate' => '15% or 17% of the room price plus 0.50 or 1 dollar per room per night', 'tiers' => [
                 'mid' => ['label' => 'Hotel with 10 to 299 rooms', 'pct' => 15.0, 'room' => 0.5],
@@ -128,6 +139,9 @@ function rmt_tt_cities(): array {
                 '4' => ['label' => 'Four star hotel', 'pp' => 3.48],
                 '3' => ['label' => 'Three star hotel', 'pp' => 2.28]],
             'tip' => 'Count adults only: guests under 18 do not pay. Unrated stays pay 6.70% of the price per person per night, up to 6.43 euros, and are not worked out here.'],
+        'orlando' => ['name' => 'Orlando', 'cur' => 'USD', 'dest' => '', 'note' => 'orlando-hotel-tax-2026',
+            'rate' => '12.5% of the room price', 'tiers' => $one(['pct' => 12.5]),
+            'tip' => 'Orange County rates. Hotels sold as Orlando but in Osceola County set their own tourist tax, so check the address.'],
         'osaka' => ['name' => 'Osaka', 'cur' => 'JPY', 'dest' => 'osaka-japan', 'note' => 'osaka-accommodation-tax-2026',
             'rate' => '0 to 500 yen per person per night', 'tiers' => $one(['bands' => [[0, 0], [5000, 200], [15000, 400], [20000, 500]]]),
             'tip' => 'Charged separately from the room and paid at the property, even on prepaid bookings.'],
@@ -138,6 +152,9 @@ function rmt_tt_cities(): array {
                 '4' => ['label' => 'Four star hotel', 'pp' => 8.45],
                 '3' => ['label' => 'Three star hotel', 'pp' => 5.53]],
             'tip' => 'Count adults only. Unrated stays pay a percentage of the price per person and are not worked out here.'],
+        'philadelphia' => ['name' => 'Philadelphia', 'cur' => 'USD', 'dest' => '', 'note' => 'philadelphia-hotel-tax-2026',
+            'rate' => '15.5% of the room price', 'tiers' => $one(['pct' => 15.5]),
+            'tip' => 'Some larger hotels also pass on a small improvement district levy, not counted here.'],
         'porto' => ['name' => 'Porto', 'cur' => 'EUR', 'dest' => 'porto-portugal', 'note' => 'porto-tourist-tax-2026',
             'rate' => '3 euros per person per night, first 7 nights', 'cap' => 7, 'tiers' => $one(['pp' => 3.0]),
             'tip' => 'Guests aged 12 or under do not pay.'],
@@ -156,9 +173,21 @@ function rmt_tt_cities(): array {
                 'rental' => ['label' => 'B&B or short let', 'pp' => 6.0],
                 'hostel' => ['label' => 'Hostel', 'pp' => 3.5]],
             'tip' => 'Count only guests aged 10 and over: children under 10 do not pay. Youth hostel stays are exempt. Campsites pay 3 euros for the first 5 nights and are not worked out here.'],
+        'san-diego' => ['name' => 'San Diego', 'cur' => 'USD', 'dest' => '', 'note' => 'san-diego-hotel-tax-2026',
+            'rate' => '11.75% to 15.75% of the room price, by zone and hotel size', 'tiers' => [
+                'z1' => ['label' => 'Zone nearest the Convention Center, under 70 rooms', 'pct' => 13.75],
+                'z1l' => ['label' => 'Zone nearest the Convention Center, 70 rooms or more', 'pct' => 15.75],
+                'z2' => ['label' => 'Middle zone, under 70 rooms', 'pct' => 12.75],
+                'z2l' => ['label' => 'Middle zone, 70 rooms or more', 'pct' => 14.75],
+                'z3' => ['label' => 'Outer zone, under 70 rooms', 'pct' => 11.75],
+                'z3l' => ['label' => 'Outer zone, 70 rooms or more', 'pct' => 13.75]],
+            'tip' => 'Larger hotels add a 2% district assessment, counted in the 70 rooms or more options. The city tax zone map sets the zone.'],
         'san-francisco' => ['name' => 'San Francisco', 'cur' => 'USD', 'dest' => 'san-francisco-usa', 'note' => 'san-francisco-hotel-tax-2026',
             'rate' => '14% of the room price', 'tiers' => $one(['pct' => 14.0]),
             'tip' => 'Hotels also pass on a Tourism Improvement District assessment of 2% to 2.25%, not counted here.'],
+        'seattle' => ['name' => 'Seattle', 'cur' => 'USD', 'dest' => '', 'note' => 'seattle-hotel-tax-2026',
+            'rate' => '15.7% of the room price', 'tiers' => $one(['pct' => 15.7]),
+            'tip' => 'Washington State rate table for Seattle lodging, 1 October to 31 December 2026.'],
         'tokyo' => ['name' => 'Tokyo', 'cur' => 'JPY', 'dest' => 'tokyo-japan', 'note' => 'tokyo-accommodation-tax-2026',
             'rate' => '0 to 200 yen per person per night', 'tiers' => $one(['bands' => [[0, 0], [10000, 100], [15000, 200]]]),
             'tip' => 'The rules change from 1 April 2027.'],
@@ -173,6 +202,7 @@ function rmt_tt_cities(): array {
 }
 
 function rmt_tt_key_for_dest(string $dest): ?string {
+    if ($dest === '') return null;   // cities with a note but no destination page yet
     foreach (rmt_tt_cities() as $k => $c) {
         if ($c['dest'] === $dest) return (string) $k;
     }

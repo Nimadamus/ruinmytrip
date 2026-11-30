@@ -59,7 +59,7 @@
   <?php $ttCity = null; foreach (rmt_tt_cities() as $ttK => $ttC) { if ($ttC['note'] === ($p['slug'] ?? '')) { $ttCity = $ttK; break; } }
   if ($ttCity !== null || ($p['slug'] ?? '') === 'tourist-taxes-2026'): ?>
     <?php $calcHref = url('tourist-tax-calculator' . ($ttCity !== null ? '?city=' . $ttCity : '')); ?>
-    <?php if ($ttCity !== null) { $tsTopics = rmt_story_topics_for_dest((string) rmt_tt_cities()[$ttCity]['dest']); $tsCity = (string) rmt_tt_cities()[$ttCity]['name']; include __DIR__ . '/_traveler_stories.php'; } ?>
+    <?php if ($ttCity !== null) { $tsDest = (string) rmt_tt_cities()[$ttCity]['dest']; $tsTopics = $tsDest !== '' ? rmt_story_topics_for_dest($tsDest) : ['tax:' . $ttCity]; $tsCity = (string) rmt_tt_cities()[$ttCity]['name']; include __DIR__ . '/_traveler_stories.php'; } ?>
     <?php if ($util && $ttCity !== null):
           $byg = ['topic' => 'tax', 'city' => (string) $ttCity, 'name' => (string) (rmt_tt_cities()[$ttCity]['name'] ?? ''),
                   'source' => 'tax_note', 'return' => '/blog/' . (string) $p['slug'] . '#byg'];
@@ -73,7 +73,7 @@
       <p class="muted" style="margin:14px 0 0">Tourist tax in other cities:
         <?php foreach (rmt_tt_neighbours($ttCity, 6) as $i => $ttN): ?><?= $i ? ', ' : ' ' ?><a href="<?= e(url('blog/' . $ttN['note'])) ?>"><?= e($ttN['name']) ?></a><?php endforeach; ?>.</p>
     <?php endif; ?>
-    <?php if ($ttCity !== null): $ttDest = (string) rmt_tt_cities()[$ttCity]['dest']; $ttByb = rmt_byb($ttDest); ?>
+    <?php if ($ttCity !== null): $ttDest = (string) rmt_tt_cities()[$ttCity]['dest']; $ttByb = $ttDest !== '' ? rmt_byb($ttDest) : null; ?>
       <?php if ($ttByb !== null): ?>
         <p style="margin:14px 0 0"><a href="<?= e(url('warnings/' . $ttDest . '#before-you-book')) ?>"><?= count($ttByb['items']) ?> more things to check before you book in <?= e((string) rmt_tt_cities()[$ttCity]['name']) ?></a>, each from an official source.</p>
       <?php endif; ?>

@@ -62,7 +62,7 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
       <?php if ($city['tip'] !== ''): ?><p><?= e($city['tip']) ?></p><?php endif; ?>
       <p class="tt-links">
         <a href="<?= e(url('blog/' . $city['note'])) ?>">How <?= e($city['name']) ?> charges it, with sources</a>
-        <a href="<?= e(url('d/' . $city['dest'])) ?>">See who is going to <?= e($city['name']) ?></a>
+        <?php if ($city['dest'] !== ''): ?><a href="<?= e(url('d/' . $city['dest'])) ?>">See who is going to <?= e($city['name']) ?></a><?php endif; ?>
       </p>
       <?php /* Email me this calculation (2026-11-23): the answer they just got, kept, plus reminders if they add a date. */
             $ttPage = '/tourist-tax-calculator?' . http_build_query(array_filter(['city' => $slug, 'tier' => $tierKey, 'nights' => $nights, 'people' => $people, 'rooms' => $rooms, 'price' => $priceIn], static fn($v) => $v !== '' && $v !== null)); ?>
