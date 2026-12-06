@@ -29,6 +29,7 @@ $meetOn = 'going'; include __DIR__ . '/_meet_nav.php';
         <button class="btn btn-primary bs-go" type="submit">Find people on my sailing</button>
       </div>
     </form>
+    <p class="muted">Already booked? <a href="<?= e(url('cruise-planner')) ?>">Get a dated checklist for your sailing</a>, free, no account.</p>
   <?php else: ?>
     <form class="buddy-search" method="get" action="<?= e(url('buddies')) ?>" role="search">
       <input type="hidden" name="where" value="<?= e($p['name']) ?>">
