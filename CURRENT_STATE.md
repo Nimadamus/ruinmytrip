@@ -1,4 +1,4 @@
-## 2026-12-08 late: organic pass on branch 508149e, NOT deployed (awaits deploy OK). See docs/GROWTH_EXPERIMENT_20261205.md section 4b. Next: deploy on OK, Monday KPI read, competitor check.
+## 2026-12-08 late: deploy-ready ba81b82 on branch (gate 195 green), NOT deployed, awaits deploy OK. Fixes: cruise CTA v2 button, report title contrast, trap_reported + report CTA tracking. Shots ~/rmt_growth_1205/shots1208. Next gap: per-line check-in / final payment dates in planner.
 
 # RuinMyTrip state 2026-12-08
 - Branch feat/phase2-spec-1130 (worktree ~/rmt-phase1). LIVE: main dd40817, deployed 2026-12-08 7:57 PM PST (scam links go to /warnings/{city}). Rollback image bl/ruinmytrip:rollback_20261208_6a7b34b (before: _793a08f) on bl-prod-2 (66.42.65.200).
