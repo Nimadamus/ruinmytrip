@@ -20,6 +20,10 @@ declare(strict_types=1);
  */
 const RMT_CRUISE_RULES_READ = '2026-12-09';
 const RMT_CRUISE_LINE_RULES = [
+    'carnival' => ['name' => 'Carnival',
+        'rows' => [['2 to 5 day cruises', 76], ['6 days or longer', 91], ['Alaska, Europe, Panama Canal, Transatlantic and Transpacific cruises', 91]],
+        'note' => 'Pack & Go fares are paid in full at booking.', 'checkin' => '',
+        'source' => 'https://help.carnival.com/app/answers/detail/a_id/481', 'checkin_source' => ''],
     'royal' => ['name' => 'Royal Caribbean',
         'rows' => [['1 to 4 night cruises', 75], ['5 to 14 night cruises', 90], ['15 nights or longer', 120]],
         'note' => 'Bookings made from 29 September 2026 for Alaska, Hawaii, Transpacific, Panama Canal or Pacific Coastal sailings leaving on or after 11 April 2028 use 5 to 9 nights for the 90 day rule and 10 nights or longer for 120 days.',
@@ -44,6 +48,7 @@ const RMT_CRUISE_LINE_RULES = [
 function rmt_cp_line(string $ship): ?string {
     $s = strtolower(trim(preg_replace('/\s+/', ' ', $ship)));
     if (preg_match('/ of the seas$/', $s)) return 'royal';
+    if (preg_match('/^(?:carnival \S.*|mardi gras)$/', $s)) return 'carnival';
     if (preg_match('/^(?:(?:caribbean|coral|crown|diamond|discovery|emerald|enchanted|grand|island|majestic|regal|royal|ruby|sapphire|sky|star|sun) princess)$/', $s)) return 'princess';
     if (preg_match('/^(?:ms )?(?:eurodam|koningsdam|nieuw amsterdam|nieuw statendam|noordam|oosterdam|rotterdam|volendam|westerdam|zaandam|zuiderdam)$/', $s)) return 'holland';
     return null;
