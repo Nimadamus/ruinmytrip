@@ -30,6 +30,7 @@ $shown = array_filter($sailings, static fn($s) => count($s['cards']) > 1);
         <button class="btn btn-primary bs-go" type="submit">Find people on my sailing</button>
       </div>
     </form>
+    <p>Already booked? <a href="<?= e(url('cruise-planner')) ?>" style="color:inherit;text-decoration:underline">Get a dated checklist for your sailing</a>, free, no account.</p>
   <?php endif; ?>
 
   <form class="buddy-search" method="get" action="<?= e($action) ?>" role="search">

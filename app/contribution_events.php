@@ -119,6 +119,7 @@ const RMT_CONTRIB_EVENTS = [
     'alert_match',                 // an alert was emailed about a real overlap
     'alert_converted',             // ...and became a member's trip and follow
     /* Sailing pages, 2026-11-18 (app/sailings.php): a ship and day viewed, its alert asked for, confirmed, matched. */
+    'planner_start',               // a checklist made for a ship and a future day (app/cruise_plan.php, 2026-12-08)
     'sailing_view',
     'sailing_alert_submitted',
     'sailing_alert_confirmed',

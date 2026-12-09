@@ -62,7 +62,7 @@ Single player value first, community second:
 - A planner start with no room click for 20 or more visits in a row means the room link is not earning its place: change it before anything else.
 - Anything that makes a measure move only through staff, test accounts or bot traffic is excluded (selfcheck tag, +rmtqa, traffic_shape).
 
-**Measurement:** /admin/funnel by source, GSC for /cruise-planner and the cruise buddy pages, planner starts from the landing_view event path. NOT YET BUILT: a planner_start event (the page view with ship and date in the query is the proxy for now).
+**Measurement:** /admin/funnel by source, GSC for /cruise-planner and the cruise buddy pages, planner starts from the planner_start event (built 2026-12-08: once per session per ship and day, future sail days only, crawlers excluded by user agent).
 
 ## 5. Waiting on Nima
 

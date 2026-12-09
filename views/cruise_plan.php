@@ -25,7 +25,7 @@ $storeKey = $ok ? 'rmt-cp:' . rmt_sailing_ship_slug($ship) . ':' . $date : '';
     <label class="tt-wide"><span>Sail day</span>
       <input type="date" name="date" value="<?= e($date) ?>" required>
     </label>
-    <button class="btn" type="submit">Make my checklist</button>
+    <button class="btn btn-primary tt-wide" type="submit">Make my checklist</button>
   </form>
 
   <?php if (($ship !== '' || $date !== '') && !$ok): ?>
@@ -33,7 +33,7 @@ $storeKey = $ok ? 'rmt-cp:' . rmt_sailing_ship_slug($ship) . ':' . $date : '';
   <?php endif; ?>
 
   <?php if ($ok): ?>
-    <section class="card" data-cp data-cp-key="<?= e($storeKey) ?>">
+    <section class="card cp-card" data-cp data-cp-key="<?= e($storeKey) ?>">
       <h2><?= e($ship) ?>, <?= e(rmt_sailing_date_label($date)) ?></h2>
       <p>
         <?php if ($days > 0): ?><strong><?= (int) $days ?> day<?= $days === 1 ? '' : 's' ?> to go.</strong>
@@ -44,17 +44,17 @@ $storeKey = $ok ? 'rmt-cp:' . rmt_sailing_ship_slug($ship) . ':' . $date : '';
       <?php if ($path !== null): ?>
         <p><?php if ($members): ?><strong><?= count($members) ?> member<?= count($members) === 1 ? ' is' : 's are' ?> on this sailing.</strong>
           <?php else: ?>Nobody has joined this sailing yet.<?php endif; ?>
-          <a href="<?= e(url(ltrim($path, '/'))) ?>"><?= $members ? 'See who is on it' : 'Open the room and be first' ?></a></p>
+          <a class="cp-room" href="<?= e(url(ltrim($path, '/'))) ?>"><?= $members ? 'See who is on it' : 'Open the room and be first' ?></a></p>
       <?php endif; ?>
       <?php foreach ($stages as $i => $s): ?>
         <h3<?= $i === $cur ? ' aria-current="step"' : '' ?>><?= e($s['label']) ?><?= $i === $cur ? ' (you are here)' : '' ?>
           <?php if ($s['from'] < 90000): $d = (new DateTimeImmutable($date))->modify('-' . $s['from'] . ' days')->format('j M Y'); ?>
             <small class="muted">from <?= e($d) ?></small><?php endif; ?></h3>
-        <ul class="tt-list" style="list-style:none;padding-left:0">
+        <ul class="cp-list">
           <?php foreach ($s['items'] as $it): ?>
-            <li style="margin:.6rem 0">
-              <label><input type="checkbox" data-cp-item="<?= e($it[0]) ?>"> <strong><?= e($it[1]) ?></strong></label>
-              <div class="muted" style="margin-left:1.6rem"><?= e($it[2]) ?></div>
+            <li>
+              <label><input type="checkbox" data-cp-item="<?= e($it[0]) ?>"><strong><?= e($it[1]) ?></strong></label>
+              <div class="muted"><?= e($it[2]) ?></div>
             </li>
           <?php endforeach; ?>
         </ul>

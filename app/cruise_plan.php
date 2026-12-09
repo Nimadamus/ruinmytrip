@@ -78,6 +78,7 @@ function cruise_plan_page(array $a): void {
         'description' => 'Enter your ship and sail day to get a dated checklist of what to check before you go: passport, payments, port days, extras and the people on your sailing. Free, no account.',
         'canonical' => url('cruise-planner'),
     ];
-    if (($_SERVER['QUERY_STRING'] ?? '') !== '') $meta['robots'] = 'noindex, follow';
+    // No robots tag (owner, 2026-11-18): the canonical folds every ship and date into the one page.
+    if ($ok && $days >= 0) rmt_track_once_for('planner_start', rmt_sailing_ship_slug($ship) . ':' . $date, ['source' => 'buddies']);
     view('cruise_plan', compact('ship', 'date', 'ok', 'days', 'members', 'path'), $meta);
 }
