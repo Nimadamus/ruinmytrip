@@ -16,7 +16,7 @@ foreach (rmt_cp_stages() as $s) foreach ($s['items'] as [$k, $t, $d]) {
     $chk(!preg_match('/[\x{2013}\x{2014}]/u', $t . $d), "no dashes $k");
 }
 foreach (['Wonder of the Seas' => 'royal', 'Sun Princess' => 'princess', 'ms Rotterdam' => 'holland',
-          'Norwegian Encore' => null, 'Disney Wish' => null, 'Carnival Jubilee' => 'carnival', 'Mardi Gras' => 'carnival', 'Carnival' => null, 'Pacific Princess Dream' => null] as $ship => $want) {
+          'Norwegian Encore' => 'norwegian', 'Pride of America' => 'norwegian', 'Disney Wish' => null, 'Carnival Jubilee' => 'carnival', 'Mardi Gras' => 'carnival', 'Carnival' => null, 'Pacific Princess Dream' => null] as $ship => $want) {
     $chk(rmt_cp_line($ship) === $want, "line for $ship");
 }
 foreach (RMT_CRUISE_LINE_RULES as $k => $r) {

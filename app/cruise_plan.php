@@ -20,6 +20,10 @@ declare(strict_types=1);
  */
 const RMT_CRUISE_RULES_READ = '2026-12-09';
 const RMT_CRUISE_LINE_RULES = [
+    'norwegian' => ['name' => 'Norwegian',
+        'rows' => [['All sailings and cabin types, holiday sailings included', 120]],
+        'note' => 'Group bookings may differ.', 'checkin' => '',
+        'source' => 'https://www.ncl.com/terms#payment-deposit-schedule', 'checkin_source' => ''],
     'carnival' => ['name' => 'Carnival',
         'rows' => [['2 to 5 day cruises', 76], ['6 days or longer', 91], ['Alaska, Europe, Panama Canal, Transatlantic and Transpacific cruises', 91]],
         'note' => 'Pack & Go fares are paid in full at booking.', 'checkin' => '',
@@ -48,6 +52,7 @@ const RMT_CRUISE_LINE_RULES = [
 function rmt_cp_line(string $ship): ?string {
     $s = strtolower(trim(preg_replace('/\s+/', ' ', $ship)));
     if (preg_match('/ of the seas$/', $s)) return 'royal';
+    if (preg_match('/^(?:norwegian \S.*|pride of america)$/', $s)) return 'norwegian';
     if (preg_match('/^(?:carnival \S.*|mardi gras)$/', $s)) return 'carnival';
     if (preg_match('/^(?:(?:caribbean|coral|crown|diamond|discovery|emerald|enchanted|grand|island|majestic|regal|royal|ruby|sapphire|sky|star|sun) princess)$/', $s)) return 'princess';
     if (preg_match('/^(?:ms )?(?:eurodam|koningsdam|nieuw amsterdam|nieuw statendam|noordam|oosterdam|rotterdam|volendam|westerdam|zaandam|zuiderdam)$/', $s)) return 'holland';
