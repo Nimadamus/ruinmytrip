@@ -35,7 +35,8 @@ for ($i = 0; $i < 40 && @file_get_contents($base . '/healthz') === false; $i++) 
 $get = function (string $path) use ($base): string {
     return (string) @file_get_contents($base . $path, false, stream_context_create(['http' => ['ignore_errors' => true, 'timeout' => 30]]));
 };
-$link = fn(string $html, string $ds) => (bool) preg_match('#href="[^"]*/d/' . preg_quote($ds, '#') . '\#scams"[^>]*>\d+ scams? to know in#', $html);
+/* Since 2026-12-08 the link goes to /warnings/{city} when that page exists, else /d/{city}#scams. */
+$link = fn(string $html, string $ds) => (bool) preg_match('#href="[^"]*/(d/' . preg_quote($ds, '#') . '\#scams|warnings/' . preg_quote($ds, '#') . ')"[^>]*>\d+ scams? to know in#', $html);
 $head = function (string $html): string {
     preg_match('#<meta name="robots" content="([^"]*)"#', $html, $r); preg_match('#<link rel="canonical" href="([^"]*)"#', $html, $c);
     return ($r[1] ?? '-') . ' | ' . ($c[1] ?? '-');

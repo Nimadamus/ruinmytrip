@@ -183,6 +183,20 @@ function rmt_warnings_indexable(array $w, ?string $type = null): bool {
 }
 
 /**
+ * Where a "scams in {city}" link should go: the city's own warnings page when it has one worth
+ * indexing, else the scams section of the city page. Warnings pages had one inlink each in the
+ * 2026-12-08 crawl (their city page only), so place, guide and blog links now point at them.
+ */
+function rmt_scams_href(string $slug): string {
+    static $memo = [];
+    if (!isset($memo[$slug])) {
+        $w = $slug !== '' ? rmt_warnings_city($slug) : null;
+        $memo[$slug] = ($w && rmt_warnings_indexable($w)) ? url('warnings/' . $slug) : url('d/' . $slug) . '#scams';
+    }
+    return $memo[$slug];
+}
+
+/**
  * Title and description for a warnings page. The title is the approved "Is {City} Safe?" form,
  * used on these new pages only; city pages keep the titles they have.
  *

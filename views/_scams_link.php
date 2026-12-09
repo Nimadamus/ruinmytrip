@@ -3,7 +3,7 @@
  * One link from a place or review page to its city's sourced "Scams and traps" section
  * (views/_city_scams.php, anchor #scams). Renders nothing for a city with no sourced entry, so
  * no page links to a section that is not there. Adds a link only: no robots, canonical or
- * sitemap effect.
+ * sitemap effect. Points at /warnings/{city} when that page exists (it had one inlink, 2026-12-08).
  * @var string $destSlug
  * @var string $destName
  * @var string $scamsLinkClass button classes for the surrounding group
@@ -14,4 +14,4 @@ if (!$scamsCity || empty($scamsCity['items'])) return;
 $scamsN = count($scamsCity['items']);
 ?>
 <a class="<?= e($scamsLinkClass ?? 'btn btn-ghost btn-sm') ?>" data-cta="<?= e($scamsLinkSrc ?? 'scams_link') ?>"
-   href="<?= e(url('d/' . $destSlug) . '#scams') ?>"><?= $scamsN ?> scam<?= $scamsN === 1 ? '' : 's' ?> to know in <?= e((string) $destName) ?></a>
+   href="<?= e(rmt_scams_href((string) $destSlug)) ?>"><?= $scamsN ?> scam<?= $scamsN === 1 ? '' : 's' ?> to know in <?= e((string) $destName) ?></a>

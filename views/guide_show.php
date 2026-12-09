@@ -65,6 +65,7 @@
   <?php endif;?>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 20px">
     <a class="btn btn-ghost" href="<?php if($g['dest_slug']):?><?= e(url('d/'.$g['dest_slug'])) ?><?php else:?><?= e(url('guides')) ?><?php endif;?>">← More about this destination</a>
+    <?php if (!empty($g['dest_slug'])) { $destSlug = (string) $g['dest_slug']; $destName = (string) ($g['dest_name'] ?? ''); $scamsLinkClass = 'btn btn-ghost'; $scamsLinkSrc = 'guide_scams'; include __DIR__ . '/_scams_link.php'; } ?>
     <?php if (rmt_guide_can_edit($g, $me)): ?>
       <a class="btn btn-ghost" href="<?= e(url('guide/'.(int)$g['id'].'/edit')) ?>">Edit</a>
     <?php endif; ?>
