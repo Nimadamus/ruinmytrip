@@ -10,7 +10,7 @@
 - r/PrincessCruises, r/royalcaribbean, r/celebritycruises, r/VirginVoyages: no link to our own site.
 - r/cruises: only bans travel agents and video only posts. The one place our link fits today.
 
-## Draft A: post in r/cruises
+## Draft A: post in r/cruises. DECLINED by Nima 2026-12-08, do not post
 Title: I made a free cruise countdown checklist. What is missing from it?
 
 I run a small travel site and built a cruise checklist for it. You put in your ship and sail day, and it shows what to check at each stage between now and boarding. It is free and you do not need an account. Your ticks stay in your own browser.

@@ -3,5 +3,5 @@
 - Live and checked: Houston hotel tax note + calculator; /cruise-planner; links to it from /cruise-buddies/{line} and /buddies/cruise. Planner is in sitemap-core.xml.
 - 12/08: planner layout fixed (card padding, button, checklist), noindex on ship/date URLs removed (owner rule: never noindex), planner_start event added. Viewed in the browser at desktop and phone width, ticks count.
 - Plan, targets, kill rules: docs/GROWTH_EXPERIMENT_20261205.md. City expansion paused.
-- Focus sailings picked 12/08 and 3 drafts ready, nothing posted: docs/CRUISE_DRAFTS_20261208.md. Waiting on Nima: OK for each draft, one at a time (A first).
+- Focus sailings picked 12/08 and 3 drafts ready, nothing posted: docs/CRUISE_DRAFTS_20261208.md. Waiting on Nima: Draft A (r/cruises post) DECLINED 12/08, do not post. B and C not shown to him in full yet.
 - Preview: python ~/rmt_research/release_1127/serve.py branch (port 8102). Stop it before the pre-push gate. Gate takes 6+ min; never kill php while it runs.
