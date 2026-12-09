@@ -186,7 +186,11 @@ function rmt_p1_warnings(string $destSlug): array {
             $u = (string) ($s['sources'][0]['url'] ?? url('warnings/' . $destSlug));
             $src = (string) ($s['sources'][0]['publisher'] ?? 'Official warning');
         } else {
-            $body = 'Official travel advice warns visitors about this one.';
+            /* Who flagged it, not the same words for every city (2026-12-08); the how and the
+               avoid stay on /warnings/{city}. */
+            $pubs = array_values(array_unique(array_filter(array_map(static fn($x) => trim((string) ($x['publisher'] ?? '')), (array) ($s['sources'] ?? [])))));
+            $body = $pubs ? 'Flagged by ' . (count($pubs) > 1 ? implode(', ', array_slice($pubs, 0, -1)) . ' and ' . end($pubs) : $pubs[0]) . '.'
+                          : 'Official travel advice warns visitors about this one.';
             $u = url('warnings/' . $destSlug);
             $src = 'How it works and how to avoid it';
         }
@@ -460,7 +464,7 @@ function p1_report_submit(array $a): void {
     $back = $d ? '/d/' . $d['slug'] : '/report-a-trap';
     $fail = static function (string $msg) use ($back, $d): void {
         flash($msg);
-        redirect($back . ($d ? '?report=1#report' : ''));
+        redirect($d ? '/report-a-trap?d=' . rawurlencode((string) $d['slug']) : $back);
     };
     if (rmt_honeypot_tripped()) { flash('Thanks. An editor checks every report before anything is published.'); redirect($back); }
     if (!$d) { flash('Pick the city it happened in.'); redirect('/report-a-trap'); }

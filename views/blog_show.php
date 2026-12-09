@@ -52,6 +52,7 @@
       <?php foreach ($taxIdx as $ti): ?><li style="margin:0 0 6px"><a href="<?= e(url('blog/' . $ti['slug'])) ?>"><?= e($ti['title']) ?></a></li><?php endforeach; ?>
     </ul>
   <?php endif; endif; ?>
+  <?php if ($isEd && str_contains((string) ($p['slug'] ?? ''), 'cruise')) { $ccName = ''; $ccFrom = 'blog'; include __DIR__ . '/_cruise_cta.php'; } ?>
   <?php if (!empty($tags)): ?>
     <div class="tag-row"><?php foreach ($tags as $tg): ?><a class="chip" href="<?= e(url('tag/'.$tg['name'])) ?>">#<?= e($tg['name']) ?></a><?php endforeach; ?></div>
   <?php endif; ?>

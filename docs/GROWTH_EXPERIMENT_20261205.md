@@ -64,6 +64,41 @@ Single player value first, community second:
 
 **Measurement:** /admin/funnel by source, GSC for /cruise-planner and the cruise buddy pages, planner starts from the planner_start event (built 2026-12-08: once per session per ship and day, future sail days only, crawlers excluded by user agent).
 
+## 4b. Revised 2026-12-08: organic search first
+
+The experiment now runs through Google, not posts. Sitemap, canonicals and indexing directives stay as they are.
+
+**Why a third of the sitemap is not indexed (GSC URL inspection, 500 URLs, 2026-12-08):** 351 indexed, 96 discovered not indexed,
+46 unknown to Google, 7 crawled not indexed. Indexed and unindexed pages have the same median length, unique words and inlinks
+(blog 531 vs 504 words, 11 vs 8 inlinks; /d 1007 vs 1065 words), so this is crawl rationing on a young, low authority site, not
+thin pages. Most of the gap is templated ticket and fee notes. The fix is fewer near duplicate templates and more links and clicks
+into the pages that already rank, not more pages.
+
+**Where traffic is realistic (GSC queries, 90 days):** venue names on place pages already reach page one (esperit sants barcelona
+98 impressions at 8.7, le rapido paris 44 at 9.0); travel to miami 71 at 8.7; US hotel tax notes at positions 3 to 14 with few
+clicks; zanzibar travel tips 2,596 impressions at 6.3 with 0 clicks (snippet change needs Nima's OK, impressions may be bots).
+
+**Done 2026-12-08 (branch, not deployed):**
+1. /cruise-planner: 25 to 647 words of real content (every checklist stage readable without a form), title targets "cruise
+   checklist", link in the sitewide footer (before: linked from 2 pages, unknown to Google).
+2. Planner card on 21 cruise port city pages and the cruise notes (views/_cruise_cta.php), clicks tracked as
+   cruise_planner_city / cruise_planner_blog.
+3. City pages: the 150 word report form that repeated on every city moved to /report-a-trap?d=city; generic warning
+   sentence replaced by the named sources that flagged it.
+
+**Weekly targets.** Baseline = last 4 weeks (kpi_snapshot.py, 2026-11-11 to 2026-12-08): verified humans 15, 20, 16, 20;
+from search 9, 10, 11, 13; signups 1, 0, 0, 2; Google clicks 3, 10, 8, 4 (last week has 2 blank GSC days); planner starts 0.
+
+| Week ending | Verified humans | From search | Google clicks | Planner starts | Signups |
+|---|---|---|---|---|---|
+| Dec 15 | 22 | 14 | 10 | 3 | 1 |
+| Dec 22 | 26 | 17 | 13 | 6 | 2 |
+| Dec 29 | 30 | 20 | 16 | 10 | 2 |
+| Jan 5 | 35 | 24 | 20 | 15 | 3 |
+
+Read every Monday with scripts/kpi_snapshot.py and the planner_start count. Two weeks under target on clicks = change the
+pages Google already shows (titles of unindexed or zero click pages, with Nima's OK), not add pages.
+
 ## 5. Waiting on Nima
 
 1. Deploy of /cruise-planner and the buddy page link (production).

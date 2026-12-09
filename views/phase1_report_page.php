@@ -5,7 +5,7 @@
  * queue either way.
  * @var ?array $d @var list<array> $dests @var bool $done
  */
-$p1RepDest = null; $p1Dests = $dests;
+$p1RepDest = $d; $p1Dests = $dests;
 ?>
 <div class="wrap p1-page">
   <?php if ($done): ?>
@@ -23,7 +23,7 @@ $p1RepDest = null; $p1Dests = $dests;
   </div>
   <?php else: ?>
   <div class="card p1-report p1-report-page">
-    <h1>Report a trap</h1>
+    <h1>Report a trap<?= $d ? ' in ' . e((string) $d['name']) : '' ?></h1>
     <p class="p1-muted">A surprise fee, a scam, a spot that was not worth the queue, a local rule nobody told you about. Warn the next traveler in three quick steps.</p>
     <?php include __DIR__ . '/_p1_report_form.php'; ?>
   </div>

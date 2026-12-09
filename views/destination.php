@@ -147,6 +147,8 @@
   endif; ?>
   <?php if ($p1Going && $bl = rmt_buddy_landing_for_dest((string) $d['slug'], (string) $d['country'])): ?><p class="hint" style="margin:14px 0 0">Seeing more of <?= e($bl['name']) ?>? <a href="<?= e(url(rmt_buddy_landing_path($bl['slug']))) ?>">Travel buddies in <?= e($bl['name']) ?></a></p><?php endif; ?>
 
+  <?php if (in_array((string) $d['slug'], RMT_CRUISE_PORTS, true)) { $ccName = (string) $d['name']; $ccFrom = 'city'; include __DIR__ . '/_cruise_cta.php'; } ?>
+
   <?php /* The community, before anything this site wrote. See views/_city_community.php. */ ?>
   <?php if ($p1Talk || $p1Going) include __DIR__ . '/_city_community.php'; ?>
 

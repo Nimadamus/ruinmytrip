@@ -62,5 +62,27 @@ $storeKey = $ok ? 'rmt-cp:' . rmt_sailing_ship_slug($ship) . ':' . $date : '';
       <p class="muted">Ticks stay in this browser only. This list tells you what to check; the terms of your booking and your cruise line's own pages decide what applies to you.</p>
     </section>
     <script src="<?= e(rmt_asset('assets/js/cruise-plan.js')) ?>" defer></script>
+  <?php else: ?>
+    <?php /* Before a ship and date are entered the page still carries the whole list, undated, so a
+             reader (and a search engine) sees what the tool gives before typing anything. */ ?>
+    <section class="card cp-card cp-preview">
+      <h2>The cruise checklist, stage by stage</h2>
+      <p>This is the list the planner dates for you. Add your ship and sail day above and each stage gets its start date, a count of days left and boxes to tick.</p>
+      <?php foreach ($stages as $s): ?>
+        <h3><?= e($s['label']) ?></h3>
+        <ul class="cp-list">
+          <?php foreach ($s['items'] as $it): ?>
+            <li><strong><?= e($it[1]) ?></strong>
+              <div class="muted"><?= e($it[2]) ?></div></li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endforeach; ?>
+      <p class="muted">This list tells you what to check; the terms of your booking and your cruise line's own pages decide what applies to you.</p>
+    </section>
+    <section class="card cp-card">
+      <h2>Already booked? Meet the people on your sailing</h2>
+      <p>Every ship and sail day has its own room. Members on the same sailing can plan a port day or share a tour, and nobody sees your cabin or contact details.</p>
+      <p><a class="btn btn-ghost" href="<?= e(url('buddies/cruise')) ?>" data-cta="planner_cruise_buddies">Find cruise buddies</a></p>
+    </section>
   <?php endif; ?>
 </div>

@@ -13,6 +13,13 @@ declare(strict_types=1);
  * decide, written so it is true for every line; the booking confirmation holds the actual terms.
  */
 
+/** City pages that are cruise embarkation or call ports get the planner card (views/_cruise_cta.php). */
+const RMT_CRUISE_PORTS = ['amsterdam-netherlands', 'athens-greece', 'barcelona-spain', 'cartagena-colombia',
+    'copenhagen-denmark', 'dubrovnik-croatia', 'istanbul-turkiye', 'lisbon-portugal', 'miami-usa',
+    'montego-bay-jamaica', 'naples-italy', 'nassau-bahamas', 'new-orleans-usa', 'nice-france',
+    'reykjavik-iceland', 'santorini-greece', 'singapore', 'stockholm-sweden', 'sydney-australia',
+    'vancouver-canada', 'venice-italy'];
+
 /** @return list<array{from:int,to:int,label:string,items:list<array{k:string,t:string,d:string}>}> days before sailing, from >= to */
 function rmt_cp_stages(): array {
     return [
@@ -74,7 +81,7 @@ function cruise_plan_page(array $a): void {
         $members = rmt_sailing_members((string) rmt_buddy_ship_key($ship), $date, $me ? (int) $me['id'] : null);
     }
     $meta = [
-        'title' => 'Cruise countdown planner: a checklist for your sailing | RuinMyTrip',
+        'title' => 'Cruise checklist by date: what to do 90, 30 and 7 days before you sail | RuinMyTrip',
         'description' => 'Enter your ship and sail day to get a dated checklist of what to check before you go: passport, payments, port days, extras and the people on your sailing. Free, no account.',
         'canonical' => url('cruise-planner'),
     ];
