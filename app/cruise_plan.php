@@ -9,9 +9,45 @@ declare(strict_types=1);
  * left. It works with no account and no other member, ticks are kept in the browser, and when the
  * sailing has members the page says how many and links to the room.
  *
- * Nothing here states a rule of any cruise line, port or country. Every item is a thing to check or
- * decide, written so it is true for every line; the booking confirmation holds the actual terms.
+ * No checklist item states a rule of any cruise line, port or country. Every item is a thing to check
+ * or decide, written so it is true for every line; the booking confirmation holds the actual terms.
+ * The one exception is RMT_CRUISE_LINE_RULES: published US deadlines, each with its source page.
  */
+
+/**
+ * Final payment and online check in rules read from each line's own US page on RMT_CRUISE_RULES_READ.
+ * Only lines whose page could be read are here. `rows` are [who it applies to, days before sailing].
+ */
+const RMT_CRUISE_RULES_READ = '2026-12-09';
+const RMT_CRUISE_LINE_RULES = [
+    'royal' => ['name' => 'Royal Caribbean',
+        'rows' => [['1 to 4 night cruises', 75], ['5 to 14 night cruises', 90], ['15 nights or longer', 120]],
+        'note' => 'Bookings made from 29 September 2026 for Alaska, Hawaii, Transpacific, Panama Canal or Pacific Coastal sailings leaving on or after 11 April 2028 use 5 to 9 nights for the 90 day rule and 10 nights or longer for 120 days.',
+        'checkin' => 'You can check in on the website up to 48 hours before sailing, or in the app until 8am on sailing day.',
+        'source' => 'https://www.royalcaribbean.com/faq/questions/final-payment-schedule-policy',
+        'checkin_source' => 'https://www.royalcaribbean.com/faq/questions/online-checkin-boarding-pass-completion'],
+    'princess' => ['name' => 'Princess',
+        'rows' => [['Booked 2 September 2026 or later', 120], ['Booked earlier, 1 to 13 day cruises', 90], ['Booked earlier, 14 days or longer', 120]],
+        'note' => '', 'checkin' => '',
+        'source' => 'https://www.princess.com/plan/standard-cancellation-refund-policy', 'checkin_source' => ''],
+    'holland' => ['name' => 'Holland America',
+        'rows' => [['Booked 29 September 2026 or later, sailing in 2027 or beyond (grand voyages differ)', 120],
+            ['Booked 5 November 2025 to 28 September 2026, 14 days or longer', 120],
+            ['Booked 5 November 2025 to 28 September 2026, 13 days or less (not Asia, Australia or South America)', 90]],
+        'note' => 'Other booking dates, regions and very short cruises have their own deadlines on the policy page.',
+        'checkin' => 'Holland America asks you to complete online check in 72 hours before your sail date.',
+        'source' => 'https://www.hollandamerica.com/en/us/legal-privacy/cancellation-policy-US-default',
+        'checkin_source' => 'https://www.hollandamerica.com/en/us/plan-a-cruise/get-ready-for-your-cruise/faq/know-before-you-go'],
+];
+
+/** The line a ship name belongs to, only for lines in RMT_CRUISE_LINE_RULES; null when not sure. */
+function rmt_cp_line(string $ship): ?string {
+    $s = strtolower(trim(preg_replace('/\s+/', ' ', $ship)));
+    if (preg_match('/ of the seas$/', $s)) return 'royal';
+    if (preg_match('/^(?:(?:caribbean|coral|crown|diamond|discovery|emerald|enchanted|grand|island|majestic|regal|royal|ruby|sapphire|sky|star|sun) princess)$/', $s)) return 'princess';
+    if (preg_match('/^(?:ms )?(?:eurodam|koningsdam|nieuw amsterdam|nieuw statendam|noordam|oosterdam|rotterdam|volendam|westerdam|zaandam|zuiderdam)$/', $s)) return 'holland';
+    return null;
+}
 
 /** City pages that are cruise embarkation or call ports get the planner card (views/_cruise_cta.php). */
 const RMT_CRUISE_PORTS = ['amsterdam-netherlands', 'athens-greece', 'barcelona-spain', 'cartagena-colombia',

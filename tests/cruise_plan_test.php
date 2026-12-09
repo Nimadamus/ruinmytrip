@@ -15,5 +15,13 @@ foreach (rmt_cp_stages() as $s) foreach ($s['items'] as [$k, $t, $d]) {
     $chk(strlen($t) > 10 && strlen($d) > 30, "text $k");
     $chk(!preg_match('/[\x{2013}\x{2014}]/u', $t . $d), "no dashes $k");
 }
+foreach (['Wonder of the Seas' => 'royal', 'Sun Princess' => 'princess', 'ms Rotterdam' => 'holland',
+          'Norwegian Encore' => null, 'Disney Wish' => null, 'Carnival Jubilee' => null, 'Pacific Princess Dream' => null] as $ship => $want) {
+    $chk(rmt_cp_line($ship) === $want, "line for $ship");
+}
+foreach (RMT_CRUISE_LINE_RULES as $k => $r) {
+    $chk(str_starts_with($r['source'], 'https://') && $r['rows'] !== [], "source $k");
+    $chk(!preg_match('/[\x{2013}\x{2014}]/u', json_encode($r, JSON_UNESCAPED_UNICODE)), "no dashes $k");
+}
 echo $fail ? "$fail FAILED\n" : "ALL PASS\n";
 exit($fail ? 1 : 0);

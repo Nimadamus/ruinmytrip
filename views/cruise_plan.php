@@ -46,6 +46,20 @@ $storeKey = $ok ? 'rmt-cp:' . rmt_sailing_ship_slug($ship) . ':' . $date : '';
           <?php else: ?>Nobody has joined this sailing yet.<?php endif; ?>
           <a class="cp-room" href="<?= e(url(ltrim($path, '/'))) ?>"><?= $members ? 'See who is on it' : 'Open the room and be first' ?></a></p>
       <?php endif; ?>
+      <?php $lk = rmt_cp_line($ship); if ($lk !== null && $days >= 0): $r = RMT_CRUISE_LINE_RULES[$lk]; ?>
+        <div class="cp-line">
+          <h3><?= e($r['name']) ?> final payment dates for this sail day</h3>
+          <ul class="cp-list">
+            <?php foreach ($r['rows'] as [$who, $before]): ?>
+              <li><?= e($who) ?>: <strong><?= e((new DateTimeImmutable($date))->modify('-' . $before . ' days')->format('j M Y')) ?></strong>
+                <span class="muted">(<?= (int) $before ?> days before)</span></li>
+            <?php endforeach; ?>
+          </ul>
+          <?php if ($r['note'] !== ''): ?><p class="muted"><?= e($r['note']) ?></p><?php endif; ?>
+          <?php if ($r['checkin'] !== ''): ?><p><?= e($r['checkin']) ?> <a href="<?= e($r['checkin_source']) ?>" rel="noopener" style="text-decoration:underline">Check in page</a></p><?php endif; ?>
+          <p class="muted">From <a href="<?= e($r['source']) ?>" rel="noopener"><?= e($r['name']) ?>'s US policy page</a>, read <?= e((new DateTimeImmutable(RMT_CRUISE_RULES_READ))->format('j M Y')) ?>. Group, charter and non US bookings can differ, and your booking confirmation decides.</p>
+        </div>
+      <?php endif; ?>
       <?php foreach ($stages as $i => $s): ?>
         <h3<?= $i === $cur ? ' aria-current="step"' : '' ?>><?= e($s['label']) ?><?= $i === $cur ? ' (you are here)' : '' ?>
           <?php if ($s['from'] < 90000): $d = (new DateTimeImmutable($date))->modify('-' . $s['from'] . ' days')->format('j M Y'); ?>
