@@ -15,5 +15,5 @@ $ccFrom = (string) ($ccFrom ?? 'city');
 <section class="card cc-cta" style="margin:18px 0;border-left:4px solid #1f5fa8"><div class="card-body">
   <h2 class="h-card" style="margin:0 0 6px"><?= $ccName !== '' ? 'On a cruise that stops in ' . e($ccName) . '?' : 'Booked a cruise?' ?></h2>
   <p class="hint" style="margin:0 0 10px">Pick your ship and sail date and get a dated checklist: what to sort 90, 30 and 7 days before you board, through sailing day. Free, no account needed.</p>
-  <a class="btn btn-accent btn-sm" data-cta="cruise_planner_<?= e($ccFrom) ?>" href="<?= e(url('cruise-planner')) ?>">Make my cruise checklist</a>
+  <a class="v2-btn v2-btn-primary btn btn-primary" style="color:#fff" data-cta="cruise_planner_<?= e($ccFrom) ?>" href="<?= e(url('cruise-planner')) ?>">Make my cruise checklist</a>
 </div></section>

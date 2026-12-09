@@ -119,6 +119,7 @@ const RMT_CONTRIB_EVENTS = [
     'alert_match',                 // an alert was emailed about a real overlap
     'alert_converted',             // ...and became a member's trip and follow
     /* Sailing pages, 2026-11-18 (app/sailings.php): a ship and day viewed, its alert asked for, confirmed, matched. */
+    'trap_reported',               // a trap report sent from a city page or /report-a-trap (app/phase1.php, 2026-12-08)
     'planner_start',               // a checklist made for a ship and a future day (app/cruise_plan.php, 2026-12-08)
     'sailing_view',
     'sailing_alert_submitted',
@@ -187,7 +188,7 @@ const RMT_CTA_KEYS = [
     'profile_map',
     'dest_been_map', // "I've been" on a city page, signed out: opens the travel map with that country in (2026-10-12)
     'share_whatsapp', 'share_facebook', 'share_x', 'share_telegram', 'share_email', 'share_copy', 'share_native',    // Organic funnel, 2026-12-08: city report button, planner card on ports and cruise notes, planner to room.
-    'p1_report_yes', 'cruise_planner_city', 'cruise_planner_blog', 'planner_cruise_buddies',
+    'p1_report_yes', 'p1_report_send', 'p1_report_claim', 'cruise_planner_city', 'cruise_planner_blog', 'planner_cruise_buddies',
 ];
 
 /** Where an attempt began. Also a closed list: a free-text source is a source nobody can group by. */
