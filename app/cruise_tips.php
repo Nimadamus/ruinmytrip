@@ -1,0 +1,69 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Cruise gratuity calculator (2026-12-10): /cruise-gratuities.
+ *
+ * Every rate below was read on the line's own US page on RMT_CRUISE_TIPS_READ, quoted in the source
+ * comment beside it. A line whose page could not be read (MSC, Disney) is left out, never guessed.
+ * Princess: the page body (20/19/18) wins over its older FAQ schema block (19/18/17).
+ */
+const RMT_CRUISE_TIPS_READ = '2026-12-10';
+const RMT_CRUISE_TIPS = [
+    'royal' => ['name' => 'Royal Caribbean',
+        'tiers' => [['Any suite', 21.00], ['All other staterooms', 18.50]],
+        'extra' => '18% is added to beverages and beverage packages, specialty dining and some other purchases.',
+        'source' => 'https://www.royalcaribbean.com/faq/questions/onboard-service-gratuity-expense'],
+    'carnival' => ['name' => 'Carnival',
+        'tiers' => [['Suites', 19.00], ['Standard staterooms', 17.00]],
+        'extra' => 'Charged for guests aged 2 and older. 20% is added to beverages, specialty dining and other paid food.',
+        'source' => 'https://www.carnival.com/help'],
+    'norwegian' => ['name' => 'Norwegian',
+        'tiers' => [['The Haven and suites', 25.00], ['Club Balcony Suite and below', 20.00]],
+        'extra' => 'For bookings made on or after 1 January 2023, guests aged 3 and older. 20% is added to beverage purchases. Hawaii sailings add 4.275% GET tax.',
+        'source' => 'https://www.ncl.com/cruise-preparation'],
+    'princess' => ['name' => 'Princess',
+        'tiers' => [['Suites', 20.00], ['Mini suites, cabanas and Club Class', 19.00], ['All other staterooms', 18.00]],
+        'extra' => 'You can change the amount on board before you disembark.',
+        'source' => 'https://www.princess.com/faq/onboard-experience'],
+    'holland' => ['name' => 'Holland America',
+        'tiers' => [['Suites', 20.00], ['All other staterooms', 18.00]],
+        'extra' => '20% is added to beverage purchases and bar retail, 18% to spa and salon services.',
+        'source' => 'https://www.hollandamerica.com/en/us/plan-a-cruise/get-ready-for-your-cruise/faq/know-before-you-go'],
+    'celebrity' => ['name' => 'Celebrity',
+        'tiers' => [['The Retreat', 24.50], ['Concierge and AquaClass', 20.50], ['Inside, oceanview and veranda', 19.50]],
+        'extra' => '20% is added to drink package prices.',
+        'source' => 'https://www.celebritycruises.com/faqs/while-on-board'],
+];
+
+/** Total for one stay: rate x guests x nights, in cents to avoid float drift. */
+function rmt_tips_total(float $rate, int $guests, int $nights): float {
+    return (int) round($rate * 100) * $guests * $nights / 100;
+}
+
+/** "$18.50" or "$18" style money. */
+function rmt_tips_money(float $v): string {
+    return '$' . (fmod($v, 1.0) === 0.0 ? number_format($v, 0) : number_format($v, 2));
+}
+
+/** GET /cruise-gratuities */
+function cruise_tips_page(array $a): void {
+    // One select, "line-tier" (royal-1), so the cabin list always matches the line without script.
+    [$line, $tier] = array_pad(explode('-', (string) input('cabin'), 2), 2, '0');
+    $tier = (int) $tier;
+    if (!isset(RMT_CRUISE_TIPS[$line]['tiers'][$tier])) { $line = ''; $tier = 0; }
+    $guests = min(8, max(1, (int) (input('guests') ?: 2)));
+    $nights = min(60, max(1, (int) (input('nights') ?: 7)));
+    $result = null;
+    if ($line !== '') {
+        [$label, $rate] = RMT_CRUISE_TIPS[$line]['tiers'][$tier];
+        $result = ['line' => RMT_CRUISE_TIPS[$line]['name'], 'tier' => $label, 'rate' => $rate,
+            'total' => rmt_tips_total($rate, $guests, $nights)];
+    }
+    $meta = [
+        'title' => 'Cruise gratuity calculator 2026: daily tips by cruise line | RuinMyTrip',
+        'description' => 'What Royal Caribbean, Carnival, Norwegian, Princess, Holland America and Celebrity add per guest per day, from each line\'s own page, and the total for your cabin, guests and nights.',
+        'canonical' => url('cruise-gratuities'),
+    ];
+    view('cruise_tips', compact('line', 'tier', 'guests', 'nights', 'result'), $meta);
+}

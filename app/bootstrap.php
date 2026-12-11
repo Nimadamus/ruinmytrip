@@ -67,6 +67,7 @@ require BASE_PATH . '/app/match_alerts.php';
 require BASE_PATH . '/app/sailings.php';
 require BASE_PATH . '/app/sailing_chat.php';
 require BASE_PATH . '/app/cruise_plan.php';
+require BASE_PATH . '/app/cruise_tips.php';
 require BASE_PATH . '/app/before_you_go.php';
 require BASE_PATH . '/app/before_you_book.php';
 require BASE_PATH . '/app/trip_checklist.php';

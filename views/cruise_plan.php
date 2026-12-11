@@ -99,4 +99,5 @@ $storeKey = $ok ? 'rmt-cp:' . rmt_sailing_ship_slug($ship) . ':' . $date : '';
       <p><a class="btn btn-ghost" href="<?= e(url('buddies/cruise')) ?>" data-cta="planner_cruise_buddies">Find cruise buddies</a></p>
     </section>
   <?php endif; ?>
+  <p class="muted">Budgeting for the trip? <a href="<?= e(url('cruise-gratuities')) ?>" data-cta="planner_gratuities">See what your line adds in daily gratuities</a>.</p>
 </div>

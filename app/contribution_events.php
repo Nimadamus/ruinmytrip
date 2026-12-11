@@ -188,7 +188,7 @@ const RMT_CTA_KEYS = [
     'profile_map',
     'dest_been_map', // "I've been" on a city page, signed out: opens the travel map with that country in (2026-10-12)
     'share_whatsapp', 'share_facebook', 'share_x', 'share_telegram', 'share_email', 'share_copy', 'share_native',    // Organic funnel, 2026-12-08: city report button, planner card on ports and cruise notes, planner to room.
-    'p1_report_yes', 'p1_report_send', 'p1_report_claim', 'cruise_planner_city', 'cruise_planner_blog', 'planner_cruise_buddies',
+    'p1_report_yes', 'p1_report_send', 'p1_report_claim', 'cruise_planner_city', 'cruise_planner_blog', 'planner_cruise_buddies', 'planner_gratuities',
 ];
 
 /** Where an attempt began. Also a closed list: a free-text source is a source nobody can group by. */

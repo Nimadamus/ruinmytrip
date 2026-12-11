@@ -25,6 +25,7 @@
       <a href="<?= e(url('map')) ?>">Travel map</a>
       <a href="<?= e(url('tourist-tax-calculator')) ?>">Tourist tax calculator</a>
       <a href="<?= e(url('cruise-planner')) ?>">Cruise checklist planner</a>
+      <a href="<?= e(url('cruise-gratuities')) ?>">Cruise gratuity calculator</a>
       <a href="<?= e(url('blog/trip-went-wrong-what-you-can-claim')) ?>">Trip went wrong? What to claim</a>
       <a href="<?= e(url('ruined')) ?>">Travel warnings</a>
       <?php if (rmt_social_on('going')): ?><a href="<?= e(url('travelers')) ?>">Travelers</a><?php endif; ?>
