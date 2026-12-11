@@ -37,4 +37,4 @@ Hi, I run RuinMyTrip, a small travel site. Your rules page says the automatic ro
 
 Would you be OK with it being mentioned when someone asks for a roll call, or would you rather it was not? If the answer is no, I will not post it.
 
-Sign off: Nima (his standing default, 12/10).
+Sign off: ruinmytrip.com (Nima 12/10).
