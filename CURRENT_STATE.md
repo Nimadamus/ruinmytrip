@@ -1,4 +1,4 @@
-- 12/10 PM: NEW /cruise-gratuities calculator (6 lines, rates read verbatim 12/10 from each line US page; MSC + Disney pages unreadable, left out); in sitemap, footer, planner link. 
+- 12/10 PM: NEW /cruise-gratuities calculator, 8 lines (MSC + Disney added 8:54 PM PST, 31f165f, rollback image rollback_20261210_f9904ca), rates read verbatim 12/10 from each line official page; in sitemap, footer, planner link.
 - 12/10 PM: Nima "forget reddit": Drafts B and C dropped, no Reddit work.
 - 12/10 ~2:30 PM PST: Nima "proceed" = yes to post Draft B; posting BLOCKED, the Chrome extension refuses reddit.com ("not allowed due to safety restrictions"). Draft C sign-off = ruinmytrip.com; not sent, reddit blocked by extension.
 - 12/10 7:44 PM PST: /d widget copy trim LIVE (a4d3744, rollback image bl/ruinmytrip:rollback_20261210_29a1904). /d shared text median 0.33 -> 0.24 over 86 pages. Next: 12/14 KPI read + review 33 index recheck; 12/16 Zanzibar title read; Draft B needs Nima to post (extension blocks reddit); Draft C needs his sign-off.
