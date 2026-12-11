@@ -230,6 +230,7 @@ $routes = [
     // One ship, one departure day, and its signed out alert (app/sailings.php, 2026-11-18).
     ['GET',  '#^/cruise-planner$#',            'cruise_plan_page'],
     ['GET',  '#^/cruise-gratuities$#',         'cruise_tips_page'],
+    ['GET',  '#^/cruise-port-fees$#',          'cruise_fees_page'],
     ['GET',  '#^/sailing/find$#',              'sailing_find'],
     ['GET',  '#^/sailing/(?<ship>[a-z0-9\-]+)/(?<date>\d{4}-\d{2}-\d{2})$#', 'sailing_show'],
     ['GET',  '#^/sailing/(?<ship>[a-z0-9\-]+)/(?<date>\d{4}-\d{2}-\d{2})/chat$#', 'sailing_chat'],

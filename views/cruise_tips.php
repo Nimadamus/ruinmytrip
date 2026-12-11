@@ -66,6 +66,7 @@
         <li><strong><?= e($l['name']) ?>:</strong> <?= e($l['extra']) ?></li>
       <?php endforeach; ?>
     </ul>
+    <p>Ports add their own charges too: <a href="<?= e(url('cruise-port-fees')) ?>">see cruise port fees by country</a>.</p>
     <p>Already booked? <a href="<?= e(url('cruise-planner')) ?>">Get a dated checklist for your sailing</a>, free, no account.</p>
   </section>
 </div>

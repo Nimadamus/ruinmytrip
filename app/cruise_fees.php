@@ -1,0 +1,70 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Cruise port fees (2026-12-10): /cruise-port-fees.
+ *
+ * Charges a government puts on cruise passengers that lines add to the onboard account or collect at
+ * the terminal. Every amount was read on RMT_CRUISE_FEES_READ on the page in 'source':
+ * Greece, Dominican Republic: MSC's destination fees page (it states the authorities set them);
+ * Iceland: island.is VAT in tourism guide 1.5 (ISK 1.600), MSC says the same for 2026 and 2027;
+ * Japan: japan.travel (JNTO) 3,000 yen, NTA rate from 1 July 2026; under 2 exempt per MSC;
+ * Barcelona: ATC tariff table, CR1 4,00 / CR2 6,00 plus city surcharge 5,00 (1 Apr 2026 to 31 Mar 2027).
+ * A place whose official page cannot be read is left out, never guessed (Venice, 2027 not published).
+ */
+const RMT_CRUISE_FEES_READ = '2026-12-10';
+const RMT_CRUISE_FEES = [
+    'greece' => ['place' => 'Greece',
+        'rows' => [
+            ['Mykonos and Santorini, 1 June to 30 September', '€20'],
+            ['Mykonos and Santorini, April, May and October', '€12'],
+            ['Mykonos and Santorini, 1 November to 31 March', '€4'],
+            ['Every other Greek port, 1 June to 30 September', '€5'],
+            ['Every other Greek port, April, May and October', '€3'],
+            ['Every other Greek port, 1 November to 31 March', '€1'],
+        ],
+        'unit' => 'per person, per port call',
+        'note' => 'In force since 21 July 2025 for guests of any age, at ports of call and at the port where you leave the ship. MSC adds it to your onboard account the night after each Greek port and does not charge it if you stay on board.',
+        'source' => 'https://www.msccruises.com/manage-booking/before-you-go/cruise-passenger-fee',
+        'source_name' => 'MSC Cruises destination fees page'],
+    'iceland' => ['place' => 'Iceland',
+        'rows' => [['Infrastructure fee, international voyages', 'ISK 1,600']],
+        'unit' => 'per passenger, for each started 24 hours in Icelandic ports',
+        'note' => 'The ship pays it for everyone on board, whether or not you go ashore. MSC charges it to your onboard account after leaving Iceland and says the rate was cut from ISK 2,500 in 2025.',
+        'source' => 'https://island.is/en/manuals/guidelines-on-vat-in-tourism/1-sale-of-accomodation-services',
+        'source_name' => 'Iceland government tax guide, section 1.5'],
+    'japan' => ['place' => 'Japan',
+        'rows' => [['International Tourist Tax, each departure from Japan', '¥3,000']],
+        'unit' => 'per person, per departure',
+        'note' => 'Raised from ¥1,000 on 1 July 2026 and paid by visitors and Japanese nationals alike. Cruise lines collect it on board when the ship leaves Japan for another country; MSC exempts infants under 2.',
+        'source' => 'https://www.japan.travel/en/plan/international-tourist-tax/',
+        'source_name' => 'Japan National Tourism Organization'],
+    'barcelona' => ['place' => 'Barcelona',
+        'rows' => [
+            ['Ship in port 12 hours or less: €6 Catalan tax plus €5 city surcharge', '€11'],
+            ['Ship in port more than 12 hours: €4 Catalan tax plus €5 city surcharge', '€9'],
+        ],
+        'unit' => 'per person, per day or part of a day',
+        'note' => 'These rates run from 1 April 2026 to 31 March 2027. The city surcharge goes up to €6 on 1 April 2027.',
+        'source' => 'https://atc.gencat.cat/ca/tributs/ieet/quota-tributaria/',
+        'source_name' => 'Catalan Tax Agency tariff table'],
+    'dominican' => ['place' => 'Dominican Republic (La Romana)',
+        'rows' => [
+            ['Starting your cruise there: exit fee', 'US$30'],
+            ['Ending your cruise there: tourist card', 'US$10'],
+        ],
+        'unit' => 'per person',
+        'note' => 'Dominican citizens, legal residents, holders of a valid Dominican visa and Brazilian nationals do not pay the tourist card. MSC Fly and Cruise guests using La Romana airport skip both fees only when they land on embarkation day and fly out on disembarkation day.',
+        'source' => 'https://www.msccruises.com/manage-booking/before-you-go/cruise-passenger-fee',
+        'source_name' => 'MSC Cruises destination fees page'],
+];
+
+/** GET /cruise-port-fees */
+function cruise_fees_page(array $a): void {
+    $meta = [
+        'title' => 'Cruise port fees 2026: passenger taxes in Greece, Iceland, Japan and Barcelona | RuinMyTrip',
+        'description' => 'What a cruise passenger pays per port in Mykonos, Santorini and the rest of Greece, Iceland, Japan, Barcelona and La Romana, read from official pages, with when it lands on your onboard bill.',
+        'canonical' => url('cruise-port-fees'),
+    ];
+    view('cruise_fees', [], $meta);
+}
