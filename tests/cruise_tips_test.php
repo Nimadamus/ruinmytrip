@@ -13,6 +13,6 @@ foreach (RMT_CRUISE_TIPS as $k => $l) {
     foreach ($l['tiers'] as [$label, $rate]) $chk($label !== '' && $rate > 10 && $rate < 40, "rate $k $label");
     $chk(!preg_match('/[\x{2013}\x{2014}]/u', json_encode($l, JSON_UNESCAPED_UNICODE)), "no dashes $k");
 }
-$chk(!isset(RMT_CRUISE_TIPS['msc']) && !isset(RMT_CRUISE_TIPS['disney']), 'unread lines left out');
+$chk(RMT_CRUISE_TIPS['msc']['tiers'][1][1] === 17.00 && RMT_CRUISE_TIPS['disney']['tiers'][1][1] === 16.00, 'msc and disney rates');
 echo $fail ? "$fail failed\n" : "ok\n";
 exit($fail ? 1 : 0);

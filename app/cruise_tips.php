@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Cruise gratuity calculator (2026-12-10): /cruise-gratuities.
  *
  * Every rate below was read on the line's own US page on RMT_CRUISE_TIPS_READ, quoted in the source
- * comment beside it. A line whose page could not be read (MSC, Disney) is left out, never guessed.
+ * comment beside it. A line whose page cannot be read is left out, never guessed.
  * Princess: the page body (20/19/18) wins over its older FAQ schema block (19/18/17).
  */
 const RMT_CRUISE_TIPS_READ = '2026-12-10';
@@ -34,6 +34,14 @@ const RMT_CRUISE_TIPS = [
         'tiers' => [['The Retreat', 24.50], ['Concierge and AquaClass', 20.50], ['Inside, oceanview and veranda', 19.50]],
         'extra' => '20% is added to drink package prices.',
         'source' => 'https://www.celebritycruises.com/faqs/while-on-board'],
+    'msc' => ['name' => 'MSC',
+        'tiers' => [['MSC Yacht Club', 23.00], ['All other staterooms', 17.00]],
+        'extra' => 'Caribbean, Alaska and USA sailings booked from 11 May 2026, guests aged 2 and older. Other regions and earlier bookings use different rates.',
+        'source' => 'https://www.msccruisesusa.com/service-charges'],
+    'disney' => ['name' => 'Disney',
+        'tiers' => [['Concierge staterooms and suites', 27.25], ['All other staterooms', 16.00]],
+        'extra' => 'A recommended amount per guest, infants and children included; adjust it at Guest Services on board. 18% is added to bar, beverage, adult dining and spa tabs.',
+        'source' => 'https://disneycruise.disney.go.com/faq/onboard-services/gratuities/'],
 ];
 
 /** Total for one stay: rate x guests x nights, in cents to avoid float drift. */

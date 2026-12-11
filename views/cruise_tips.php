@@ -56,7 +56,7 @@
         <?php endforeach; endforeach; ?>
       </tbody>
     </table></div>
-    <p class="muted">Week for 2 means 7 nights, 2 guests. Each rate comes from the line's own US page (linked on its name), read <?= e(date('j F Y', strtotime(RMT_CRUISE_TIPS_READ))) ?>. MSC and Disney are not listed because we could not read their official pages. Lines change these amounts, so your booking is the final word.</p>
+    <p class="muted">Week for 2 means 7 nights, 2 guests. Each rate comes from the line's own US page (linked on its name), read <?= e(date('j F Y', strtotime(RMT_CRUISE_TIPS_READ))) ?>. Lines change these amounts, so your booking is the final word.</p>
   </section>
 
   <section class="tt-table">
