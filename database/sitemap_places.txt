@@ -86,3 +86,5 @@ warsaw-rising-museum
 westminster-abbey-london
 whitney-museum-of-american-art-new-york-city
 zeughauskeller-zurich
+esperit-sants-barcelona
+le-rapido-paris
