@@ -1,3 +1,4 @@
+- 12/10 9:21 PM PST: NEW /cruise-port-fees (6cdfee1, rollback image rollback_20261210_31f165f): Greece, Iceland, Japan, Barcelona, Dominican Republic fees read 12/10 from official pages; Venice, Amsterdam, Alaska left out (unreadable or conflicting). In sitemap-core, footer, linked from /cruise-gratuities; GSC indexing requested 12/10.
 - 12/10 PM: NEW /cruise-gratuities calculator, 8 lines (MSC + Disney added 8:54 PM PST, 31f165f, rollback image rollback_20261210_f9904ca), rates read verbatim 12/10 from each line official page; in sitemap, footer, planner link.
 - 12/10 PM: Nima "forget reddit": Drafts B and C dropped, no Reddit work.
 - 12/10 ~2:30 PM PST: Nima "proceed" = yes to post Draft B; posting BLOCKED, the Chrome extension refuses reddit.com ("not allowed due to safety restrictions"). Draft C sign-off = ruinmytrip.com; not sent, reddit blocked by extension.
