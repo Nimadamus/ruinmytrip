@@ -442,7 +442,7 @@
       <?php if (!$reviews): ?>
         <div class="empty-cta">
           <h3>Be the first traveler to review <?= e($d['name']) ?></h3>
-          <p class="muted" style="margin:0">The editorial review above is desk research. What this page actually needs is somebody who went. If that is you, the honest version, including the part that went wrong, is worth more here than a polished one.</p>
+          <p class="muted" style="margin:0">Been to <?= e($d['name']) ?>? Tell the next traveler what went wrong, not only what went right.</p>
           <ol class="empty-steps">
             <li>Rate it out of five, plus safety and value.</li>
             <li>Say what was great, in specifics.</li>
@@ -582,7 +582,7 @@
       <div class="card"><div class="card-body">
         <h3>Who's going</h3>
         <p class="hint">Destination + date range only. Never precise location.</p>
-        <?php if (!$going): ?><p class="muted">Going here? Add your trip and be the first traveler people find.</p><?php endif; ?>
+        <?php if (!$going): ?><p class="muted">Going to <?= e($d['name']) ?>? Add your trip.</p><?php endif; ?>
         <ul class="list-plain">
           <?php foreach ($going as $g): ?>
             <li class="meta-row" style="justify-content:flex-start">

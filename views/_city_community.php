@@ -45,14 +45,12 @@ $stats = array_values(array_filter([
            they already knew there was one. One line, signed out only, so a member never reads an
            explanation of a site they use. */ ?>
   <?php if (!$me): ?>
-    <p class="cc-what">RuinMyTrip is where you find the people traveling where you are going.
-      Post your dates, see whose overlap, and ask the travelers who have been.</p>
+    <p class="cc-what">Find who is going to <?= e($cityName) ?> when you are, and ask the travelers who have been.</p>
   <?php endif; ?>
 
   <div class="cc-head">
     <div class="cc-head-text">
       <h2 id="city-community-h">The <?= e($cityName) ?> community</h2>
-      <p class="hint" style="margin:.15rem 0 0">Travelers who have been, are going, or are asking. Follow it and its questions, reviews and meetups come to you.</p>
     </div>
     <div class="cc-actions">
       <?php if ($me): ?>
@@ -165,7 +163,7 @@ $stats = array_values(array_filter([
           <button class="btn btn-accent">Post to <?= e($cityName) ?></button>
           <a class="btn btn-ghost" href="<?= e(url('login?return=' . rawurlencode('/d/' . $d['slug'] . '#city-ask'))) ?>">Sign in</a>
         </div>
-        <p class="hint" style="margin:8px 0 0">Next: a free account, and it goes up under your name. Answers come from travelers who have been there or are going.</p>
+        <p class="hint" style="margin:8px 0 0">Posting needs a free account.</p>
       </form>
     <?php endif; ?>
   </div>
@@ -201,7 +199,7 @@ $stats = array_values(array_filter([
               <span class="hint">@<?= e((string) $b['username']) ?> · <?= e(rmt_live_range((string) $b['date_from'], (string) $b['date_to'])) ?></span></li>
           <?php endforeach; ?></ul>
         <?php else: ?>
-          <p class="hint" style="margin:0 0 8px">Add your dates and we tell you when another traveler will be here at the same time.</p>
+          <p class="hint" style="margin:0 0 8px">Add your dates to see who overlaps.</p>
         <?php endif; ?>
         <?php if ($ccX['buddies']): ?><a class="btn btn-ghost btn-sm" data-cta="cta_buddy" data-destination-id="<?= (int) $d['id'] ?>"
            href="<?= e($me ? url('buddies/new?dest=' . rawurlencode((string) $d['slug'])) : url('plan?buddy=1&cta=cta_buddy&d=' . rawurlencode((string) $d['slug']))) ?>">Find a travel buddy</a><?php endif; ?>

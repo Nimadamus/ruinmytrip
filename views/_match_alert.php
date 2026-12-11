@@ -13,7 +13,7 @@ $maMin = date('Y-m-d');
 <section class="match-alert card" id="match-alert">
   <div class="card-body">
     <h2><?= e($ma['heading'] ?? 'Going to ' . $maDest['name'] . '? Get told when another traveler overlaps your dates.') ?></h2>
-    <p class="hint" style="margin:0 0 12px">No account needed. One email to confirm, then we only write when somebody real posts dates that cross yours.</p>
+    <p class="hint" style="margin:0 0 12px">No account needed. We only email when real dates cross yours.</p>
     <form method="post" action="<?= e(url('alerts')) ?>" class="ma-form">
       <?= csrf_field() ?>
       <input type="hidden" name="destination_id" value="<?= (int) $maDest['id'] ?>">
@@ -30,7 +30,7 @@ $maMin = date('Y-m-d');
         </select></label>
       </div>
       <button class="btn btn-accent" type="submit">Alert me</button>
-      <p class="hint" style="margin:8px 0 0">Make an account later and these dates become your trip, so the travelers you overlap can find you too. Turn the alert off from any email.</p>
+      <p class="hint" style="margin:8px 0 0">Turn it off from any email.</p>
     </form>
   </div>
 </section>
