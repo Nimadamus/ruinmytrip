@@ -14,7 +14,7 @@
   <?php if ($intent !== null): ?>
     <p style="font-size:1.05rem;margin:0 0 10px"><b><?= e($intent) ?></b></p>
   <?php endif; ?>
-  <p class="muted">Save a city checklist, post your dates or share a review. Free for ages 16+.
+  <p class="muted">Join our free travel community for ages 16+. Save a city checklist, post your dates or share a review.
     <a href="<?= e(url('start')) ?>">How it works</a>.</p>
   <?php if ($errors): ?><div class="errors" role="alert" tabindex="-1" autofocus><ul><?php foreach($errors as $e):?><li><?= e($e) ?></li><?php endforeach;?></ul></div><?php endif; ?>
   <form method="post" action="<?= e(url('register')) ?>"><?= csrf_field() ?>
