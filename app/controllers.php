@@ -650,7 +650,9 @@ function destination_travelers(array $a): void {
                                                 $winTo !== '' ? $winTo : null, 8);
     $pcRobots = rmt_city_member_signal((int) $d['id']) > 0 ? 'index, follow' : 'noindex,follow';
     rmt_page_cache_begin($pcKey);
-    view('destination_travelers', ['d' => $d, 'me' => $me, 'hub' => $hub, 'myGoing' => $myGoing,
+    $planningPlaces = !$cityRecs && !$cityPlans && rmt_city_top_places_enabled()
+        ? rmt_city_reading_list((int) $d['id']) : [];
+    view('destination_travelers', ['planningPlaces' => $planningPlaces, 'd' => $d, 'me' => $me, 'hub' => $hub, 'myGoing' => $myGoing,
                                    'hereNow' => $hereNow, 'cityPhotos' => $cityPhotos,
                                    'openLocals' => $locals, 'cityPlans' => $cityPlans,
                                    'cityPopular' => $cityPopular, 'winFrom' => $winFrom,
@@ -1732,8 +1734,8 @@ function reviews_index(array $a): void {
     }
     authors_fill($reviews);
     view('reviews_index', compact('reviews','mine','cat','sort','me'), [
-        'title'=>$mine ? 'Your reviews | RuinMyTrip' : '2026 destination reviews: taxes, tickets, what nearly ruins it | RuinMyTrip',
-        'description'=>'Honest 2026 reviews of destinations, hotels, restaurants and attractions: current prices, tourist taxes, and the part that nearly ruins the trip.',
+        'title'=>$mine ? 'Your reviews | RuinMyTrip' : 'Travel reviews and editorial guides | RuinMyTrip',
+        'description'=>'Browse traveler reviews and clearly labeled editorial guides to destinations, hotels, restaurants and attractions. Share what you paid and what surprised you.',
         'breadcrumbs'=>[['name'=>'Home','url'=>url()],['name'=>'Reviews','url'=>url('reviews')]],
     ]);
 }
@@ -1992,6 +1994,9 @@ function blog_show(array $a): void {
         $blogMore['guide'] = q_one("SELECT g.slug, g.title FROM guides g JOIN users u ON u.id = g.user_id
                                      WHERE g.destination_id = ? AND g.status = 'published' AND g.premium = 0 AND u.role = ?
                                      ORDER BY g.id LIMIT 1", [(int) $blogDest['id'], RMT_EDITORIAL_ROLE]);
+        if ($isEd && $blogCities === 1 && rmt_blog_topic((string) $p['slug']) === 'tax') {
+            $blogMore['places'] = rmt_city_reading_list((int) $blogDest['id']);
+        }
         $blogMore['buddies'] = rmt_buddy_landing_for_dest((string) $blogDest['slug'], (string) $blogDest['country']);
     }
     /* Notes of the same kind from other cities, never one the city block above already lists. */
@@ -3548,12 +3553,13 @@ function rmt_trip_validate(array $in): array {
     $toTs   = $to !== '' ? strtotime($to) : false;
     if (($from !== '') !== ($to !== '')) {
         $errors[] = 'Give both the day you arrive and the day you leave, or neither.';
-    } elseif ($from !== '' && (!$fromTs || !$toTs)) {
+    } elseif ($from !== '' && ($fromTs === false || $toTs === false
+        || date('Y-m-d', $fromTs) !== $from || date('Y-m-d', $toTs) !== $to)) {
         $errors[] = 'Those dates are not real dates.';
-    } elseif ($fromTs && $toTs && $toTs < $fromTs) {
+    } elseif ($from !== '' && $toTs < $fromTs) {
         $errors[] = 'The day you leave cannot be before the day you arrive.';
-    } elseif ($fromTs && $toTs && ($toTs - $fromTs) > 400 * 86400) {
-        $errors[] = 'That range is longer than a year.';
+    } elseif ($from !== '' && (new DateTimeImmutable($from))->diff(new DateTimeImmutable($to))->days > 400) {
+        $errors[] = 'Choose a stay of 400 nights or fewer.';
     }
     /* How they are travelling this time, from the same four words a profile uses rather than a
        second vocabulary meaning the same thing. Unanswered is a real answer and stays null: the
@@ -3588,8 +3594,8 @@ function rmt_trip_validate(array $in): array {
     return ['ok' => !$errors, 'errors' => $errors, 'data' => [
         'title' => $title, 'body' => $body, 'destination_id' => $dest ?: null,
         'cover_url' => $cover, 'visited_on' => $visited ?: null,
-        'date_from' => $fromTs ? date('Y-m-d', $fromTs) : null,
-        'date_to'   => $toTs ? date('Y-m-d', $toTs) : null,
+        'date_from' => $fromTs !== false ? date('Y-m-d', $fromTs) : null,
+        'date_to'   => $toTs !== false ? date('Y-m-d', $toTs) : null,
         'visibility' => $vis,
         'travel_style' => $style ?: null,
         'open_to_meeting' => $meetVal,
@@ -8196,17 +8202,25 @@ function tourist_tax_page(array $a): void {
     $rooms = $clamp('rooms', 1, 10);
     $tierKey = input('tier');
     $priceIn = input('price');
+    $arrival = $slug === 'vienna' ? input('arrival') : '';
+    $stayError = false;
     $result = null;
     if ($city) {
         if (!isset($city['tiers'][$tierKey])) $tierKey = (string) array_key_first($city['tiers']);
         $needsPrice = rmt_tt_needs($city)['price'];
         $price = is_numeric($priceIn) ? max(0.0, min(100000000.0, (float) $priceIn)) : null;
         if (!$needsPrice || $price !== null) {
-            $result = rmt_tt_estimate($city, $city['tiers'][$tierKey], $nights, $people, $rooms, (float) $price);
+            if ($needsPrice) $priceIn = (string) $price;
+            if ($slug === 'vienna') {
+                $result = rmt_tt_vienna_stay($arrival, $nights, $rooms, (float) $priceIn);
+                $stayError = $result === null;
+            } else {
+                $result = rmt_tt_estimate($city, $city['tiers'][$tierKey], $nights, $people, $rooms, (float) $priceIn);
+            }
         }
     }
     $meta = [
-        'title' => 'Tourist tax calculator 2026: what your stay really adds | RuinMyTrip',
+        'title' => 'Tourist tax calculator by city | 2026 rates and 2027 changes',
         'description' => 'Work out the 2026 tourist tax for your stay in ' . count($cities) . ' cities, from Paris and Rome to Tokyo and New York. Free, no account needed, with the sources for every rate.',
         'canonical' => url('tourist-tax-calculator'),
     ];
@@ -8220,7 +8234,7 @@ function tourist_tax_page(array $a): void {
                       'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0],
                           'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], rmt_tt_faq())]);
     }
-    view('tourist_tax', compact('cities', 'slug', 'city', 'tierKey', 'nights', 'people', 'rooms', 'priceIn', 'result'), $meta);
+    view('tourist_tax', compact('arrival', 'stayError', 'cities', 'slug', 'city', 'tierKey', 'nights', 'people', 'rooms', 'priceIn', 'result'), $meta);
 }
 
 /** POST /map/save: keep the map on the member's profile. Signed out goes to Join and comes back. */

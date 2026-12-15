@@ -97,8 +97,9 @@ $extraFields = static function () use ($val, $opt): void { ?>
 <label for="visited_on">When were you there? <?= $opt ?></label>
 <input type="date" id="visited_on" name="visited_on" max="<?= date('Y-m-d') ?>" value="<?= $val('visited_on') ?>">
 <label for="what_great">What was great? <?= $opt ?></label>
-<textarea id="what_great" name="what_great" rows="3" maxlength="2000"
+<textarea aria-describedby="visit-tip" id="what_great" name="what_great" rows="3" maxlength="2000"
           placeholder="The part worth the trip."><?= $val('what_great') ?></textarea>
+<p class="hint" id="visit-tip">Help the next visitor with the month you went, what you paid and one tip from your visit. Leave out booking numbers and contact details.</p>
 <label for="what_ruined">What nearly ruined the trip? <?= $opt ?></label>
 <textarea id="what_ruined" name="what_ruined" rows="3" maxlength="2000"
           placeholder="The thing you wish someone had warned you about."><?= $val('what_ruined') ?></textarea>

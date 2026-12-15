@@ -197,6 +197,8 @@ ok('every field still exists on the page',
    && str_contains($tn, "name=\"visibility\"") && str_contains($tn, "name=\"travel_style\""), true);
 ok('and the disclosure is only drawn for a prefilled arrival',
    substr_count($tn, 'if ($tnPrefilled)'), 2);
+ok('audience is selectable before the first submit button',
+   strpos($tn, 'name="visibility"') < strpos($tn, 'type="submit">Post this trip'), true);
 ok('nothing is decided for them', str_contains($tn, 'you can change any of that'), true);
 
 echo "ALL FIRST TRIP FLOW TESTS PASS ({$pass})\n";

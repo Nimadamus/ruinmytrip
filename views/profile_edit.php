@@ -50,8 +50,11 @@
     </p>
 
     <label for="bio">Bio</label>
-    <textarea id="bio" name="bio" rows="4" maxlength="600"
+    <textarea aria-describedby="bio-help" id="bio" name="bio" rows="4" maxlength="600"
               placeholder="Where you have been, what you look for in a trip."><?= e($p['bio'] ?? '') ?></textarea>
+    <p class="hint" id="bio-help">Describe your travel pace and a shared activity you enjoy. Keep hotel names, exact plans and contact details private.</p>
+    <output for="bio" hidden data-bio-count aria-live="off"></output>
+    <script defer src="<?= e(rmt_asset('assets/js/travel-inputs.js')) ?>"></script>
 
     <?php /* Optional, and a short list rather than a text box, because this is something other
              travelers filter by: "solo travelers in Lisbon" is a question the site can only answer

@@ -17,7 +17,7 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
   <header class="tt-head">
     <p class="tt-kicker">Free travel tool</p>
     <h1>Tourist tax calculator</h1>
-    <p class="muted">Pick a city and see what its 2026 tourist tax adds to your stay. No account needed.</p>
+    <p class="muted">Pick a city and see what its 2026 tourist tax adds to your stay. Compare 2027 changes below. No account needed.</p>
   </header>
 
   <form class="tt-form card" method="get" action="<?= e(url('tourist-tax-calculator')) ?>" data-tt-form>
@@ -39,33 +39,56 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
           </select>
         </label>
       <?php endif; ?>
-      <label><span>Nights</span><input type="number" name="nights" min="1" max="60" value="<?= e((string) $nights) ?>" inputmode="numeric"></label>
+      <?php if ($slug === 'vienna'): ?>
+        <label class="tt-wide"><span>Vienna arrival for 2026 or 2027</span>
+          <input name="arrival" type="date" min="2026-07-01" max="2027-12-31" value="<?= e($arrival) ?>" required>
+          <small>The rate changes on 1 July 2027.
+            <a href="https://www.wien.gv.at/pdf/ma06/ortstaxe-faq.pdf">Vienna tax office FAQ (PDF, German)</a></small>
+        </label>
+      <?php endif; ?>
+      <label><span>Nights</span><input type="number" name="nights" required min="1" max="60" value="<?= e((string) $nights) ?>" inputmode="numeric"></label>
       <?php if ($needs['people']): ?>
-        <label><span>People who pay</span><input type="number" name="people" min="1" max="20" value="<?= e((string) $people) ?>" inputmode="numeric"></label>
+        <label><span>People who pay</span><input type="number" name="people" required min="1" max="20" value="<?= e((string) $people) ?>" inputmode="numeric"></label>
       <?php endif; ?>
       <?php if ($needs['rooms']): ?>
-        <label><span>Rooms</span><input type="number" name="rooms" min="1" max="10" value="<?= e((string) $rooms) ?>" inputmode="numeric"></label>
+        <label><span>Rooms</span><input type="number" name="rooms" required min="1" max="10" value="<?= e((string) $rooms) ?>" inputmode="numeric"></label>
       <?php endif; ?>
       <?php if ($needs['price']): ?>
-        <label class="tt-wide"><span><?= $needs['per_person_price'] ? 'Price per person per night' : 'Room price per night' ?> (<?= e($city['cur']) ?>)</span>
-          <input type="number" name="price" min="0" step="any" value="<?= e($priceIn) ?>" inputmode="decimal" required></label>
+        <label class="tt-wide"><span><?= $needs['per_person_price'] ? 'Price per person per night' : 'Room price per night' ?><?= $slug === 'amsterdam' ? ' before VAT' : ($slug === 'vienna' ? ' excluding breakfast, VAT and local tax' : '') ?> (<?= e($city['cur']) ?>)</span>
+          <input type="number" name="price" min="0" max="100000000" step="0.01" value="<?= e($priceIn) ?>" inputmode="decimal" required></label>
       <?php endif; ?>
     <?php endif; ?>
     <button class="btn btn-accent tt-wide" type="submit"><?= $city ? 'Work it out' : 'Next' ?></button>
   </form>
 
+  <?php if ($stayError): ?>
+    <p role="alert">Enter a valid arrival date. Every night must fall between 1 July 2026 and 31 December 2027.</p>
+  <?php endif; ?>
   <?php if ($result): ?>
     <section class="tt-result card" aria-live="polite">
-      <p class="tt-kicker"><?= e($city['name']) ?> tourist tax for this stay</p>
+      <p class="tt-kicker"><?= e($city['name']) ?> tourist tax · <?= isset($result['detail']) ? 'stay estimate' : '2026 estimate' ?></p>
       <p class="tt-total"><?= e(rmt_tt_money($result['total'], $city['cur'])) ?></p>
+      <?php if (isset($result['detail'])): ?>
+        <p><?= e($result['detail']) ?></p>
+      <?php else: ?>
       <p class="muted"><?= e(rmt_tt_money($result['per_night'], $city['cur'])) ?> a night for <?= e((string) $result['paid_nights']) ?> <?= $result['paid_nights'] === 1 ? 'night' : 'nights' ?><?php if ($result['paid_nights'] < $result['nights']): ?>. <?= e($city['name']) ?> stops charging after <?= e((string) $result['paid_nights']) ?>, so the rest of your <?= e((string) $result['nights']) ?> nights are free of it<?php endif; ?>.</p>
+      <?php endif; ?>
+      <?php if ($next = rmt_tt_amsterdam_comparison($slug, $nights, $rooms, (float) $priceIn)): ?>
+        <aside aria-label="Amsterdam 2027 comparison">
+          <h2>Same stay in 2027</h2>
+          <p><strong><?= e(rmt_tt_money($next['total'], $city['cur'])) ?></strong> at <?= e((string) $next['pct']) ?>% of the room price before VAT.
+            That adds <?= e(rmt_tt_money($next['total'] - $result['total'], $city['cur'])) ?> compared with 2026.</p>
+          <p>Each estimate assumes all nights fall in one year. For a stay over New Year, confirm the split with your accommodation.</p>
+          <a href="https://www.amsterdam.nl/nieuws-uit-b-en-w-23-september-2026">Amsterdam’s 2027 rate announcement</a>
+        </aside>
+      <?php endif; ?>
       <?php if ($city['tip'] !== ''): ?><p><?= e($city['tip']) ?></p><?php endif; ?>
       <p class="tt-links">
         <a href="<?= e(url('blog/' . $city['note'])) ?>">How <?= e($city['name']) ?> charges it, with sources</a>
-        <?php if ($city['dest'] !== ''): ?><a href="<?= e(url('d/' . $city['dest'])) ?>">See who is going to <?= e($city['name']) ?></a><?php endif; ?>
+        <?php if ($city['dest'] !== ''): ?><a href="<?= e(url('d/' . $city['dest'] . '/travelers')) ?>">See who is going to <?= e($city['name']) ?></a><?php endif; ?>
       </p>
       <?php /* Email me this calculation (2026-11-23): the answer they just got, kept, plus reminders if they add a date. */
-            $ttPage = '/tourist-tax-calculator?' . http_build_query(array_filter(['city' => $slug, 'tier' => $tierKey, 'nights' => $nights, 'people' => $people, 'rooms' => $rooms, 'price' => $priceIn], static fn($v) => $v !== '' && $v !== null)); ?>
+            $ttPage = '/tourist-tax-calculator?' . http_build_query(array_filter(['city' => $slug, 'tier' => $tierKey, 'nights' => $nights, 'people' => $people, 'rooms' => $rooms, 'price' => $priceIn, 'arrival' => $arrival], static fn($v) => $v !== '' && $v !== null)); ?>
       <form method="post" action="<?= e(url('updates')) ?>" class="ma-form" id="byg" style="margin:14px 0 0;padding:12px 0 0;border-top:1px solid #e5e7eb">
         <?= csrf_field() ?>
         <input type="hidden" name="topic" value="tax"><input type="hidden" name="city" value="<?= e($slug) ?>">
@@ -85,7 +108,7 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
 
   <section class="tt-table">
     <h2>2026 tourist tax by city</h2>
-    <div class="tt-scroll"><table>
+    <div class="tt-scroll" role="region" tabindex="0" aria-label="2026 rates by city"><table>
       <thead><tr><th>City</th><th>2026 rate</th><th><span class="sr-only">Calculator</span></th></tr></thead>
       <tbody>
         <?php foreach ($cities as $k => $c): ?>
@@ -101,8 +124,8 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
   <section class="tt-table" id="same-trip">
     <h2>Same trip, <?= count($cmp) ?> euro cities: what the tax adds</h2>
     <p class="muted">Two adults, one room, four nights at 200 euros a night before VAT, in a four star hotel where the city charges by category (Dubrovnik in high season).</p>
-    <div class="tt-scroll"><table>
-      <thead><tr><th>City</th><th>Tax now</th><th>2027</th></tr></thead>
+    <div class="tt-scroll" role="region" tabindex="0" aria-label="Compare annual estimates"><table>
+      <thead><tr><th>City</th><th>2026 tax</th><th>2027</th></tr></thead>
       <tbody>
         <?php foreach ($cmp as $r): ?>
           <tr><td><a href="<?= e(url('blog/' . $r['note'])) ?>"><?= e($r['name']) ?></a></td>
@@ -112,7 +135,7 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
       </tbody>
     </table></div>
     <p class="muted">Worked out from the same rates as the calculator above. VAT and booking fees are not included.</p>
-    <p class="tt-links"><a href="<?= e(url('tourist-tax-2027')) ?>">Every European tourist tax change for 2027, ranked</a> <a href="<?= e(url('tourist-tax-calculator/embed')) ?>">Put this calculator on your site</a></p>
+    <p class="tt-links"><a href="<?= e(url('tourist-tax-2027')) ?>">Compare 2027 tourist tax changes</a> <a href="<?= e(url('tourist-tax-calculator/embed')) ?>">Put this calculator on your site</a></p>
   </section>
 
   <?php if (!$result): $byg = ['topic' => 'tax', 'city' => $slug, 'name' => (string) ($city['name'] ?? ''), 'source' => 'tax_calc',

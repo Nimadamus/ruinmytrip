@@ -19,7 +19,7 @@
             <small class="v2-place-score"><?php if ($tpN > 0): ?>★ <?= number_format((float) $tp['traveler_avg'], 1) ?> · <?= $tpN ?> <?= $tpN === 1 ? 'review' : 'reviews' ?><?php elseif ((int) $tp['has_editorial'] > 0): ?>RuinMyTrip guide<?php else: ?>Hours and directions<?php endif; ?></small>
           </span>
         </a>
-        <a class="v2-place-rate" rel="nofollow" data-cta="city_rate" href="<?= e(url('review/new?place=' . (int) $tp['id'] . '&src=destination')) ?>">Rate</a>
+        <a class="v2-place-rate" rel="nofollow" aria-label="Rate <?= e($tp['name']) ?>" data-cta="city_rate" href="<?= e(url('review/new?place=' . (int) $tp['id'] . '&src=destination')) ?>">Rate</a>
       </article>
     <?php endforeach; ?>
   </div>

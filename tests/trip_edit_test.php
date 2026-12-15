@@ -122,6 +122,10 @@ $check('a title given is a title kept', $v['data']['title'] ?? '', 'My own name 
 
 $v = rmt_trip_validate(['destination_id' => '1', 'date_from' => '2027-03-03']);
 $check('half a date range is still refused', $v['ok'], false);
+$v = rmt_trip_validate(['destination_id' => '1', 'date_from' => '2027-02-29', 'date_to' => '2027-03-02']);
+$check('an impossible arrival cannot silently roll into March', $v['ok'], false);
+$v = rmt_trip_validate(['destination_id' => '1', 'date_from' => '2028-02-29', 'date_to' => '2028-03-01']);
+$check('a real leap day is valid', $v['ok'], true);
 
 $v = rmt_trip_validate(['date_from' => '2027-03-03', 'date_to' => '2027-03-10']);
 $check('dates with no city is not a plan, so it needs a story', $v['ok'], false);

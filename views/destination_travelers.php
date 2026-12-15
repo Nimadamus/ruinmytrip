@@ -146,6 +146,18 @@ $planUrl = static function (array $over) use ($d, $winFrom, $winTo, $winSource, 
     <?php endif; ?>
   <?php endif; ?>
 
+  <?php if (!empty($planningPlaces)): ?>
+    <section aria-labelledby="planning-ideas">
+      <h2 id="planning-ideas">Ideas for a day in <?= e($city) ?></h2>
+      <p class="hint">Browse place guides before making plans. These are places to consider, not scheduled meetups.</p>
+      <ul>
+        <?php foreach ($planningPlaces as $place): ?>
+          <li><a href="<?= e(url('p/' . $place['slug'])) ?>"><?= e($place['name']) ?></a> · <?= e(rmt_place_type_label($place['type'])) ?></li>
+        <?php endforeach; ?>
+      </ul>
+    </section>
+  <?php endif; ?>
+
   <?php /* The answer half of the loop. Somebody planned it, went, and said it was worth it, and
            that sentence is the thing the next traveler came here for. Names attached, counts of
            people, and nothing at all when nobody has answered yet. */ ?>

@@ -59,7 +59,7 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
       <p class="v2-hx-eyebrow">Honest travel, before you book</p>
       <?php if ($p1Home): ?>
       <h1 class="v2-hx-h1 p1-hx-h1" id="hx-title">Don't let hidden fees, scams, and tourist traps <span class="v2-hx-accent">ruin your trip.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
-      <p class="v2-hx-lede">Search real traveler warnings on surprise taxes, overrated attractions, and local gotchas before you go.</p>
+      <p class="v2-hx-lede">Check local fees and scams, save a city checklist and share what surprised you. We label our research separately from traveler reports.</p>
       <?php else: ?>
       <h1 class="v2-hx-h1" id="hx-title">Find out what could ruin <br class="v2-hx-br">your trip, <span class="v2-hx-accent">before it does.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
       <p class="v2-hx-lede">The tourist traps, hidden fees and travel scams travelers wish somebody had warned them about. Read real reviews, real warnings and real experiences so you can travel smarter, safer and better prepared.</p>
@@ -97,18 +97,23 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
         <h2 id="hx-pop"><span class="v2-hx-plane"><?= $hxSvg('warn', 26) ?></span>Know before you go</h2>
         <a href="<?= e(url('explore')) ?>" data-cta="home_dest_all">Explore Traps <?= $hxSvg('arrow', 16) ?></a>
       </div>
+      <nav class="trip-shortcuts" aria-label="Plan your trip">
+        <a href="<?= e(url('tourist-tax-calculator')) ?>">Estimate hotel taxes</a>
+        <a href="<?= e(url('tourist-tax-2027')) ?>">Check 2027 changes</a>
+        <?php if ($p1Going): ?><a href="<?= e(url('buddies')) ?>">Find a travel buddy</a><?php endif; ?>
+      </nav>
       <ul class="p1-top-grid">
         <?php foreach ($p1Top as $i => $pc):
           $pSet = function_exists('rmt_media_srcset') ? rmt_media_srcset((string) $pc['hero_url']) : '';
           $pSrc = $pSet !== '' ? (string) strtok($pSet, ' ') : abs_url((string) $pc['hero_url']);
           $pv = $pc['preview']; ?>
         <li class="p1-top-card">
-          <a class="p1-top-img" href="<?= e(url('d/' . $pc['slug']) . '#warnings') ?>" data-cta="home_city" tabindex="-1" aria-hidden="true"><img src="<?= e($pSrc) ?>"<?php if ($pSet !== ''): ?> srcset="<?= e($pSet) ?>" sizes="(max-width: 700px) 92vw, 380px"<?php endif; ?> alt="" width="380" height="200" loading="<?= $i < 3 ? 'eager' : 'lazy' ?>" decoding="async"></a>
+          <a class="p1-top-img" href="<?= e(url('d/' . $pc['slug']) . '#warnings') ?>" data-cta="home_city" tabindex="-1" aria-hidden="true"><img src="<?= e($pSrc) ?>"<?php if ($pSet !== ''): ?> srcset="<?= e($pSet) ?>" sizes="(max-width: 700px) 92vw, 380px"<?php endif; ?> alt="" width="380" height="200" loading="<?= $i < 1 ? 'eager' : 'lazy' ?>" decoding="async"></a>
           <div class="p1-top-txt">
             <h3><a href="<?= e(url('d/' . $pc['slug']) . '#warnings') ?>" data-cta="home_city"><?= e((string) $pc['name']) ?></a></h3>
             <p class="p1-top-n"><?= (int) $pc['count'] ?> <?= (int) $pc['count'] === 1 ? 'warning' : 'warnings' ?></p>
             <?php if ($pv): ?><p class="p1-top-pv"><span class="p1-tag"><?= e(RMT_P1_IMPACT[$pv['cat']] ?? 'Traveler Report') ?></span> <?= e((string) $pv['title']) ?><?php if (!empty($pv['cost'])): ?> <span class="p1-cost"><?= e((string) $pv['cost']) ?></span><?php endif; ?></p><?php endif; ?>
-            <a class="p1-top-go" href="<?= e(url('d/' . $pc['slug']) . '#warnings') ?>" data-cta="home_checklist">See the full checklist <?= $hxSvg('arrow', 14) ?></a>
+            <a class="p1-top-go" href="<?= e(url('d/' . $pc['slug']) . '#warnings') ?>" data-cta="home_checklist">See <?= e((string) $pc['name']) ?> checklist <?= $hxSvg('arrow', 14) ?></a>
           </div>
         </li>
         <?php endforeach; ?>

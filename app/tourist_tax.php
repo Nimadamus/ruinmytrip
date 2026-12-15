@@ -252,6 +252,37 @@ function rmt_tt_estimate(array $city, array $tier, int $nights, int $people, int
     return ['total' => round($night * $paid, 2), 'paid_nights' => $paid, 'nights' => $nights, 'per_night' => round($night, 2)];
 }
 
+// Vienna MA 6 counts the night of June 30 at the earlier rate.
+// https://www.wien.gv.at/pdf/ma06/ortstaxe-faq.pdf
+function rmt_tt_vienna_stay(string $arrival, int $nights, int $rooms, float $price): ?array {
+    if (!preg_match('/^202[67]-[0-9]{2}-[0-9]{2}$/D', $arrival) || $nights < 1 || $nights > 60) return null;
+    $utc = new DateTimeZone('UTC');
+    $start = DateTimeImmutable::createFromFormat('!Y-m-d', $arrival, $utc);
+    if (!$start || $start->format('Y-m-d') !== $arrival || $arrival < '2026-07-01') return null;
+    if ($start->modify("+$nights days")->format('Y-m-d') > '2028-01-01') return null;
+    $change = new DateTimeImmutable('2027-07-01', $utc);
+    $early = min($nights, max(0, (int) $start->diff($change)->format('%r%a')));
+    $late = $nights - $early;
+    $city = rmt_tt_cities()['vienna'];
+    $first = reset($city['tiers'])['pct'];
+    $second = RMT_TT_COMPARE_2027['vienna']['tier']['pct'];
+    $parts = [];
+    foreach ([[$early, $first], [$late, $second]] as [$n, $pct]) {
+        if ($n) $parts[] = $n . ($n === 1 ? ' night' : ' nights') . ' at ' . $pct . '%';
+    }
+    return ['total' => round($rooms * $price * ($early * $first + $late * $second) / 100, 2),
+            'detail' => 'Arrival ' . $arrival . ' · ' . implode(' + ', $parts)];
+}
+
+// Compare identical stays entirely within each year. Never infer a rate for a mixed stay.
+function rmt_tt_amsterdam_comparison(string $key, int $nights, int $rooms, float $price): ?array {
+    if ($key !== 'amsterdam') return null;
+    $city = rmt_tt_cities()[$key];
+    $tier = RMT_TT_COMPARE_2027[$key]['tier'];
+    $next = rmt_tt_estimate($city, $tier, $nights, 1, $rooms, $price);
+    return ['pct' => $tier['pct'], 'total' => $next['total']];
+}
+
 function rmt_tt_money(float $v, string $cur): string {
     $whole = in_array($cur, ['JPY', 'ISK', 'HUF', 'CZK', 'NOK'], true);
     $n = number_format($v, $whole ? 0 : 2);

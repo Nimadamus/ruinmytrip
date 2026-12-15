@@ -148,7 +148,7 @@ function rmt_p1_warnings(string $destSlug): array {
     $ttKey = function_exists('rmt_tt_key_for_dest') ? rmt_tt_key_for_dest($destSlug) : null;
     if ($ttKey !== null) {
         $c = rmt_tt_cities()[$ttKey];
-        $add('tax', 'fees', (string) $c['rate'], 'Tourist tax on every night in ' . $c['name'],
+        $add('tax', 'fees', (string) $c['rate'], '2026 tourist tax in ' . $c['name'],
              'Hotels and rentals add it on top of the room price, usually at check in or check out. ' . trim((string) $c['tip']),
              url('tourist-tax-calculator?city=' . $ttKey), 'Tourist tax calculator');
         if (function_exists('rmt_tt27_rows')) {

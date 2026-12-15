@@ -26,30 +26,14 @@
       </div>
       <div style="flex:1;min-width:150px">
         <label for="date_to">Leaving</label>
-        <input type="date" id="date_to" name="date_to" value="<?= e(input('date_to')) ?>">
+        <input type="date" aria-describedby="stay-length" id="date_to" name="date_to" value="<?= e(input('date_to')) ?>">
       </div>
     </div>
     <p class="muted" style="margin:.3rem 0 1rem;font-size:.9rem">
-      City and a date range, never anything finer. RuinMyTrip does not show precise or live location.
+      <output id="stay-length" for="date_from date_to" aria-live="polite"></output>
+      <script defer src="<?= e(rmt_asset('assets/js/travel-inputs.js')) ?>"></script>
+      Enter both dates for a plan, or leave both blank for a travel story. Only share a city and date range.
     </p>
-
-    <?php /* Somebody who arrived from a campaign link already has the city and both dates in the
-             form, and the only thing left to do is agree. On a phone the submit button was 1,774
-             pixels away, past a visibility selector, a travel style, a title and a description, all
-             of which are optional. So when the form arrives filled, the same button is offered here
-             and everything below becomes what it always was: optional, and available.
-             Nothing is removed and nothing is decided for them. */ ?>
-    <?php $tnPrefilled = input('destination_id') !== '' && input('date_from') !== '' && input('date_to') !== ''; ?>
-    <?php if ($tnPrefilled): ?>
-      <div style="margin:0 0 18px">
-        <button class="btn btn-primary" type="submit">Post this trip</button>
-        <p class="hint" style="margin:6px 0 0">Public by default, and you can change any of that
-          below or afterwards. Nobody sees your dates until you post them.</p>
-      </div>
-      <details style="margin:0 0 6px"><summary class="btn btn-ghost btn-sm">Add a title, a
-        description, or change who can see it</summary>
-      <div style="padding-top:12px">
-    <?php endif; ?>
 
     <label for="visibility">Who can see this trip</label>
     <select id="visibility" name="visibility">
@@ -57,6 +41,17 @@
       <option value="followers"<?= input('visibility') === 'followers' ? ' selected' : '' ?>>People who follow me</option>
       <option value="private"<?= input('visibility') === 'private' ? ' selected' : '' ?>>Only me</option>
     </select>
+
+    <?php /* Keep the audience visible before either submit button on prefilled trips. */ ?>
+    <?php $tnPrefilled = input('destination_id') !== '' && input('date_from') !== '' && input('date_to') !== ''; ?>
+    <?php if ($tnPrefilled): ?>
+      <div style="margin:0 0 18px">
+        <button class="btn btn-primary" type="submit">Post this trip</button>
+        <p class="hint" style="margin:6px 0 0">Check the city, dates and audience above. If your plans change, you can change any of that later.</p>
+      </div>
+      <details style="margin:0 0 6px"><summary class="btn btn-ghost btn-sm">Add a title, description or travel preferences</summary>
+      <div style="padding-top:12px">
+    <?php endif; ?>
 
     <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
       <p class="eyebrow" style="margin:0 0 10px">Everything below is optional</p>

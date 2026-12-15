@@ -50,7 +50,11 @@
       <?php $href = url('review/'.(int)$r['id'].'/'.($r['slug'] ?: rmt_review_slug($r))); ?>
       <article class="card"><div class="card-body">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-          <span class="stars"><?= stars((int)$r['rating']) ?></span>
+          <?php if (rmt_is_editorial($r)): ?>
+            <span>Researched by RuinMyTrip</span>
+          <?php else: ?>
+            <span class="stars" role="img" aria-label="<?= (int) $r['rating'] ?> out of 5 stars"><?= stars((int)$r['rating']) ?></span>
+          <?php endif; ?>
           <span style="display:flex;gap:6px;align-items:center">
             <?php if ($r['status'] === 'draft'): ?>
               <span class="chip" style="background:#fef3c7;color:#92400e">Draft</span>

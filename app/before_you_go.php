@@ -98,6 +98,8 @@ function rmt_byg_clean_page(string $p): string {
         foreach (['nights' => 60, 'people' => 20, 'rooms' => 10] as $k => $max) {
             if (isset($q[$k]) && ctype_digit((string) $q[$k])) $keep[$k] = (string) max(1, min($max, (int) $q[$k]));
         }
+        if (($keep['city'] ?? '') === 'vienna' && is_string($q['arrival'] ?? null)
+            && preg_match('/^202[67]-[0-9]{2}-[0-9]{2}$/D', $q['arrival'])) $keep['arrival'] = $q['arrival'];
         if (isset($q['price']) && is_numeric($q['price'])) $keep['price'] = (string) max(0, min(100000000, round((float) $q['price'], 2)));
         return '/tourist-tax-calculator' . ($keep ? '?' . http_build_query($keep) : '');
     }
@@ -284,7 +286,7 @@ function rmt_byg_summary(array $s): array {
     if ($topic === 'tax' && $city !== '' && function_exists('rmt_tt_cities') && count($lines) < 2) {
         $c = rmt_tt_cities()[$city] ?? null;
         if ($c) {
-            if (!empty($c['rate'])) $lines[] = 'Tourist tax in ' . (string) $c['name'] . ': ' . (string) $c['rate'] . '.';
+            if (empty($calc) && !empty($c['rate'])) $lines[] = 'Tourist tax in ' . (string) $c['name'] . ': ' . (string) $c['rate'] . '.';
             if (!empty($c['tip'])) $lines[] = (string) $c['tip'];
         }
     }
@@ -311,14 +313,25 @@ function rmt_byg_calc_line(string $page): ?array {
     $rooms = max(1, (int) ($q['rooms'] ?? 1));
     $needsPrice = rmt_tt_needs($c)['price'];
     if ($needsPrice && !isset($q['price'])) return null;
+    if ($q['city'] === 'vienna' && isset($q['arrival'])) {
+        $stay = rmt_tt_vienna_stay((string) $q['arrival'], $nights, $rooms, (float) $q['price']);
+        if (!$stay) return null;
+        $title = 'Vienna tourist tax estimate: ' . rmt_tt_money($stay['total'], 'EUR');
+        return ['title' => $title, 'line' => $title . '. ' . $stay['detail'] . '. Rooms: ' . $rooms
+            . '. Net room price per night: ' . rmt_tt_money((float) $q['price'], 'EUR') . '.'];
+    }
     $e = rmt_tt_estimate($c, $c['tiers'][$tierKey], $nights, $people, $rooms, (float) ($q['price'] ?? 0));
     $label = (string) ($c['tiers'][$tierKey]['label'] ?? '');
     $line = 'Your stay: ' . $nights . ' ' . ($nights === 1 ? 'night' : 'nights') . ', ' . $people . ' ' . ($people === 1 ? 'person' : 'people')
           . ', ' . $rooms . ' ' . ($rooms === 1 ? 'room' : 'rooms') . ($label !== '' ? ', ' . $label : '')
           . ($needsPrice ? ', ' . rmt_tt_money((float) $q['price'], (string) $c['cur']) . ' a night' : '')
-          . '. Tourist tax: ' . rmt_tt_money((float) $e['total'], (string) $c['cur'])
+          . '. Tourist tax (2026 estimate): ' . rmt_tt_money((float) $e['total'], (string) $c['cur'])
           . ' (' . rmt_tt_money((float) $e['per_night'], (string) $c['cur']) . ' a night' . ($e['paid_nights'] < $e['nights'] ? ', charged for ' . $e['paid_nights'] . ' nights' : '') . ').';
-    return ['title' => $c['name'] . ' tourist tax for your stay: ' . rmt_tt_money((float) $e['total'], (string) $c['cur']), 'line' => $line];
+    $next = rmt_tt_amsterdam_comparison((string) $q['city'], $nights, $rooms, (float) ($q['price'] ?? 0));
+    if ($next) {
+        $line .= ' Same stay entirely in 2027 at ' . $next['pct'] . '%: ' . rmt_tt_money($next['total'], $c['cur']) . '. Confirm mixed-year stays with your accommodation.';
+    }
+    return ['title' => $c['name'] . ' tourist tax (2026 estimate): ' . rmt_tt_money((float) $e['total'], (string) $c['cur']), 'line' => $line];
 }
 
 function rmt_byg_summary_html(array $sum): string {

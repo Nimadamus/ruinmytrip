@@ -110,6 +110,16 @@ function rmt_city_top_places(int $destId, int $limit = 12): array {
     return array_slice($keep, 0, $limit);
 }
 
+// Compact reading list for a city-specific cost article or a traveler page with no plans.
+// One bounded query. Only public places with actual editorial text qualify.
+function rmt_city_reading_list(int $destId): array {
+    $rows = q_all("SELECT p.id, p.destination_id, p.name, p.slug, p.type, p.status, pe.what_it_is AS editorial
+                     FROM places p JOIN place_editorial pe ON pe.place_id = p.id
+                    WHERE p.destination_id = ? AND p.status = 'active' AND TRIM(pe.what_it_is) <> ''
+                    ORDER BY p.name, p.id LIMIT 6", [$destId]);
+    return array_values(array_filter($rows, static fn(array $p): bool => !empty(rmt_indexable('place', $p)['ok'])));
+}
+
 /** Is the "Top places" block on the current city page design? RMT_CITY_TOP_PLACES=1, or city v2. */
 function rmt_city_top_places_enabled(): bool {
     return getenv('RMT_CITY_TOP_PLACES') === '1' || rmt_design_v2('city');

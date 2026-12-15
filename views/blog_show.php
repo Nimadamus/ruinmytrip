@@ -89,7 +89,7 @@
                   'source' => 'tax_note', 'return' => '/blog/' . (string) $p['slug'] . '#byg'];
           include __DIR__ . '/_byg_form.php'; } ?>
   <?php endif; ?>
-  <?php $bm = $blogMore ?? []; if (!empty($blogDest) && (!empty($bm['posts']) || !empty($bm['guide']) || !empty($bm['buddies']))): ?>
+  <?php $bm = $blogMore ?? []; if (!empty($blogDest) && (!empty($bm['posts']) || !empty($bm['guide']) || !empty($bm['buddies']) || !empty($bm['places']))): ?>
     <div class="card" style="margin:26px 0 0"><div class="card-body">
       <h2 class="h-card" style="margin:0 0 8px">More on <?= e((string) $blogDest['name']) ?></h2>
       <ul class="list-plain">
@@ -109,11 +109,19 @@
           <li style="margin:0 0 6px"><a href="<?= e(url('d/' . $blogDest['slug'] . '/travelers')) ?>">Travelers going to <?= e((string) $blogDest['name']) ?></a></li>
         <?php endif; ?>
       </ul>
+      <?php if (!empty($bm['places'])): ?>
+        <h3>Plan a day in <?= e($blogDest['name']) ?></h3>
+        <ul>
+          <?php foreach ($bm['places'] as $place): ?>
+            <li><a href="<?= e(url('p/' . $place['slug'])) ?>"><?= e($place['name']) ?></a> · <?= e(rmt_place_type_label($place['type'])) ?></li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
     </div></div>
   <?php endif; ?>
   <?php if (!empty($blogRelated)): ?>
     <div class="card" style="margin:18px 0 0"><div class="card-body">
-      <h2 class="h-card" style="margin:0 0 8px"><?= ['tax' => 'More 2026 tourist taxes and fees', 'ticket' => 'More 2026 ticket prices'][rmt_blog_topic((string) $p['slug'])] ?? 'More to read before you go' ?></h2>
+      <h2 class="h-card" style="margin:0 0 8px"><?= ['tax' => 'More tourist taxes and fees', 'ticket' => 'More ticket prices'][rmt_blog_topic((string) $p['slug'])] ?? 'More to read before you go' ?></h2>
       <ul class="list-plain">
         <?php foreach ($blogRelated as $rp): ?>
           <li style="margin:0 0 6px"><a href="<?= e(url('blog/' . $rp['slug'])) ?>"><?= e((string) $rp['title']) ?></a></li>

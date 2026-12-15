@@ -57,5 +57,23 @@ if ($byKey['paris']['next'] !== null || $byKey['paris']['status'] !== 'No 2027 c
 $nows = array_column($cmp, 'now'); $sorted = $nows; rsort($sorted);
 if ($nows !== $sorted) { echo "FAIL compare order
 "; $fail++; }
+require_once BASE_PATH . '/app/before_you_go.php';
+$ams = rmt_byg_calc_line('/tourist-tax-calculator?city=amsterdam&price=200&rooms=2&nights=4');
+if (!str_contains($ams['title'], '2026') || !str_contains($ams['title'], '200.00')
+    || !str_contains($ams['line'], '2027 at 16%') || !str_contains($ams['line'], '256.00')
+    || rmt_tt_amsterdam_comparison('rome', 4, 2, 200) !== null
+    || rmt_tt_amsterdam_comparison('amsterdam', 2, 1, 0)['total'] !== 0.0) {
+    echo "FAIL personal Amsterdam comparison and saved calculation\n";
+    $fail++;
+}
+$vienna = rmt_byg_clean_page('/tourist-tax-calculator?city=vienna&arrival=2027-06-25&nights=8&rooms=2&price=100');
+if (!str_contains(rmt_byg_calc_line($vienna)['line'], '92.00')
+    || rmt_tt_vienna_stay('2027-06-30', 1, 1, 100)['total'] !== 5.0
+    || rmt_tt_vienna_stay('2027-07-01', 1, 1, 100)['total'] !== 8.0
+    || rmt_tt_vienna_stay('2027-02-29', 1, 1, 100) !== null
+    || rmt_tt_vienna_stay('2027-12-31', 2, 1, 100) !== null) {
+    echo "FAIL Vienna effective dates\n";
+    $fail++;
+}
 echo $fail ? "FAILED\n" : "ok\n";
 exit($fail ? 1 : 0);

@@ -146,3 +146,24 @@
 .p1-done{padding:28px 26px}
 .p1-done .p1-muted a{text-decoration:underline}
 @media (max-width:480px){.p1-done{padding:22px 18px}}
+
+.trip-shortcuts { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0; }
+.trip-shortcuts a { display:flex; align-items:center; box-sizing:border-box; min-height:44px; padding:.6rem 1rem; border:1px solid currentColor; border-radius:12px; font-weight:600; color:inherit; overflow-wrap:anywhere; }
+.trip-shortcuts a:hover { text-decoration:underline; }
+.trip-shortcuts a:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+@media(max-width:540px){ .trip-shortcuts a { flex:1 1 100%; } }
+
+/* The home search field remains available directly below the compact header. */
+@media(max-width:480px){
+  .v2-header-home .v2-ico-search { display:none }
+  .v2-header .v2-header-in { gap:6px }
+  .v2-header .v2-acts { gap:4px }
+  .v2-header .v2-btn-report { min-height:44px; padding-inline:10px }
+  .v2-header .v2-brand-plane { width:30px }
+  .v2-header .v2-brand { gap:5px }
+  .v2-header .v2-header-in:has(.v2-me) .v2-btn-report { display:none }
+}
+@media(max-width:365px){
+  .v2-header .v2-brand-plane,.v2-header .v2-brand-mark { display:none }
+  .v2-header .v2-brand-name,.v2-header .v2-brand { font-size:1.05rem }
+}
