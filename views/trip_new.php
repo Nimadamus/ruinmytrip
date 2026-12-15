@@ -35,6 +35,8 @@
       Enter both dates for a plan, or leave both blank for a travel story. Only share a city and date range.
     </p>
 
+    <?php include __DIR__ . '/_trip_budget.php'; ?>
+
     <label for="visibility">Who can see this trip</label>
     <select id="visibility" name="visibility">
       <option value="public"<?= input('visibility') === 'public' || input('visibility') === '' ? ' selected' : '' ?>>Everyone</option>

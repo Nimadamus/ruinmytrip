@@ -40,6 +40,8 @@ $cityName = $dest['name'] ?? '';
         <input type="date" id="pf-to" name="date_to" required min="<?= e(date('Y-m-d')) ?>" value="<?= e($pv('date_to')) ?>"></div>
     </div>
 
+    <?php include __DIR__ . '/_trip_budget.php'; ?>
+
     <p class="pf-q">Who is coming?</p>
     <div class="pf-pick">
       <?php foreach (RMT_BUDDY_PARTIES as $k => $v): ?>
@@ -101,7 +103,8 @@ $cityName = $dest['name'] ?? '';
   if (from && to) from.addEventListener('change', function () { if (from.value) { to.min = from.value; if (!to.value || to.value < from.value) to.value = from.value; } });
   // One row the first time somebody puts anything into the form: the step between seeing it and sending it.
   var form = document.getElementById('plan-form'), sent = false;
-  if (form) form.addEventListener('change', function () {
+  if (form) form.addEventListener('change', function (ev) {
+    if (ev.target.closest('[data-trip-budget]')) return;
     if (sent || !window.rmtTrack) return; sent = true;
     var c = document.getElementById('pf-city');
     window.rmtTrack('plan_started', { source: 'plan', destination_id: c ? c.value : '' });

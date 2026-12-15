@@ -49,12 +49,30 @@ def exercise(browser, db):
             page.click('form[action$="/account/age"] button')
         return page, uid
 
+    def check_budget(page):
+        box = page.locator('[data-trip-budget]')
+        box.locator('summary').click()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert box.locator('input').evaluate_all("els => els.every(e => !e.form && !e.name)")
+        box.locator('[data-people]').fill('2')
+        for key, value in dict(stay='100', daily='20', travel='50', shared='10', limit='200').items():
+            box.locator(f'[data-cost="{key}"]').fill(value)
+        result = box.locator('output')
+        assert '430.00 total' in result.inner_text(), result.inner_text()
+        assert '15.00 over budget' in result.inner_text()
+        box.locator('[data-cost=daily]').fill('-5')
+        assert 'Use amounts' in result.inner_text()
+        box.locator('[data-clear-budget]').click()
+        assert '0.00 total' in result.inner_text()
+        box.locator('summary').click()
+
     host, uid = member()
     city = str(db.execute("SELECT id FROM destinations WHERE slug='lisbon-portugal'").fetchone()[0])
     first = dt.date.today() + dt.timedelta(days=30)
     last = first + dt.timedelta(days=2)
     visit(host, f'/trip/new?destination_id={city}&date_from={first}&date_to={last}')
     assert '2 nights' in host.inner_text('#stay-length')
+    check_budget(host)
     host.select_option('#visibility', 'private')
     host.locator('form[action$="/trip/new"] button[type=submit]').first.click()
     assert db.execute('SELECT visibility FROM trips WHERE user_id=? ORDER BY id DESC', (uid,)).fetchone()[0] == 'private'
@@ -75,7 +93,10 @@ def exercise(browser, db):
     after = guest.locator('[data-meet-filter] input').first
     after.fill(str(last))
     assert not card.is_visible()
+    link = guest.locator('[data-buddy-fallback] a')
+    assert link.is_visible() and 'where=Lisbon' in link.get_attribute('href') and str(last) in link.get_attribute('href')
     guest.click('[data-meet-filter] button')
+    assert not link.is_visible()
     card.click()
     rsvp = guest.locator('form[action$="/rsvp"] button')
     rsvp.click()
@@ -86,6 +107,37 @@ def exercise(browser, db):
     visit(guest, '/tourist-tax-calculator?city=tokyo&arrival=2027-03-31&people=2&price=13550&nights=2')
     assert '1,010' in guest.inner_text('.tt-total')
     print('PASS Tokyo transition')
+    visitor = new_page()
+    visit(visitor, '/plan')
+    visitor.fill('#pf-from', str(first))
+    visitor.fill('#pf-to', str(last))
+    check_budget(visitor)
+    visitor.fill('#pf-to', str(first))
+    visitor.click('[data-trip-budget] summary')
+    visitor.fill('[data-cost=stay]', '125')
+    visitor.fill('[data-cost=daily]', '10.50')
+    assert '21.00 total' in visitor.inner_text('[data-trip-budget] output')
+    print('PASS guest and member budgets, day trip, reset and no-match buddy handoff')
+
+    # Exercise the empty state in the disposable fixture after the RSVP checks.
+    with db:
+        db.execute("UPDATE meetups SET date_start='2000-01-01 00:00:00'")
+        db.execute("UPDATE trips SET visibility='private'")
+    for width in (320, 1366):
+        visitor.set_viewport_size({'width': width, 'height': 850})
+        visit(visitor, '/meetups')
+        search = visitor.locator('[data-buddy-search]')
+        search.locator('[name=where]').fill('Lisbon')
+        search.locator('[name=from]').fill(str(last))
+        search.locator('[name=to]').fill(str(first))
+        assert not search.evaluate('form => form.checkValidity()')
+        search.locator('[name=from]').fill(str(first))
+        search.locator('[name=to]').fill(str(last))
+        search.locator('button').click()
+        visitor.wait_for_url('**/buddies?**')
+        for field, value in dict(where='Lisbon', from_=str(first), to=str(last)).items():
+            assert visitor.input_value(f'.buddy-search [name={field.rstrip("_")}]') == value
+    print('PASS empty meetup search on mobile and desktop')
 
 
 if __name__ == '__main__':

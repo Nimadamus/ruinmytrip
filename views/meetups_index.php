@@ -26,10 +26,18 @@ $anything = (bool) $items; ?>
     <div class="empty-cta" style="margin:14px 0 50px">
       <h3>No upcoming public meetups yet</h3>
       <p class="muted" style="margin:0">Check who is traveling on your dates. Adults can also host a public meetup or open a plan from an existing trip.</p>
+      <form data-buddy-search class="trip-filter" action="<?= e(url('buddies')) ?>" method="get" role="search" aria-label="Find travel buddies">
+        <label>City or country<input name="where" type="text" maxlength="80" placeholder="Where are you going?"></label>
+        <label>From<input name="from" type="date"></label>
+        <label>Through<input name="to" type="date"></label>
+        <button data-cta="meetup_dates" class="btn btn-primary" type="submit">Find travelers by date</button>
+        <small>Your search appears in the address bar. It won’t post a trip.</small>
+      </form>
+      <script defer src="<?= e(rmt_asset('assets/js/travel-inputs.js')) ?>"></script>
       <p style="margin:16px 0 0">
         <?php if (!$me): ?><a class="btn btn-accent" data-cta="meetup_host" href="<?= e(url('register?return=' . rawurlencode('/meetup/new'))) ?>">Join to host a meetup</a><?php endif; ?>
         <?php if ($canHost): ?><a data-cta="meetup_host" class="btn btn-accent" href="<?= e(url('meetup/new')) ?>">Host a meetup</a><?php endif; ?>
-        <a data-cta="meetup_dates" class="btn btn-ghost" href="<?= e(url('buddies')) ?>">Find travelers by date</a>
+
         <a class="btn btn-ghost" href="<?= e(url('explore')) ?>">Explore destinations</a>
       </p>
     </div>
@@ -41,6 +49,10 @@ $anything = (bool) $items; ?>
       <label>Through <input type="date"></label>
       <button type="button" class="btn btn-ghost">Clear</button>
       <output aria-live="polite"></output>
+      <div data-buddy-fallback hidden>
+        <a class="btn btn-ghost" data-cta="meetup_dates" href="<?= e(url('buddies')) ?>">Find travel buddies instead</a>
+        <small>Opens a search with these filters in the address bar.</small>
+      </div>
     </fieldset>
     <script defer src="<?= e(rmt_asset('assets/js/travel-inputs.js')) ?>"></script>
     <div class="grid g-2" style="padding:14px 0 50px">

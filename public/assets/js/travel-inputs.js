@@ -10,12 +10,22 @@
       password.type = toggle.checked ? 'text' : 'password';
     });
   }
+  const buddySearch = document.querySelector('[data-buddy-search]');
+  if (buddySearch) {
+    const {from, to} = buddySearch.elements;
+    const sync = () => { to.min = from.value; };
+    from.addEventListener('input', sync);
+    sync();
+  }
   const filters = document.querySelector('[data-meet-filter]');
   if (filters) {
     const cards = Array.from(document.querySelectorAll('[data-meet-city]'));
     const city = filters.querySelector('select');
     const [from, to] = filters.querySelectorAll('input');
     const status = filters.querySelector('output');
+    const fallback = filters.querySelector('[data-buddy-fallback]');
+    const link = fallback.querySelector('a');
+    const search = new URL(link.href);
     const names = new Set(cards.map(card => card.dataset.meetCity).filter(Boolean));
     Array.from(names).sort().forEach(name => city.add(new Option(name, name)));
     function update() {
@@ -26,6 +36,16 @@
         card.hidden = Boolean(!invalid && ((city.value && city.value !== meetCity) ||
           (from.value && last < from.value) || (to.value && first > to.value)));
         if (!card.hidden) count++;
+      }
+      fallback.hidden = Boolean(invalid || count);
+      if (!fallback.hidden) {
+        search.search = '';
+        for (const [key, value] of [['where', city.value], ['from', from.value], ['to', to.value]]) {
+          if (value) search.searchParams.set(key, value);
+        }
+        link.href = search.href;
+      } else {
+        link.href = search.origin + search.pathname;
       }
       status.textContent = invalid ? 'Choose an end date on or after the start. Showing all plans.' :
         count ? count + (count === 1 ? ' plan' : ' plans') : 'No overlap. Try other dates or clear the filters.';
