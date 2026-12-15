@@ -1,4 +1,16 @@
 <?php /** @var array $reviews @var bool $mine @var string $cat @var string $sort @var ?array $me */ ?>
+<?php
+$reviewCity = $reviewCity ?? null;
+$membersOnly = $membersOnly ?? false;
+$reviewPath = static function (array $changes) use ($reviewCity, $membersOnly, $sort, $cat): string {
+    $query = http_build_query(array_filter($changes + [
+        'city' => $reviewCity['slug'] ?? '', 'source' => $membersOnly ? 'travelers' : '',
+        'sort' => $sort === 'helpful' ? $sort : '', 'category' => $cat,
+    ]));
+    return url('reviews' . ($query === '' ? '' : '?' . $query));
+};
+$writePath = url('review/new' . ($reviewCity ? '?destination=' . (int) $reviewCity['id'] : ''));
+?>
 <section class="block"><div class="wrap">
   <div class="section-head">
     <div>
@@ -8,14 +20,44 @@
         : 'Honest reviews of destinations, stays, food, attractions and experiences.' ?></p>
       <?php if (!$mine) { $purposeHere = 'reviews'; include __DIR__ . '/_site_purpose.php'; } ?>
     </div>
-    <a class="btn btn-accent btn-sm" href="<?= e(url('review/new')) ?>">Write a Review</a>
+    <a class="btn btn-accent btn-sm" href="<?= e($writePath) ?>">Write a Review</a>
   </div>
 
+  <?php if (!$mine): ?>
+    <form role="search" aria-label="Find reviews" class="trip-filter review-search" method="get" action="<?= e(url('reviews')) ?>">
+      <label>Destination
+        <select name="city">
+          <option value="">All destinations</option>
+          <?php foreach ($reviewCities as $rc): ?>
+            <option value="<?= e($rc['slug']) ?>"<?= $reviewCity === $rc ? ' selected' : '' ?>><?= e($rc['name'] . ', ' . $rc['country']) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </label>
+      <label>Written by
+        <select name="source">
+          <option value="">Everyone, including editors</option>
+          <option value="travelers"<?= $membersOnly ? ' selected' : '' ?>>Travelers only</option>
+        </select>
+      </label>
+      <?php if ($cat): ?><input type="hidden" name="category" value="<?= e($cat) ?>"><?php endif; ?>
+      <?php if ($sort === 'helpful'): ?><input type="hidden" name="sort" value="helpful"><?php endif; ?>
+      <button type="submit" class="btn btn-primary">Find reviews</button>
+      <?php if ($reviewCity || $membersOnly || $cat || $sort === 'helpful'): ?><a class="btn btn-ghost" href="<?= e(url('reviews')) ?>">Reset</a><?php endif; ?>
+    </form>
+    <?php if ($reviewCity): ?>
+      <nav class="trip-shortcuts" aria-label="Destination links">
+        <a data-cta="hub_city" href="<?= e(url('d/'.$reviewCity['slug'])) ?>"><?= e($reviewCity['name']) ?> travel guide</a>
+        <?php if (rmt_social_on('meetups', $reviewCity['slug'])): ?>
+          <a data-cta="city_locals" href="<?= e(url('hosts-locals/destinations/'.$reviewCity['slug'])) ?>">Meet locals in <?= e($reviewCity['name']) ?></a>
+        <?php endif; ?>
+      </nav>
+    <?php endif; ?>
+  <?php endif; ?>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
     <?php if (!$mine): ?>
-      <a class="chip" href="<?= e(url('reviews')) ?>" style="<?= $cat==='' ? 'background:var(--ink);color:#fff' : '' ?>">All</a>
+      <a class="chip" href="<?= e($reviewPath(['category'=>''])) ?>" style="<?= $cat==='' ? 'background:var(--ink);color:#fff' : '' ?>">All</a>
       <?php foreach (RMT_REVIEW_CATEGORIES as $c): ?>
-        <a class="chip" href="<?= e(url('reviews?category='.$c)) ?>"
+        <a class="chip" href="<?= e($reviewPath(['category'=>$c])) ?>"
            style="<?= $cat===$c ? 'background:var(--ink);color:#fff' : '' ?>"><?= e(ucfirst($c)) ?></a>
       <?php endforeach; ?>
     <?php endif; ?>
@@ -28,8 +70,8 @@
   <?php if (!$mine): ?>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 18px">
       <span class="muted" style="font-size:.9rem;align-self:center">Sort:</span>
-      <a class="chip" href="<?= e(url('reviews'.($cat?'?category='.$cat:''))) ?>" style="<?= $sort==='new' ? 'background:var(--ink);color:#fff' : '' ?>">Newest</a>
-      <a class="chip" href="<?= e(url('reviews?sort=helpful'.($cat?'&category='.$cat:''))) ?>" style="<?= $sort==='helpful' ? 'background:var(--ink);color:#fff' : '' ?>">Most helpful</a>
+      <a class="chip" href="<?= e($reviewPath(['sort'=>''])) ?>" style="<?= $sort==='new' ? 'background:var(--ink);color:#fff' : '' ?>">Newest</a>
+      <a class="chip" href="<?= e($reviewPath(['sort'=>'helpful'])) ?>" style="<?= $sort==='helpful' ? 'background:var(--ink);color:#fff' : '' ?>">Most helpful</a>
     </div>
   <?php endif; ?>
 
@@ -38,8 +80,8 @@
       <h3><?= $mine ? 'You have not written a review yet.' : 'Visited recently? Help the next traveler.' ?></h3>
       <p class="muted" style="margin:0"><?= $mine
         ? 'Start with the last trip you took. The bad parts are the useful parts.'
-        : 'No reviews in this category yet, and we will not pad it with invented ones. The first honest review can be yours.' ?></p>
-      <p style="margin:16px 0 0"><a class="btn btn-accent" href="<?= e(url('review/new')) ?>">Share your experience</a></p>
+        : 'No published reviews match these filters yet. Try a wider search or share what you experienced.' ?></p>
+      <p style="margin:16px 0 0"><a class="btn btn-accent" href="<?= e($writePath) ?>">Share your experience</a></p>
     </div>
   <?php elseif (!$mine): ?>
     <p class="hint" style="margin:-6px 0 16px">Reviews marked <?= rmt_editorial_badge('review') ?> are written by our own team from research, never counted in a destination's community rating.</p>

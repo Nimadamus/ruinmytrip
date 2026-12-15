@@ -7,6 +7,19 @@
   <h1><?= e($g['title']) ?></h1>
   <p class="muted">by <a href="<?= e(url('u/'.$g['author']['username'])) ?>"><?= $isEd ? e(rmt_editorial_name()) : '@'.e($g['author']['username']) ?></a> · <?= e(ago($g['created_at'])) ?></p>
   <?php if($isEd):?><div class="callout"><?= rmt_editorial_disclosure() ?></div><?php endif;?>
+  <?php if ($isEd && $g['slug'] === 'zanzibar-tanzania-travel-guide'): ?>
+    <section class="callout" aria-labelledby="znz-check">
+      <h2 id="znz-check">Zanzibar travel tips for a first visit</h2>
+      <ol>
+        <li><strong>Check your arrival route.</strong> Look up your passport in
+          <a href="https://visa.immigration.go.tz/guidelines">Tanzania’s visa guidelines</a>.
+          Check <a href="https://inbound.visitzanzibar.go.tz/">Zanzibar’s insurance portal</a> for your itinerary before paying.</li>
+        <li><strong>Choose a base.</strong> Compare travel time from Stone Town to your beach hotel with the time you have. Ask what swimming is like at low tide.</li>
+        <li><strong>Get a written total.</strong> Ask which fees are per guest and what is due at check-in. Compare quotes for the same number of guests and nights.</li>
+      </ol>
+      <a href="<?= e(url('d/zanzibar-tanzania#reviews')) ?>">Read or share Zanzibar reviews</a>
+    </section>
+  <?php endif; ?>
   <?php if ($g['cover_url']): $guideSet = rmt_media_srcset($g['cover_url']); ?>
     <img class="article-hero" width="1280" height="720" fetchpriority="high"
          <?php if ($guideSet): ?>srcset="<?= e($guideSet) ?>" sizes="(max-width:760px) 100vw, 760px"<?php endif; ?>

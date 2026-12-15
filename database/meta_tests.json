@@ -14,16 +14,28 @@
       "start": "2026-10-18"
     },
     "/g/zanzibar-tanzania-travel-guide": {
-      "title": "Zanzibar Travel Tips 2026: E-Visa, $10 Levy, Which Coast",
-      "description": "Zanzibar travel tips for 2026: apply for the e-visa early, budget the $10 a night hotel levy, check the $45 departure tax and pick the right coast.",
-      "start": "2026-11-18",
-      "why": "28 days to 11/18: 379 impressions for 'zanzibar travel tips' at position 6.7, 0 clicks; old title never said tips."
+      "title": "Zanzibar Travel Tips | Visas, Hotel Fees and Beaches",
+      "description": "Choose where to stay in Zanzibar, check visa and insurance rules for your route, and ask your hotel which fees are included before you pay.",
+      "start": "2026-12-15",
+      "why": "2850 page impressions, zero Google clicks from 2026-11-14 through 2026-12-11.",
+      "previous": {
+        "title": "Zanzibar Travel Tips 2026: E-Visa, $10 Levy, Which Coast",
+        "description": "Zanzibar travel tips for 2026: apply for the e-visa early, budget the $10 a night hotel levy, check the $45 departure tax and pick the right coast.",
+        "start": "2026-11-18",
+        "why": "28 days to 11/18: 379 impressions for 'zanzibar travel tips' at position 6.7, 0 clicks; old title never said tips."
+      }
     },
     "/blog/san-francisco-hotel-tax-2026": {
-      "title": "San Francisco Hotel Tax 2026: 14% Plus TID, Up to 16.25% Total",
-      "description": "San Francisco hotel tax in 2026: 14% occupancy tax plus a 2 to 2.25% tourism district fee, so a $300 night costs $348.75 in Zone 1. Stays of 30+ nights skip the TOT.",
-      "start": "2026-11-21",
-      "why": "28 days to 11/19: 219 impressions at position 6.7, 0 clicks; old title read 'TOT plus TID' with no total."
+      "title": "San Francisco Hotel Tax Calculator and TID Fees",
+      "description": "Estimate San Francisco’s 14% room tax for your stay. See how the district assessment can change the bill and what to check before booking.",
+      "start": "2026-12-15",
+      "why": "352 page impressions, zero Google clicks from 2026-11-14 through 2026-12-11.",
+      "previous": {
+        "title": "San Francisco Hotel Tax 2026: 14% Plus TID, Up to 16.25% Total",
+        "description": "San Francisco hotel tax in 2026: 14% occupancy tax plus a 2 to 2.25% tourism district fee, so a $300 night costs $348.75 in Zone 1. Stays of 30+ nights skip the TOT.",
+        "start": "2026-11-21",
+        "why": "28 days to 11/19: 219 impressions at position 6.7, 0 clicks; old title read 'TOT plus TID' with no total."
+      }
     },
     "/p/esperit-sants-barcelona": {
       "description": "Esperit Sants is a restaurant at Passeig de Sant Antoni 13 in Sants, Barcelona. Map and directions, plus space for the first traveler review.",
@@ -34,6 +46,12 @@
       "description": "Travel to Miami in 2026: the places worth it, neighborhoods, practical tips, the 13% City of Miami hotel tax and what goes wrong for visitors.",
       "start": "2026-11-23",
       "why": "28 days to 11/21: 50 impressions for 'travel to miami' at position 7.6, 0 clicks; old description was generic."
+    },
+    "/d/banff-canada": {
+      "title": "Is Banff Safe to Visit? Trail Conditions and Wildlife Tips",
+      "description": "Check Banff trail conditions, wildlife viewing distances and park access before you go. Compare travel tips and find people planning a trip to Banff.",
+      "start": "2026-12-15",
+      "why": "190 page impressions, zero Google clicks from 2026-11-14 through 2026-12-11."
     }
   }
 }

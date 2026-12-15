@@ -173,15 +173,8 @@ function home(array $a): void {
         $v2Reviews = $reviews;
     }
     view($homeView, compact('v2Notes', 'live', 'featuredCities', 'trending','stories','reviews','meetups','stat_destinations','stat_community_reviews','stat_editorial_reviews','stat_travelers','stat_places','refUser','ruinedLines','ruinedTotal','askDests','goingSoon','liveCities') + (isset($v2Places) ? compact('v2Places','v2Cities','v2CityCount','v2Reviews','v2Official') : []), [
-        // Written for what the site is rather than what it happens to have indexed: somebody
-        // searching for a travel community should recognise this in the result, and somebody
-        // searching for a ticket price should not arrive expecting a price list.
-        /* 2026-11-07: the title promised "meet travelers going where you are going" while the hero
-           under it says travel reviews that admit what went wrong, and the only brand query in
-           Search Console ("ruins trip") landed on /login. The title now says what the page shows,
-           brand first. Ship this alone and read it against docs/SEO_TITLE_TEST_RESULT_20261011.md. */
-        'title' => 'RuinMyTrip: honest travel reviews, warnings and travel buddies',
-        'description' => 'Travel reviews that say what actually went wrong: the tourist trap, the surprise fee, the queue nobody mentioned. Read them before you go, write yours after, and find travelers going your way. Free.',
+        'title' => 'Travel Reviews, Meetups & Local Connections | RuinMyTrip',
+        'description' => 'Read travel reviews, check hidden fees and post your trip dates. Find travel buddies, meet locals or host a public meetup in the city you know.',
         'jsonld' => jsonld(['@context'=>'https://schema.org','@graph'=>[
             ['@type'=>'WebSite','@id'=>cfg('app_url').'/#website','name'=>'RuinMyTrip','url'=>cfg('app_url'),
              'publisher'=>['@id'=>cfg('app_url').'/#organization'],
@@ -1728,6 +1721,13 @@ function reviews_index(array $a): void {
     $mine = input('mine') === '1';
     $cat  = input('category');
     $sort = input('sort') === 'helpful' ? 'helpful' : 'new';
+    $reviewCities = $mine ? [] : q_all('SELECT id, slug, name, country FROM destinations ORDER BY name, country');
+    $reviewCity = null;
+    foreach ($reviewCities as $city) {
+        if ($city['slug'] === ($_GET['city'] ?? '')) { $reviewCity = $city; break; }
+    }
+    $membersOnly = !$mine && ($_GET['source'] ?? '') === 'travelers';
+    if (!in_array($cat, RMT_REVIEW_CATEGORIES, true)) $cat = '';
 
     if ($mine) {
         // A user's own reviews INCLUDING drafts — the only place drafts are listed.
@@ -1744,12 +1744,21 @@ function reviews_index(array $a): void {
                 WHERE r.status='published'";
         $args = [];
         if (in_array($cat, RMT_REVIEW_CATEGORIES, true)) { $sql .= ' AND r.subject_type = ?'; $args[] = $cat; }
+        if ($reviewCity) {
+            $sql .= ' AND (r.destination_id = ? OR EXISTS (SELECT 1 FROM places pl WHERE pl.id=r.place_id AND pl.destination_id=?))';
+            $args[] = (int) $reviewCity['id'];
+            $args[] = (int) $reviewCity['id'];
+        }
+        if ($membersOnly) {
+            $sql .= ' AND EXISTS (SELECT 1 FROM users u WHERE u.id=r.user_id AND u.role <> ?)';
+            $args[] = RMT_EDITORIAL_ROLE;
+        }
         $sql .= $sort === 'helpful' ? ' ORDER BY useful_count DESC, r.id DESC LIMIT 50' : ' ORDER BY r.id DESC LIMIT 50';
         $reviews = q_all($sql, $args);
     }
     authors_fill($reviews);
-    view('reviews_index', compact('reviews','mine','cat','sort','me'), [
-        'title'=>$mine ? 'Your reviews | RuinMyTrip' : 'Travel reviews and editorial guides | RuinMyTrip',
+    view('reviews_index', compact('reviews','mine','cat','sort','me','reviewCities','reviewCity','membersOnly'), [
+        'title'=>$mine ? 'Your reviews | RuinMyTrip' : 'Travel Reviews by City, Hotel and Attraction | RuinMyTrip',
         'description'=>'Browse traveler reviews and clearly labeled editorial guides to destinations, hotels, restaurants and attractions. Share what you paid and what surprised you.',
         'breadcrumbs'=>[['name'=>'Home','url'=>url()],['name'=>'Reviews','url'=>url('reviews')]],
     ]);

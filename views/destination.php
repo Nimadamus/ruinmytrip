@@ -453,6 +453,13 @@
             <a class="btn btn-accent" data-review-cta="destination" data-destination-id="<?= (int) $d['id'] ?>"
              href="<?= e(url('review/new?destination='.(int)$d['id'].'&src=destination')) ?>">Share your experience</a>
           </p>
+          <?php
+            $shareLabel = 'Ask a friend who went';
+            $shareText = 'Been to ' . $d['name'] . '? What would you recommend or skip? Share your own review.';
+            $shareUrl = url('review/new?destination=' . (int) $d['id'] . '&src=destination');
+            $shareCampaign = 'city-review-invite';
+            include __DIR__ . '/_share.php';
+          ?>
         </div>
       <?php endif; ?>
       <?php foreach ($reviews as $r): ?>

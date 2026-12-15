@@ -97,7 +97,7 @@ ok(isset(RMT_REPORT_TARGETS['reference']), 'a reference can be reported or dispu
 // Pages.
 $_SESSION = []; $_GET = [];
 $h = render('hosts_locals_hub');
-ok(str_contains($h, 'Experience the world through the people who live there') && str_contains($h, 'Stay With a Local'), 'the hub renders for a visitor');
+ok(str_contains($h, '<h1>Meet locals and travel buddies by city</h1>') && str_contains($h, 'Stay With a Local'), 'the hub renders for a visitor');
 ok(str_contains($h, 'does not guarantee') || str_contains($h, 'cannot promise'), 'the hub says no check is a guarantee');
 $city = render('hosts_locals_city', ['slug' => $dest['slug']]);
 ok(str_contains($city, 'Locals in ' . $dest['name']) && str_contains($city, 'Join to ask to stay'), 'the city page shows locals and a host a visitor can join to ask');

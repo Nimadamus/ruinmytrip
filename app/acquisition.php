@@ -265,7 +265,8 @@ function rmt_acq_report(int $days = 30, ?string $sinceOverride = null): array {
                 MIN(created_at) started,
                 MAX(CASE WHEN event IN ('landing_view','destination_page_view') THEN 1 ELSE 0 END) landed,
                 MIN(CASE WHEN event = 'cta_click' AND detail IN
-                    ('home_tax','home_tax_changes','home_buddy_dates','city_tax','city_plan','city_review',
+                    ('home_card_reviews','home_meetups','home_locals','city_locals','guide_locals','hub_city',
+                     'home_tax','home_tax_changes','home_buddy_dates','city_tax','city_plan','city_review',
                      'tax_travelers','meetup_dates','meetup_host','guide_place','home_checklist','city_save_full')
                     THEN created_at END) planner_start,
                 MAX(CASE WHEN event = 'join_created' THEN created_at END) planner_join,

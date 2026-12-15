@@ -451,7 +451,7 @@ function hosts_locals_hub(array $a): void {
         'isPartOf' => ['@type' => 'WebSite', 'name' => 'RuinMyTrip', 'url' => url()],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
     view('hosts_locals_hub', compact('me', 'cities', 'locals', 'hosts', 'notFound'), rmt_hl_meta(
-        'Hosts & Locals: meet the people who live there | RuinMyTrip',
+        'Meet Locals and Find Travel Buddies by City | RuinMyTrip',
         rmt_hosting_paused() ? 'Going somewhere new? Meet a local who knows it best and find a travel buddy on your dates. Free, with real members only.'
                              : 'Going somewhere new? Meet a local who knows it best, find a travel buddy on your dates, and connect with future hosts. Free, with real members only.',
         '/hosts-locals') + ['jsonld' => $jsonld, 'breadcrumbs' => [['name' => 'Home', 'url' => url()], ['name' => 'Hosts & Locals', 'url' => url('hosts-locals')]]]);

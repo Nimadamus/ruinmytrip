@@ -157,6 +157,7 @@ function rmt_destination_scam_title(array $d): ?array {
 
 function rmt_destination_page_title(array $d): string {
     $slug = (string) ($d['slug'] ?? '');
+    if ($slug !== '' && ($custom = rmt_meta_test_title('/d/'.$slug)) !== null) return $custom;
     if (isset(RMT_DEST_SOCIAL_TITLE_TEST[$slug])) return RMT_DEST_SOCIAL_TITLE_TEST[$slug][0];
     if ($t = rmt_destination_scam_title($d)) return $t[0];
     return $d['name'].' 2026: costs, tickets, taxes and what nearly ruins it | RuinMyTrip';

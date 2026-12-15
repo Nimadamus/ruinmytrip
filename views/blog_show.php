@@ -18,6 +18,22 @@
   <?php endif; ?>
   <h1><?= e($p['title']) ?></h1>
   <p class="muted">by <a href="<?= e(url('u/'.$p['author']['username'])) ?>"><?= $isEd ? e(rmt_editorial_name()) : '@'.e($p['author']['username']) ?></a> · <?= e(ago($p['created_at'])) ?></p>
+  <?php if ($isEd && $p['slug'] === 'san-francisco-hotel-tax-2026'): ?>
+    <section class="callout" aria-labelledby="sf-quote">
+      <h2 id="sf-quote">Check your San Francisco hotel bill</h2>
+      <p>For a taxable stay under 30 days, a $300 room for one night adds $42 in room tax.
+        If the hotel passes on a 2.25% district assessment separately, that adds $6.75.
+        Check the <a href="https://sftreasurer.org/business/taxes-fees/transient-occupancy-tax-tot">city’s assessment table</a> and your itemized quote to avoid counting it twice.</p>
+      <form class="trip-filter" action="<?= e(url('tourist-tax-calculator')) ?>" method="get">
+        <input type="hidden" name="city" value="san-francisco">
+        <input type="hidden" name="rooms" value="1">
+        <label>Room price per night (USD)<input type="number" name="price" min="0.01" max="100000000" step="0.01" required inputmode="decimal"></label>
+        <label>Nights<input type="number" name="nights" min="1" max="29" value="1" required inputmode="numeric"></label>
+        <button class="btn btn-primary" type="submit" data-cta="city_tax">Estimate room tax</button>
+      </form>
+      <small>One room. District assessments and other charges are excluded.</small>
+    </section>
+  <?php endif; ?>
   <?php /* On the first screen (2026-10-17): under the summary it started 1.2 screens down on a laptop
            and 1.8 on a phone, past where a 2 to 10 second visit ever scrolls. */ ?>
   <?php if (!empty($blogDest) && !$askFirst && !$util): ?>

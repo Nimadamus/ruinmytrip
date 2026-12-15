@@ -15,7 +15,7 @@ $back = '/hosts-locals';
   <div class="wrap hl-hero-in">
     <p class="hl-crumbs"><a href="<?= e(url()) ?>">Home</a> / Hosts &amp; Locals</p>
     <p class="hl-kicker">Hosts &amp; Locals</p>
-    <h1>Experience the world through the people who live there</h1>
+    <h1>Meet locals and travel buddies by city</h1>
     <p class="hl-lede">Going somewhere new? Meet someone who knows it best. Find local friends and travelers on your dates<?= rmt_hosting_paused() ? '' : ', and hosts who offer a free place to stay' ?>.</p>
     <form class="hl-search" method="get" action="<?= e(url('hosts-locals')) ?>" role="search">
       <div class="hl-field"><label for="hl-where">Where are you going
@@ -33,6 +33,10 @@ $back = '/hosts-locals';
 
 <section class="hl-sec">
   <div class="wrap">
+    <nav class="trip-shortcuts" aria-label="Plan with the community">
+      <a href="<?= e(url('reviews')) ?>">Read travel reviews by city</a>
+      <?php if (rmt_social_on('meetups')): ?><a href="<?= e(url('meetups')) ?>">Find or host a travel meetup</a><?php endif; ?>
+    </nav>
     <h2 class="hl-h2">Three ways to meet the people behind a place</h2>
     <p class="hl-sub">One free account does all three. Pick what you want from a trip, or offer it in your own city.</p>
     <div class="hl-three">

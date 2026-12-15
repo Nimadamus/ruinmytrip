@@ -203,3 +203,7 @@
   .v2-city-body .travel-note>div:last-child { display:flex; flex-wrap:wrap; gap:0 1rem; align-items:center; }
   .form-card:has([data-show-password]) { padding:1.15rem; margin:1rem auto; }
 }
+
+.review-search { margin-bottom:1rem; }
+.review-search select { max-width:100%; font-size:1rem; }
+.v2-hx-in > .trip-shortcuts { justify-content:center; }

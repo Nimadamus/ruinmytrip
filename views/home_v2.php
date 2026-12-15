@@ -56,10 +56,10 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
 <section class="v2-hx" aria-labelledby="hx-title">
   <div class="wrap v2-hx-in">
     <div class="v2-hx-top">
-      <p class="v2-hx-eyebrow">Honest travel, before you book</p>
+      <p class="v2-hx-eyebrow">Travel reviews &amp; meetups</p>
       <?php if ($p1Home): ?>
-      <h1 class="v2-hx-h1 p1-hx-h1" id="hx-title">Don't let hidden fees, scams, and tourist traps <span class="v2-hx-accent">ruin your trip.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
-      <p class="v2-hx-lede">Check fees and scams before you book. Save a city checklist and share what surprised you.</p>
+      <h1 class="v2-hx-h1 p1-hx-h1" id="hx-title">Know what to expect. <span class="v2-hx-accent">Meet people there.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
+      <p class="v2-hx-lede">Read reviews, spot hidden fees and find people traveling on your dates. Back home? Share what surprised you.</p>
       <?php else: ?>
       <h1 class="v2-hx-h1" id="hx-title">Find out what could ruin <br class="v2-hx-br">your trip, <span class="v2-hx-accent">before it does.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
       <p class="v2-hx-lede">The tourist traps, hidden fees and travel scams travelers wish somebody had warned them about. Read real reviews, real warnings and real experiences so you can travel smarter, safer and better prepared.</p>
@@ -79,6 +79,25 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
     </div>
 
     <?php if ($p1Home): ?>
+    <?php if (rmt_social_on('meetups')): ?>
+    <ul class="v2-hx-cards p1-value" aria-label="Travel community">
+      <?php foreach ([
+        ['reviews', 'home_card_reviews', 'star', 'rev', 'Read travel reviews', 'Check what went wrong and what was worth it.'],
+        ['meetups', 'home_meetups', 'people', 'dest', 'Find a meetup', 'Look for a walk or host a coffee meetup.'],
+        ['hosts-locals', 'home_locals', 'pin', 'warn', 'Meet locals', 'Find local tips or offer to show someone around.'],
+      ] as [$path, $cta, $icon, $tone, $label, $detail]): ?>
+        <li><a class="v2-hx-card v2-hx-card-<?= e($tone) ?>" href="<?= e(url($path)) ?>" data-cta="<?= e($cta) ?>">
+          <span class="v2-hx-card-ico"><?= $hxSvg($icon, 40) ?></span>
+          <span class="v2-hx-card-txt"><b><?= e($label) ?></b><span><?= e($detail) ?></span></span>
+        </a></li>
+      <?php endforeach; ?>
+    </ul>
+    <nav class="trip-shortcuts" aria-label="Before booking">
+      <a data-cta="home_tax" href="<?= e(url('tourist-tax-calculator')) ?>">Calculate hotel taxes</a>
+      <a data-cta="home_warn" href="<?= e(url('ruined')) ?>">Check travel warnings</a>
+      <a data-cta="home_explore" href="<?= e(url('explore')) ?>">Start a city checklist</a>
+    </nav>
+    <?php else: ?>
     <ul class="v2-hx-cards p1-value">
       <li><a href="<?= e(url('tourist-tax-calculator')) ?>" data-cta="home_tax" class="v2-hx-card v2-hx-card-warn">
         <span class="v2-hx-card-ico"><?= $hxSvg('bolt', 40) ?></span>
@@ -91,11 +110,12 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
         <span class="v2-hx-card-txt"><b>Start a city checklist</b><span>Pick a destination and save the tips you need.</span></span></a></li>
     </ul>
 
+    <?php endif; ?>
     <?php if ($p1Top): ?>
     <div class="v2-hx-pop p1-top">
       <div class="v2-hx-pop-head">
         <h2 id="hx-pop"><span class="v2-hx-plane"><?= $hxSvg('warn', 26) ?></span>Know before you go</h2>
-        <a href="<?= e(url('explore')) ?>" data-cta="home_dest_all">Explore Traps <?= $hxSvg('arrow', 16) ?></a>
+        <a href="<?= e(url('explore')) ?>" data-cta="home_dest_all">Explore cities <?= $hxSvg('arrow', 16) ?></a>
       </div>
       <nav class="trip-shortcuts" aria-label="Plan your trip">
         <a data-cta="home_rate" href="<?= e(url('review/new?src=home')) ?>">Review a place</a>

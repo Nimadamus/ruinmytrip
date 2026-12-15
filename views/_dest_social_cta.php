@@ -66,6 +66,9 @@ if ($dsLive['questions'] > 0) $dsBits[] = $dsLive['questions'] . ($dsLive['quest
     <?php if ($dsPlaceId > 0): ?>
       <a class="btn btn-ghost btn-sm" data-cta="cta_review" data-review-cta="place" data-place-id="<?= $dsPlaceId ?>" href="<?= e(url('review/new?place=' . $dsPlaceId)) ?>">Been? Review it</a>
     <?php endif; ?>
+    <?php if (rmt_social_on('meetups', $dsSlug)): ?>
+      <a class="btn btn-ghost btn-sm" data-cta="guide_locals" data-destination-id="<?= $dsId ?>" href="<?= e(url('hosts-locals/destinations/' . $dsSlug)) ?>">Meet locals in <?= e($dsName) ?></a>
+    <?php endif; ?>
     <a class="btn btn-ghost btn-sm" data-cta="cta_travelers" data-destination-id="<?= $dsId ?>" href="<?= e(url('d/' . $dsSlug . '/travelers')) ?>">See who is going</a>
     <?php if ($dsBuddy && !$dsCompact): ?>
       <a class="btn btn-ghost btn-sm" data-cta="cta_buddy" href="<?= e(url(rmt_buddy_landing_path($dsBuddy['slug']))) ?>">Travel buddies in <?= e($dsBuddy['name']) ?></a>

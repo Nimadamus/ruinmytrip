@@ -6,7 +6,7 @@ $anything = (bool) $items; ?>
 <div class="wrap">
   <p class="crumbs"><a href="<?= e(url()) ?>">Home</a> / Meetups</p>
   <div class="section-head">
-    <div><h1 style="margin:0">Meet other travelers</h1>
+    <div><h1 style="margin:0">Travel meetups and open plans</h1>
       <p class="hint" style="margin:.3rem 0 0">Find a public meetup or join a plan another traveler has opened up.
         Want company for a whole trip or a cruise? <a href="<?= e(url('buddies')) ?>">Find a travel buddy</a>.</p></div>
     <?php /* The host route is offered to everyone, signed in or not. A page that says "when a
@@ -21,6 +21,11 @@ $anything = (bool) $items; ?>
       <span class="hint">Hosting and attending are 18+.</span>
     <?php endif; ?>
   </div>
+  <nav class="trip-shortcuts" aria-label="More ways to connect">
+    <a href="<?= e(url('hosts-locals')) ?>">Meet locals by city</a>
+    <a href="<?= e(url('reviews')) ?>">Read travel reviews</a>
+    <a href="<?= e(url('hosts-locals/how-it-works')) ?>">How local hosting works</a>
+  </nav>
   <div class="callout"><b>Optional, public, and safety-first.</b> Meetups are a way to meet fellow travelers in a destination, <b>not hookups</b>. We never share precise or real-time location. <a href="<?= e(url('safety')) ?>">Read the safety guidance →</a></div>
   <?php if (!$anything): ?>
     <div class="empty-cta" style="margin:14px 0 50px">

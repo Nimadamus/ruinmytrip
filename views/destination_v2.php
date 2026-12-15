@@ -49,6 +49,9 @@ $heroSet = rmt_media_srcset($d['hero_url'] ?? null);
     <?php if (rmt_social_on('going', (string) $d['slug'])): ?>
       <a data-cta="city_plan" href="<?= e($me ? url('trip/new?destination_id=' . (int) $d['id']) : url('plan?cta=cta_dates&d=' . rawurlencode($d['slug']))) ?>">Plan a trip here</a>
     <?php endif; ?>
+    <?php if (rmt_social_on('meetups', (string) $d['slug'])): ?>
+      <a data-cta="city_locals" href="<?= e(url('hosts-locals/destinations/' . $d['slug'])) ?>">Meet locals in <?= e($d['name']) ?></a>
+    <?php endif; ?>
     <a data-cta="city_review" href="<?= e(url('review/new?destination=' . (int) $d['id'] . '&src=destination')) ?>">Review a place in <?= e($d['name']) ?></a>
   </nav>
   <?php if ($placeCount > 0 || $categoryPages): ?>

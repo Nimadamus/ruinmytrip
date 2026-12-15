@@ -67,7 +67,9 @@ $nv2On = static fn(string $p): string => ($p === '/' ? $nv2Path === '/' : str_st
       <?php if ($nv2Home): ?>
       <a class="v2-ico-search" href="<?= e(url('search')) ?>" data-focus="v2-home-q" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a>
       <?php endif; ?>
-      <?php if ($nv2P1): ?>
+      <?php if ($nv2P1 && $nv2Home && !$me): ?>
+        <a class="v2-btn v2-btn-report" data-cta="nav_join" href="<?= e(url('register')) ?>">Join free</a>
+      <?php elseif ($nv2P1): ?>
         <a class="v2-btn v2-btn-report" data-cta="nav_report" href="<?= e(url('report-a-trap')) ?>"><span>Report<span class="p1-sm-hide"> a Trap</span></span></a>
       <?php endif; ?>
       <?php if ($me): ?>
@@ -82,7 +84,7 @@ $nv2On = static fn(string $p): string => ($p === '/' ? $nv2Path === '/' : str_st
         </a>
         <?php if (!$nv2P1): ?><a class="v2-btn v2-btn-primary v2-hide-sm" data-cta="nav_rate" href="<?= e(url('review/new?src=home')) ?>">Rate a place</a><?php endif; ?>
       <?php elseif ($nv2P1): ?>
-        <span class="v2-auth v2-hide-sm"><a class="v2-signin" href="<?= e(url('login')) ?>">Log In</a><span aria-hidden="true"> / </span><a class="v2-signin" data-cta="nav_join" href="<?= e(url('register')) ?>">Sign Up</a></span>
+        <span class="v2-auth v2-hide-sm"><a class="v2-signin" href="<?= e(url('login')) ?>">Log In</a><?php if (!$nv2Home): ?><span aria-hidden="true"> / </span><a class="v2-signin" data-cta="nav_join" href="<?= e(url('register')) ?>">Sign Up</a><?php endif; ?></span>
       <?php else: ?>
         <a class="v2-signin v2-hide-sm" href="<?= e(url('login')) ?>">Sign in</a>
         <a class="v2-btn v2-btn-primary v2-hide-sm" data-cta="nav_join" href="<?= e(url('register')) ?>">Join free</a>
