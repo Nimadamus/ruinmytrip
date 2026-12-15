@@ -178,7 +178,7 @@
     },
     "london-uk": {
       "title": "Bus and tram fares",
-      "body": "The adult Hopper fare is £1.85. Use the same payment method for each eligible bus or tram journey within an hour of your first tap.",
+      "body": "Check the current Hopper fare and transfer window before riding. Use the same payment method for each eligible bus or tram journey.",
       "url": "https://tfl.gov.uk/how-to-pay/check-travel-costs/bus-and-tram-fares?intcmp=79996"
     },
     "maldives": {
@@ -193,7 +193,7 @@
     },
     "manila-philippines": {
       "title": "Fort Santiago",
-      "body": "The Intramuros Administration lists regular admission at PHP 75. Check the last entry time before planning an evening visit.",
+      "body": "Check regular and discounted admission with the Intramuros Administration, along with the last entry time.",
       "url": "https://intramuros.gov.ph/hours-deprecated/"
     },
     "marrakech-morocco": {
@@ -213,7 +213,7 @@
     },
     "miami-usa": {
       "title": "Transit fares",
-      "body": "Miami-Dade lists a standard Metrobus and Metrorail fare increase from $2.25 to $2.75 on 1 February 2027.",
+      "body": "Check the Miami-Dade fare schedule for your travel date, especially for Metrobus and Metrorail trips in February 2027.",
       "url": "https://www.miamidade.gov/global/transportation/metrorail.page"
     },
     "milan-italy": {
@@ -233,7 +233,7 @@
     },
     "nairobi-kenya": {
       "title": "National park",
-      "body": "Kenya Wildlife Service lists US$80 for the non-resident adult category. Check the separate resident and African citizen rates before booking.",
+      "body": "Check the Kenya Wildlife Service admission table for your residency category and age group before booking.",
       "url": "https://kws.go.ke/park/nairobi-national-park/"
     },
     "naples-italy": {
@@ -253,12 +253,12 @@
     },
     "new-york-city-usa": {
       "title": "JFK taxi fare",
-      "body": "A yellow taxi between JFK and Manhattan has a $70 base fare. Allow for applicable surcharges, tolls and tip on top.",
+      "body": "Check the JFK–Manhattan yellow taxi fare before pickup. Allow for applicable surcharges, tolls and tip.",
       "url": "https://www.nyc.gov/site/tlc/passengers/taxi-fare.page"
     },
     "nice-france": {
       "title": "Bus and tram",
-      "body": "A Solo ticket costs €1.70 and allows connections within 74 minutes. Check the route before relying on it for the airport.",
+      "body": "Check the Solo ticket price and transfer window before relying on it for a connecting service.",
       "url": "https://www.lignesdazur.com/titres-et-tarifs/quel-titre-pour-mon-deplacement/titres-au-voyage/solo/?Frequency=All&Profile=All"
     },
     "oaxaca-mexico": {
@@ -278,7 +278,7 @@
     },
     "petra-jordan": {
       "title": "Petra admission",
-      "body": "The one-day ticket for the accommodated visitor category costs JOD 50. Check eligibility if you are visiting Jordan for the day.",
+      "body": "Check the one-day ticket category for visitors staying overnight in Jordan. Day visitors may pay a different rate.",
       "url": "https://www.visitpetra.jo/en/Petrafees"
     },
     "phuket-thailand": {
@@ -298,7 +298,7 @@
     },
     "punta-cana-dominican-republic": {
       "title": "Tourist card",
-      "body": "The Dominican tax authority lists a US$10 single-entry tourist card. Check whether your airfare already includes the charge.",
+      "body": "Check whether the tourist card fee is already included in your airfare before paying separately.",
       "url": "https://dgii.gov.do/sobreTarjetaTurista/Paginas/default.aspx"
     },
     "queenstown-nz": {
@@ -363,7 +363,7 @@
     },
     "stockholm-sweden": {
       "title": "Public transport",
-      "body": "A standard adult SL single ticket costs SEK 43 and lasts 75 minutes. Check the time of your last connection.",
+      "body": "Check the adult SL single ticket price and validity period against the time of your last connection.",
       "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/single-journey-tickets"
     },
     "sydney-australia": {

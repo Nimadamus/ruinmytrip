@@ -65,7 +65,8 @@ php /var/www/html/scripts/sitemap_build.php --quiet   || echo "entrypoint: sitem
 
 # Tell confirmed "before you go" signups when a city's tax or official warnings changed in this
 # deploy (app/before_you_go.php). Idempotent: a restart with nothing changed sends nothing.
-php /var/www/html/scripts/byg_notify.php   || echo "entrypoint: byg notify reported errors, continuing"
+# Round 2: preview changes only until subscriber notifications are approved.
+php /var/www/html/scripts/byg_notify.php --dry   || echo "entrypoint: byg notify reported errors, continuing"
 
 sed -i "s/Listen 80/Listen ${PORT}/" /etc/apache2/ports.conf
 sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
