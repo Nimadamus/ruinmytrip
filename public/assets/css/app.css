@@ -1856,3 +1856,11 @@ button.act-tile{width:100%;text-align:left;font:inherit;cursor:pointer}
 .cp-list li>div{margin-left:32px}
 @media (max-width:520px){.cp-card{padding:18px}}
 .tt-links a,.tt-table td a,.tt-table p a{text-decoration:underline;text-underline-offset:2px}
+
+.travel-note { display:flex; gap:1rem 2rem; justify-content:space-between; align-items:center; flex-wrap:wrap; margin:1rem 0; padding:clamp(1rem,2vw,1.5rem); border-radius:14px; border:1px solid var(--line); border-inline-start:5px solid #11958d; background:var(--card); color:var(--text); }
+.travel-note>div:first-child { flex:1 1 34rem; }
+.travel-note p { max-width:70ch; margin:.3rem 0 0; line-height:1.55; }
+.travel-note strong { font-size:1.12rem; }
+.travel-note a { display:inline-block; padding:.55rem 0; text-decoration:underline; overflow-wrap:anywhere; }
+.travel-note small { display:block; color:var(--muted); }
+.travel-note>div { min-width:0; }

@@ -7,7 +7,10 @@
   <h1><?= e($g['title']) ?></h1>
   <p class="muted">by <a href="<?= e(url('u/'.$g['author']['username'])) ?>"><?= $isEd ? e(rmt_editorial_name()) : '@'.e($g['author']['username']) ?></a> · <?= e(ago($g['created_at'])) ?></p>
   <?php if($isEd):?><div class="callout"><?= rmt_editorial_disclosure() ?></div><?php endif;?>
-  <?php if ($g['cover_url']): ?><img class="article-hero" src="<?= e($g['cover_url']) ?>" alt="<?= e($g['title']) ?>"><?php endif; ?>
+  <?php if ($g['cover_url']): $guideSet = rmt_media_srcset($g['cover_url']); ?>
+    <img class="article-hero" width="1280" height="720" fetchpriority="high"
+         <?php if ($guideSet): ?>srcset="<?= e($guideSet) ?>" sizes="(max-width:760px) 100vw, 760px"<?php endif; ?>
+         src="<?= e($g['cover_url']) ?>" alt="<?= e($g['title']) ?>"><?php endif; ?>
   <p style="font-size:1.15rem;color:var(--muted)"><?= e($g['summary']) ?></p>
   <?php /* After the summary and before the guide itself. A guide is read all the way through by
            almost nobody, and it was offering this at 57% of the page height. */ ?>
@@ -46,6 +49,14 @@
     </section>
   <?php endif; ?>
 
+  <?php if (!empty($guidePlaces)): ?>
+    <section aria-labelledby="more-stops">
+      <h2 id="more-stops">More stops in <?= e($g['dest_name']) ?></h2>
+      <ul><?php foreach ($guidePlaces as $place): ?>
+        <li><a data-cta="guide_place" href="<?= e(url('p/' . $place['slug'])) ?>"><?= e($place['name']) ?></a> · <?= e(rmt_place_type_label($place['type'])) ?></li>
+      <?php endforeach; ?></ul>
+    </section>
+  <?php endif; ?>
   <?php if (!empty($guidePosts)): ?>
     <section style="margin:34px 0 0">
       <h2 class="h-card" style="margin:0 0 10px">2026 prices, taxes and tickets in <?= e((string) $g['dest_name']) ?></h2>

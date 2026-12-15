@@ -261,7 +261,12 @@ function warnings_city(array $a): void {
     $meta = rmt_warnings_meta($w, $type);
     $hidden = rmt_hub_hidden_ids();
     $path = 'warnings/' . $d['slug'] . ($type !== null ? '/' . RMT_WARNING_TYPE_SLUGS[$type] : '');
+    $planningGuide = $type === null && !isset($hidden[(int) $d['id']])
+        ? q_one("SELECT g.slug FROM guides g JOIN users u ON u.id = g.user_id
+                 WHERE g.destination_id = ? AND g.status = 'published' AND g.premium = 0 AND u.role = ?
+                 ORDER BY g.id LIMIT 1", [(int) $d['id'], RMT_EDITORIAL_ROLE]) : null;
     view('warnings_city', [
+        'planningGuide' => $planningGuide,
         'w' => $w, 'd' => $d, 'type' => $type, 'wm' => $meta,
         'items' => $type === null ? $w['items'] : array_values(array_filter($w['items'], static fn(array $it): bool => in_array($type, $it['types'], true))),
         'partners' => rmt_hub_partner_count((int) $d['id']),

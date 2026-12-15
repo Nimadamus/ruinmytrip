@@ -132,6 +132,8 @@ def journey(p, poster_dev, other_dev):
     pg.select_option('select[name=trip_type]', 'trip')
     pg.fill('input[name=date_from]', start); pg.fill('input[name=date_to]', end)
     desc = f'First time in {dest_name}, keen on long walks, food markets and a day trip. Ref {stamp}.'
+    # B5b needs a second seat after the first request is accepted.
+    pg.fill('input[name=spots]', '2')
     pg.fill('textarea[name=description]', desc)
     pg.check('input[name=safety_ack]')
     a.press('form[action$="buddies/new"] button[type=submit]')

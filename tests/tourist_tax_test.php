@@ -75,5 +75,21 @@ if (!str_contains(rmt_byg_calc_line($vienna)['line'], '92.00')
     echo "FAIL Vienna effective dates\n";
     $fail++;
 }
+$tokyoPage = rmt_byg_clean_page('/tourist-tax-calculator?city=tokyo&arrival=2027-03-31&nights=2&people=2&price=13550');
+if (rmt_tt_tokyo_stay('2027-04-01', 1, 1, 13550)['total'] != 405
+    || rmt_tt_tokyo_stay('2027-04-01', 1, 1, 12999)['total'] != 0
+    || rmt_tt_tokyo_stay('2027-04-01', 1, 1, 13000)['total'] != 390
+    || rmt_tt_tokyo_stay('2027-02-29', 1, 1, 10000) !== null
+    || !str_contains(rmt_byg_calc_line($tokyoPage)['title'], '1,010')) {
+    echo "FAIL Tokyo thresholds, rounding or saved split stay\n";
+    $fail++;
+}
+$sources = json_decode(file_get_contents(BASE_PATH . '/database/editorial/tax_sources.json'), true, 512, JSON_THROW_ON_ERROR);
+foreach ($sources as $key => $source) {
+    if (!isset($C[$key]) || rmt_tt_source($key) !== $source || !str_starts_with($source, 'https://')) {
+        echo "FAIL rate source $key\n";
+        $fail++;
+    }
+}
 echo $fail ? "FAILED\n" : "ok\n";
 exit($fail ? 1 : 0);

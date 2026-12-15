@@ -40,15 +40,16 @@ $heroSet = rmt_media_srcset($d['hero_url'] ?? null);
 <div class="wrap"><?= rmt_photo_credit_html($d) ?></div>
 
 <div class="wrap v2-city-body">
+  <?php include __DIR__ . '/_planning_note.php'; ?>
   <?php $taxKey = rmt_tt_key_for_dest((string) $d['slug']); ?>
   <nav class="trip-shortcuts" aria-label="<?= e($d['name']) ?> trip planning">
     <?php if ($taxKey !== null): ?>
-      <a href="<?= e(url('tourist-tax-calculator?city=' . $taxKey)) ?>">Estimate <?= e($d['name']) ?> tourist tax</a>
+      <a data-cta="city_tax" href="<?= e(url('tourist-tax-calculator?city=' . $taxKey)) ?>">Estimate <?= e($d['name']) ?> tourist tax</a>
     <?php endif; ?>
     <?php if (rmt_social_on('going', (string) $d['slug'])): ?>
-      <a href="<?= e($me ? url('trip/new?destination_id=' . (int) $d['id']) : url('plan?cta=cta_dates&d=' . rawurlencode($d['slug']))) ?>">Plan a trip here</a>
+      <a data-cta="city_plan" href="<?= e($me ? url('trip/new?destination_id=' . (int) $d['id']) : url('plan?cta=cta_dates&d=' . rawurlencode($d['slug']))) ?>">Plan a trip here</a>
     <?php endif; ?>
-    <a href="<?= e(url('review/new?destination=' . (int) $d['id'] . '&src=destination')) ?>">Review a place in <?= e($d['name']) ?></a>
+    <a data-cta="city_review" href="<?= e(url('review/new?destination=' . (int) $d['id'] . '&src=destination')) ?>">Review a place in <?= e($d['name']) ?></a>
   </nav>
   <?php if ($placeCount > 0 || $categoryPages): ?>
     <nav class="v2-chips v2-city-chips" aria-label="<?= e($d['name']) ?> by category">

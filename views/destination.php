@@ -41,6 +41,7 @@
     </div>
   </div>
   <?= rmt_photo_credit_html($d) ?>
+  <?php include __DIR__ . '/_planning_note.php'; ?>
   <?php if (!empty($cityTop)) include __DIR__ . '/_city_top_places.php'; ?>
   <?php endif; ?>
   <?php /* Phase 1 (app/phase1.php): the city's warnings lead the page, and the social parts below

@@ -17,7 +17,7 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
   <header class="tt-head">
     <p class="tt-kicker">Free travel tool</p>
     <h1>Tourist tax calculator</h1>
-    <p class="muted">Pick a city and see what its 2026 tourist tax adds to your stay. Compare 2027 changes below. No account needed.</p>
+    <p class="muted">Choose a city to estimate your stay. Rates are for 2026 unless a later period is shown. Tokyo and Vienna use your arrival date.</p>
   </header>
 
   <form class="tt-form card" method="get" action="<?= e(url('tourist-tax-calculator')) ?>" data-tt-form>
@@ -39,7 +39,13 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
           </select>
         </label>
       <?php endif; ?>
-      <?php if ($slug === 'vienna'): ?>
+      <?php if ($slug === 'tokyo'): ?>
+        <label class="tt-wide"><span>Tokyo arrival</span>
+          <input type="date" name="arrival" required min="2026-01-01" max="2027-12-31" value="<?= e($arrival) ?>">
+          <small>Enter the taxable nightly price for one person in whole yen. Nights from 1 April 2027 use the new rate.</small>
+        </label>
+        <a class="tt-wide" href="https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/jigyousha/qa">Tokyo tax office examples</a>
+      <?php elseif ($slug === 'vienna'): ?>
         <label class="tt-wide"><span>Vienna arrival for 2026 or 2027</span>
           <input name="arrival" type="date" min="2026-07-01" max="2027-12-31" value="<?= e($arrival) ?>" required>
           <small>The rate changes on 1 July 2027.
@@ -55,14 +61,14 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
       <?php endif; ?>
       <?php if ($needs['price']): ?>
         <label class="tt-wide"><span><?= $needs['per_person_price'] ? 'Price per person per night' : 'Room price per night' ?><?= $slug === 'amsterdam' ? ' before VAT' : ($slug === 'vienna' ? ' excluding breakfast, VAT and local tax' : '') ?> (<?= e($city['cur']) ?>)</span>
-          <input type="number" name="price" min="0" max="100000000" step="0.01" value="<?= e($priceIn) ?>" inputmode="decimal" required></label>
+          <input type="number" name="price" min="0" max="100000000" step="<?= $slug === 'tokyo' ? '1' : '0.01' ?>" value="<?= e($priceIn) ?>" inputmode="decimal" required></label>
       <?php endif; ?>
     <?php endif; ?>
     <button class="btn btn-accent tt-wide" type="submit"><?= $city ? 'Work it out' : 'Next' ?></button>
   </form>
 
   <?php if ($stayError): ?>
-    <p role="alert">Enter a valid arrival date. Every night must fall between 1 July 2026 and 31 December 2027.</p>
+    <p role="alert">Enter a valid arrival date. Every night must fall between <?= $slug === 'tokyo' ? '1 January 2026' : '1 July 2026' ?> and 31 December 2027.<?= $slug === 'tokyo' ? ' Use whole yen.' : '' ?></p>
   <?php endif; ?>
   <?php if ($result): ?>
     <section class="tt-result card" aria-live="polite">
@@ -84,8 +90,11 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
       <?php endif; ?>
       <?php if ($city['tip'] !== ''): ?><p><?= e($city['tip']) ?></p><?php endif; ?>
       <p class="tt-links">
+        <?php if ($authority = rmt_tt_source($slug)): ?>
+          <a href="<?= e($authority) ?>">Official tax reference for <?= e($city['name']) ?></a>
+        <?php endif; ?>
         <a href="<?= e(url('blog/' . $city['note'])) ?>">How <?= e($city['name']) ?> charges it, with sources</a>
-        <?php if ($city['dest'] !== ''): ?><a href="<?= e(url('d/' . $city['dest'] . '/travelers')) ?>">See who is going to <?= e($city['name']) ?></a><?php endif; ?>
+        <?php if ($city['dest'] !== ''): ?><a data-cta="tax_travelers" href="<?= e(url('d/' . $city['dest'] . '/travelers')) ?>">See who is going to <?= e($city['name']) ?></a><?php endif; ?>
       </p>
       <?php /* Email me this calculation (2026-11-23): the answer they just got, kept, plus reminders if they add a date. */
             $ttPage = '/tourist-tax-calculator?' . http_build_query(array_filter(['city' => $slug, 'tier' => $tierKey, 'nights' => $nights, 'people' => $people, 'rooms' => $rooms, 'price' => $priceIn, 'arrival' => $arrival], static fn($v) => $v !== '' && $v !== null)); ?>

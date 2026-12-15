@@ -203,6 +203,22 @@
            anything we did outside this site bring a person in. A channel is one word, decided on
            first touch and held, so the post that did the work keeps the credit. Crawlers never
            reach this table, so an arrival here is a session rather than a request. */ ?>
+  <h2>Trip planning shortcuts</h2>
+  <p class="hint">Human journeys that clicked a planning shortcut. Counts include only later actions in the same journey. A new review attempt can start a new journey. Repeat clicks count once. Internal checks and same-second ties are excluded.</p>
+  <?php $planningRows = array_filter($acq ?? [], static fn($row) => !empty($row['planner_visits'])); ?>
+  <?php if (!$planningRows): ?>
+    <p>No qualifying visits in this period.</p>
+  <?php else: ?>
+    <div style="overflow:auto" tabindex="0" role="region" aria-label="Planning conversions">
+      <table class="table"><thead><tr><th>Source / campaign / content</th><th>Journeys</th><th>Accounts created</th><th>Signup rate</th><th>Trips posted</th><th>Reviews published</th></tr></thead>
+      <tbody><?php foreach ($planningRows as $row): ?>
+        <tr><th scope="row"><?= e(implode(' / ', array_filter([$row['source'], $row['campaign'], $row['content']]))) ?></th>
+          <td><?= (int) $row['planner_visits'] ?></td><td><?= (int) $row['planner_joins'] ?></td>
+          <td><?= number_format(100 * $row['planner_joins'] / $row['planner_visits'], 1) ?>%</td>
+          <td><?= (int) $row['planner_trips'] ?></td><td><?= (int) $row['planner_reviews'] ?></td></tr>
+      <?php endforeach; ?></tbody></table>
+    </div>
+  <?php endif; ?>
   <h2 style="margin:6px 0 4px">Where people came from</h2>
   <?php if (empty($acq)): ?>
     <p class="hint" style="margin:0 0 18px">Nothing has arrived with a channel on it yet. A link

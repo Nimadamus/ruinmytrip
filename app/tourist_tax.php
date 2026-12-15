@@ -61,7 +61,7 @@ function rmt_tt_cities(): array {
             'tip' => 'Stays of 30 consecutive days or more are generally not charged the city tax.'],
         'edinburgh' => ['name' => 'Edinburgh', 'cur' => 'GBP', 'dest' => 'edinburgh-scotland', 'note' => 'edinburgh-visitor-levy-2026',
             'rate' => '5% of the room price, first 5 nights', 'cap' => 5, 'tiers' => $one(['pct' => 5.0]),
-            'tip' => 'Worked out on the accommodation cost before VAT, for bookings made on or after 1 October 2025. Meals and parking are not included.'],
+            'tip' => 'For stays from 24 July 2026. Bookings made and at least partly paid before 1 October 2025 are exempt. Use the accommodation price before VAT, excluding meals and parking.'],
         'hong-kong' => ['name' => 'Hong Kong', 'cur' => 'HKD', 'dest' => 'hong-kong', 'note' => 'hong-kong-hotel-accommodation-tax-2026',
             'rate' => '3% of the room price', 'tiers' => $one(['pct' => 3.0]), 'tip' => ''],
         'honolulu' => ['name' => 'Honolulu', 'cur' => 'USD', 'dest' => 'honolulu-usa', 'note' => 'honolulu-hotel-tax-2026',
@@ -72,7 +72,7 @@ function rmt_tt_cities(): array {
             'tip' => '6% Texas, 7% City of Houston, 2% Harris County and 2% sports authority tax. Stays of 30 consecutive days or more are not charged.'],
         'istanbul' => ['name' => 'Istanbul', 'cur' => 'TRY', 'dest' => 'istanbul-turkiye', 'note' => 'istanbul-accommodation-tax-2026',
             'rate' => '1% of the room price', 'tiers' => $one(['pct' => 1.0]),
-            'tip' => 'This rate runs until 31 December 2026.'],
+            'tip' => 'The temporary 1% rate ends 31 December 2026. Check the rate for later stays before booking.'],
         'kyoto' => ['name' => 'Kyoto', 'cur' => 'JPY', 'dest' => 'kyoto-japan', 'note' => 'kyoto-lodging-tax-2026',
             'rate' => '200 to 10,000 yen per person per night', 'tiers' => $one(['bands' => [[0, 200], [6000, 400], [20000, 1000], [50000, 4000], [100000, 10000]]]),
             'tip' => ''],
@@ -92,8 +92,8 @@ function rmt_tt_cities(): array {
         'maldives' => ['name' => 'Maldives', 'cur' => 'USD', 'dest' => 'maldives', 'note' => 'maldives-green-tax-2026',
             'rate' => '6 to 12 dollars per person per night', 'tiers' => [
                 'resort' => ['label' => 'Resort', 'pp' => 12.0],
-                'guesthouse' => ['label' => 'Guesthouse of 50 rooms or fewer, inhabited island', 'pp' => 6.0]],
-            'tip' => 'Green tax only. The 17% TGST on the room is separate.'],
+                'guesthouse' => ['label' => 'Hotel or guesthouse with up to 50 rooms on an inhabited island', 'pp' => 6.0]],
+            'tip' => 'Exclude children under two at check-in. The reduced rate also covers hotels with at most 50 registered rooms on inhabited islands. TGST is separate.'],
         'mexico-city' => ['name' => 'Mexico City', 'cur' => 'MXN', 'dest' => 'mexico-city-mexico', 'note' => 'mexico-city-lodging-tax-2026',
             'rate' => '3.5% to 5% of the room price', 'tiers' => [
                 'hotel' => ['label' => 'Hotel', 'pct' => 3.5],
@@ -122,7 +122,7 @@ function rmt_tt_cities(): array {
                 '1' => ['label' => 'One star hotel', 'pp' => 4.0],
                 'other' => ['label' => 'Other accommodation', 'pp' => 5.5],
                 'rental' => ['label' => 'Short term rental', 'pp' => 6.0]],
-            'tip' => ''],
+            'tip' => 'Rates from 1 May 2026. Check the municipal table for earlier stays.'],
         'nashville' => ['name' => 'Nashville', 'cur' => 'USD', 'dest' => '', 'note' => 'nashville-hotel-tax-2026',
             'rate' => '16.75% of the room price plus 2.50 dollars per room per night', 'tiers' => $one(['pct' => 16.75, 'room' => 2.5]),
             'tip' => 'Hotels outside Davidson County follow their own county and city rates.'],
@@ -193,7 +193,7 @@ function rmt_tt_cities(): array {
             'tip' => 'Washington State rate table for Seattle lodging, 1 October to 31 December 2026.'],
         'tokyo' => ['name' => 'Tokyo', 'cur' => 'JPY', 'dest' => 'tokyo-japan', 'note' => 'tokyo-accommodation-tax-2026',
             'rate' => '0 to 200 yen per person per night', 'tiers' => $one(['bands' => [[0, 0], [10000, 100], [15000, 200]]]),
-            'tip' => 'The rules change from 1 April 2027.'],
+            'tip' => 'From 1 April 2027 the nightly tax is 3% per person from ¥13,000. Drop the last two digits of the taxable price before multiplying by three.'],
         'vienna' => ['name' => 'Vienna', 'cur' => 'EUR', 'dest' => 'vienna-austria', 'note' => 'vienna-ortstaxe-2026',
             'rate' => '5% of the room price', 'tiers' => $one(['pct' => 5.0]),
             'tip' => 'Worked out on the net accommodation charge, from 1 July 2026. A rise to 8% is scheduled for 1 July 2027.'],
@@ -202,6 +202,12 @@ function rmt_tt_cities(): array {
             'tip' => 'Transient lodging tax, kept at 15.95% through 30 September 2027 by the Hotel Surtax Amendment Act of 2025.'],
     ];
     return $c;
+}
+
+function rmt_tt_source(string $key): ?string {
+    static $references;
+    $references ??= json_decode(file_get_contents(BASE_PATH . '/database/editorial/tax_sources.json'), true);
+    return $references[$key] ?? null;
 }
 
 function rmt_tt_key_for_dest(string $dest): ?string {
@@ -250,6 +256,29 @@ function rmt_tt_estimate(array $city, array $tier, int $nights, int $people, int
         $night += $amount * $people;
     }
     return ['total' => round($night * $paid, 2), 'paid_nights' => $paid, 'nights' => $nights, 'per_night' => round($night, 2)];
+}
+
+// Tokyo Tax Bureau, FAQ 27 to 29. Rate is per guest per night, regardless of booking date.
+// https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/jigyousha/qa
+function rmt_tt_tokyo_stay(string $arrival, int $nights, int $people, float $price): ?array {
+    if (!preg_match('/^202[67]-[0-9]{2}-[0-9]{2}$/D', $arrival) || $nights < 1 || $nights > 60
+        || $people < 1 || $people > 20 || $price < 0 || floor($price) !== $price) return null;
+    $utc = new DateTimeZone('UTC');
+    $start = DateTimeImmutable::createFromFormat('!Y-m-d', $arrival, $utc);
+    if (!$start || $start->format('Y-m-d') !== $arrival
+        || $start->modify("+$nights days")->format('Y-m-d') > '2028-01-01') return null;
+    $change = new DateTimeImmutable('2027-04-01', $utc);
+    $early = min($nights, max(0, (int) $start->diff($change)->format('%r%a')));
+    $late = $nights - $early;
+    $city = rmt_tt_cities()['tokyo'];
+    $old = rmt_tt_estimate($city, reset($city['tiers']), 1, 1, 1, $price)['total'];
+    $new = $price < 13000 ? 0 : intdiv((int) $price, 100) * 3;
+    $parts = [];
+    foreach ([[$early, $old], [$late, $new]] as [$n, $amount]) {
+        if ($n) $parts[] = $n . ($n === 1 ? ' night' : ' nights') . ' at ' . rmt_tt_money($amount, 'JPY') . ' per guest';
+    }
+    return ['total' => ($early * $old + $late * $new) * $people,
+            'detail' => 'Arrival ' . $arrival . ' · ' . $people . ($people === 1 ? ' guest' : ' guests') . ' · ' . implode(' + ', $parts)];
 }
 
 // Vienna MA 6 counts the night of June 30 at the earlier rate.
@@ -312,7 +341,7 @@ const RMT_TT_COMPARE_2027 = [
     'amsterdam' => ['tier' => ['pct' => 16.0],
         'status' => 'Approved: city council passed 16% from 2027 in the 2027 budget on 12 November 2026'],
     'barcelona' => ['tier' => ['pp' => 9.4],
-        'status' => 'Scheduled: city surcharge rises from 5 to 6 euros on 1 April 2027'],
+        'status' => 'Estimate using the Catalan schedule from 1 April 2027. The Spanish table lists a different four-star surcharge. Confirm with your hotel.'],
     'vienna' => ['tier' => ['pct' => 8.0],
         'status' => 'Scheduled: rises from 5% to 8% on 1 July 2027'],
 ];

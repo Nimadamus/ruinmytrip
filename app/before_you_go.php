@@ -98,7 +98,7 @@ function rmt_byg_clean_page(string $p): string {
         foreach (['nights' => 60, 'people' => 20, 'rooms' => 10] as $k => $max) {
             if (isset($q[$k]) && ctype_digit((string) $q[$k])) $keep[$k] = (string) max(1, min($max, (int) $q[$k]));
         }
-        if (($keep['city'] ?? '') === 'vienna' && is_string($q['arrival'] ?? null)
+        if (in_array($keep['city'] ?? '', ['vienna', 'tokyo'], true) && is_string($q['arrival'] ?? null)
             && preg_match('/^202[67]-[0-9]{2}-[0-9]{2}$/D', $q['arrival'])) $keep['arrival'] = $q['arrival'];
         if (isset($q['price']) && is_numeric($q['price'])) $keep['price'] = (string) max(0, min(100000000, round((float) $q['price'], 2)));
         return '/tourist-tax-calculator' . ($keep ? '?' . http_build_query($keep) : '');
@@ -313,6 +313,12 @@ function rmt_byg_calc_line(string $page): ?array {
     $rooms = max(1, (int) ($q['rooms'] ?? 1));
     $needsPrice = rmt_tt_needs($c)['price'];
     if ($needsPrice && !isset($q['price'])) return null;
+    if ($q['city'] === 'tokyo' && isset($q['arrival'])) {
+        $stay = rmt_tt_tokyo_stay((string) $q['arrival'], $nights, $people, (float) $q['price']);
+        if (!$stay) return null;
+        $title = 'Tokyo tourist tax estimate: ' . rmt_tt_money($stay['total'], 'JPY');
+        return ['title' => $title, 'line' => $title . '. ' . $stay['detail'] . '.'];
+    }
     if ($q['city'] === 'vienna' && isset($q['arrival'])) {
         $stay = rmt_tt_vienna_stay((string) $q['arrival'], $nights, $rooms, (float) $q['price']);
         if (!$stay) return null;

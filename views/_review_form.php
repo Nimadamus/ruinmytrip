@@ -125,8 +125,9 @@ $extraFields = static function () use ($val, $opt): void { ?>
 <?php endif; ?>
 
 <label for="body">Your review</label>
+<p id="review-ideas" class="hint">What did you pay? What would you do differently? Share only what you experienced and leave out personal details.</p>
 <textarea id="body" name="body" rows="<?= $quick ? 5 : 8 ?>" minlength="<?= (int) $bodyMin ?>" maxlength="<?= (int) (defined('RMT_REVIEW_BODY_MAX') ? RMT_REVIEW_BODY_MAX : 10000) ?>"
-          aria-describedby="body-count"
+          aria-describedby="review-ideas body-count"
           placeholder="What was it actually like? What it cost, what surprised you, what you would tell a friend."><?= $val('body') ?></textarea>
 <p class="hint body-count" id="body-count" data-min="<?= (int) $bodyMin ?>"><?= (int) $bodyMin ?> characters minimum</p>
 <?php if (!empty($whereBlock)) { echo $whereBlock; $whereBlock = null; } ?>

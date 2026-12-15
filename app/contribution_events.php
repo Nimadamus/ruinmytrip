@@ -144,6 +144,9 @@ const RMT_CONTRIB_EVENTS = [
 
 /** The calls to action cta_click may name. Closed, like everything else here. */
 const RMT_CTA_KEYS = [
+    'home_pill', 'home_checklist', 'city_save_full', 'city_report', 'nav_report',
+    'home_tax', 'home_tax_changes', 'home_buddy_dates', 'city_tax', 'city_plan',
+    'city_review', 'tax_travelers', 'meetup_dates', 'meetup_host', 'guide_place',
     'cta_dates', 'cta_buddy', 'cta_ask', 'cta_avoid', 'cta_ruined', 'cta_review', 'cta_travelers',
     'cta_community', 'cta_prompt', 'home_plan', 'home_buddy', 'buddy_landing', 'travelers_hub',
     'nav_plan', 'feed_plan',

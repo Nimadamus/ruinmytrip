@@ -37,6 +37,10 @@
          Without this the browser only learns the fonts exist once the CSS has parsed, which is one
          round trip too late and shows a frame of fallback type on every first visit. */ ?>
 <?php /* Same URL as the @font-face in app.css, no ?v=: a different URL is a second download. */ ?>
+<?php if (rmt_design_v2('home') && parse_url(rmt_current_url(), PHP_URL_PATH) === '/'): ?>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width:700px)" href="<?= e(url('assets/img/hero-santorini-m.webp')) ?>">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width:701px)" href="<?= e(url('assets/img/hero-santorini.webp')) ?>">
+<?php endif; ?>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="<?= e(url('assets/fonts/inter-latin.woff2')) ?>">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="<?= e(url('assets/fonts/fraunces-latin.woff2')) ?>">
 <link rel="stylesheet" href="<?= e(rmt_asset('assets/css/app.css')) ?>">

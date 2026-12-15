@@ -167,3 +167,39 @@
   .v2-header .v2-brand-plane,.v2-header .v2-brand-mark { display:none }
   .v2-header .v2-brand-name,.v2-header .v2-brand { font-size:1.05rem }
 }
+
+/* Keep the planning actions readable against photography and in high contrast. */
+.v2-hx .p1-value a.v2-hx-card { background:#102941; border:1px solid #51718d; box-shadow:none; backdrop-filter:none; padding:1rem; }
+.v2-hx .p1-value a.v2-hx-card:hover { background:#173d56; border-color:#87eee7; }
+.p1-value a:focus-visible,.trip-filter :focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.p1-value .v2-hx-card-ico { filter:none; }
+.p1-top .v2-hx-pop-head { flex-wrap:wrap; }
+.p1-top .trip-shortcuts a { background:#0a243a; color:#e0faff; border-color:#698699; }
+.v2-city-hero .v2-city-sum { max-width:61ch; line-height:1.5; }
+.v2-city-hero .v2-city-name { text-wrap:balance; }
+.v2-city-body .trip-shortcuts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); }
+.v2-city-body .trip-shortcuts a { background:var(--card); border-color:var(--line); color:var(--text); justify-content:space-between; gap:.75rem; }
+.v2-city-body .trip-shortcuts a::after { content:'→'; font-size:1.25rem; }
+.trip-filter:not([hidden]) { display:flex; gap:.8rem; flex-wrap:wrap; align-items:end; border:1px solid var(--line); border-radius:16px; padding:1rem; min-width:0; }
+.trip-filter label { flex:1 1 155px; min-width:0; }
+.trip-filter :is(input,select) { min-height:44px; width:100%; box-sizing:border-box; }
+.trip-filter output { flex-basis:100%; }
+[data-meet-city][hidden],[data-show-password][hidden] { display:none; }
+[data-show-password] { min-height:44px; display:flex; align-items:center; gap:.5rem; }
+[data-show-password] input { width:1.2rem; height:1.2rem; }
+@media(max-width:700px){
+  .v2-hx .p1-value a.v2-hx-card { min-height:58px; padding:.7rem 1rem; }
+  .p1-value .v2-hx-card-ico svg { width:26px; height:26px; }
+  .v2-city-hero .v2-city-hero-in { padding-top:48px; }
+}
+@media(prefers-reduced-motion:reduce){ .v2-hx .p1-value a.v2-hx-card { transition:none; transform:none; } }
+
+.v2-header-home .v2-menu-btn span,.v2-header-home .v2-menu-btn span::before,.v2-header-home .v2-menu-btn span::after { background:currentColor; }
+.v2-hx .p1-hx-h1,.v2-hx .v2-hx-lede { text-wrap:balance; }
+@media(max-width:480px){
+  .v2-hx .v2-hx-lede { max-width:32ch; }
+  .v2-hx input#v2-home-q { font-size:1rem; padding-inline:4px; }
+  .v2-city-body .travel-note { gap:.3rem; }
+  .v2-city-body .travel-note>div:last-child { display:flex; flex-wrap:wrap; gap:0 1rem; align-items:center; }
+  .form-card:has([data-show-password]) { padding:1.15rem; margin:1rem auto; }
+}

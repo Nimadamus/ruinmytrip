@@ -477,8 +477,23 @@ function destination(array $a): void {
     /* The strongest indexable places, linked straight from the city (app/design_v2.php). Off unless
        RMT_CITY_TOP_PLACES=1 or the city redesign is on: it changes internal linking on 85 pages. */
     $cityTop = rmt_city_top_places_enabled() ? rmt_city_top_places($id, 12) : [];
+    $planningNote = rmt_city_planning_note((string) $d['slug']);
+    // Keep dated prices out of the undated hero. The dated note below links to the authority.
+    $tripIntros = [
+        'amsterdam-netherlands' => 'Compare hotel taxes for your travel dates, check museum entry rules and plan how to get into town from Schiphol.',
+        'barcelona-spain' => 'Check the accommodation category on your booking. The city surcharge and regional tax are separate parts of the nightly bill.',
+        'vienna-austria' => 'Check the date of each night on your hotel bill. A summer rate change can split a single booking across two tax rates.',
+        'san-francisco-usa' => 'Compare single cable car rides with a pass and check Alcatraz availability before setting your route.',
+        'tokyo-japan' => 'Compare the nightly hotel price per guest and check which rail operators your subway pass covers.',
+        'edinburgh-scotland' => 'When comparing accommodation, check the levy against the dates you booked, paid and stayed.',
+        'venice-italy' => 'Visiting for the day or staying overnight? Check which access rules apply before you book your train.',
+        'miami-usa' => 'Price the trip from the airport to your hotel, then check resort fees and the cost of daily transit.',
+        'milan-italy' => 'Check ticket zones before combining the city centre, the Duomo and a trip beyond Milan on the same day.',
+        'new-york-city-usa' => 'Compare airport transfers using the total after tolls and surcharges. Check timed tickets before planning a day of sightseeing.',
+    ];
+    if (isset($tripIntros[$d['slug']])) $d['summary'] = $tripIntros[$d['slug']];
     $pageDesc = rmt_destination_page_description($d);
-    view(rmt_design_v2('city') ? 'destination_v2' : 'destination', compact('cityTop','cityMap','related','nearby','cityPlans','d','trips','tripCount','reviews','editorial','tips','meetups','going','hereNow','myGoing','avg','avgByCategory','me','saved','wantCount','photos','photoCount','topPlaces','placeCount','categoryPages','relatedPosts','cityGuide','been','beenCount','beenPeople','wantPeople','comments','discovery','talk','talkCount'), [
+    view(rmt_design_v2('city') ? 'destination_v2' : 'destination', compact('planningNote','cityTop','cityMap','related','nearby','cityPlans','d','trips','tripCount','reviews','editorial','tips','meetups','going','hereNow','myGoing','avg','avgByCategory','me','saved','wantCount','photos','photoCount','topPlaces','placeCount','categoryPages','relatedPosts','cityGuide','been','beenCount','beenPeople','wantPeople','comments','discovery','talk','talkCount'), [
         'title' => rmt_destination_page_title($d),
         'description' => rmt_destination_page_description($d),
         /* The shared card leads with the people, whatever the title says. Same URL, same canonical,
@@ -1776,7 +1791,14 @@ function guide_show(array $a): void {
        are, and before 2026-11-10 none of the 66 guides with such notes linked to one. */
     $guidePosts = !empty($g['dest_slug']) ? array_slice(rmt_blog_posts_for_destination((string) $g['dest_slug']), 0, 5) : [];
 
-    view('guide_show', compact('mentions','g','me','comments','likeCount','saveCount','liked','saved','tags','guidePosts'), [
+    $guidePlaces = [];
+    if (!empty($g['destination_id']) && rmt_is_editorial($g)) {
+        $mentioned = array_column($mentions['places'] ?? [], 'slug');
+        foreach (rmt_city_reading_list((int) $g['destination_id']) as $place) {
+            if (!in_array($place['slug'], $mentioned, true)) $guidePlaces[] = $place;
+        }
+    }
+    view('guide_show', compact('guidePlaces','mentions','g','me','comments','likeCount','saveCount','liked','saved','tags','guidePosts'), [
         'title'=>rmt_meta_title(rmt_meta_test_title('/g/'.$g['slug']) ?? (string) $g['title']),
         'description'=>rmt_meta_test('/g/'.$g['slug']) ?? rmt_meta_description((string) $g['summary']),
         'og_image'=>abs_url($g['cover_url']),
@@ -3979,6 +4001,11 @@ function rmt_attach_trip_photos(int $tripId, int $ownerId): array {
  */
 function contribution_event(array $a): void {
     csrf_check();
+    // Completed conversions originate in the account, trip and review handlers only.
+    if (in_array(input('event'), ['join_created', 'trip_created', 'review_publish_success'], true)) {
+        http_response_code(204);
+        return;
+    }
     if (rmt_rate_ok('contrib_event', rmt_client_ip(), 180, 60)) {
         rmt_track((string) input('event'), [
             'source'         => (string) input('source'),
@@ -8202,7 +8229,7 @@ function tourist_tax_page(array $a): void {
     $rooms = $clamp('rooms', 1, 10);
     $tierKey = input('tier');
     $priceIn = input('price');
-    $arrival = $slug === 'vienna' ? input('arrival') : '';
+    $arrival = in_array($slug, ['vienna', 'tokyo'], true) ? input('arrival') : '';
     $stayError = false;
     $result = null;
     if ($city) {
@@ -8211,7 +8238,10 @@ function tourist_tax_page(array $a): void {
         $price = is_numeric($priceIn) ? max(0.0, min(100000000.0, (float) $priceIn)) : null;
         if (!$needsPrice || $price !== null) {
             if ($needsPrice) $priceIn = (string) $price;
-            if ($slug === 'vienna') {
+            if ($slug === 'tokyo' && $arrival !== '') {
+                $result = rmt_tt_tokyo_stay($arrival, $nights, $people, (float) $priceIn);
+                $stayError = $result === null;
+            } elseif ($slug === 'vienna') {
                 $result = rmt_tt_vienna_stay($arrival, $nights, $rooms, (float) $priceIn);
                 $stayError = $result === null;
             } else {

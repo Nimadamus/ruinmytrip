@@ -264,6 +264,13 @@ function rmt_acq_report(int $days = 30, ?string $sinceOverride = null): array {
                 MAX(COALESCE(visitor, '')) visitor,
                 MIN(created_at) started,
                 MAX(CASE WHEN event IN ('landing_view','destination_page_view') THEN 1 ELSE 0 END) landed,
+                MIN(CASE WHEN event = 'cta_click' AND detail IN
+                    ('home_tax','home_tax_changes','home_buddy_dates','city_tax','city_plan','city_review',
+                     'tax_travelers','meetup_dates','meetup_host','guide_place','home_checklist','city_save_full')
+                    THEN created_at END) planner_start,
+                MAX(CASE WHEN event = 'join_created' THEN created_at END) planner_join,
+                MAX(CASE WHEN event = 'trip_created' THEN created_at END) planner_trip,
+                MAX(CASE WHEN event = 'review_publish_success' THEN created_at END) planner_review,
                 MAX(CASE WHEN event = 'join_submit'  THEN 1 ELSE 0 END) signup_started,
                 MAX(CASE WHEN event = 'join_created' THEN 1 ELSE 0 END) signed_up,
                 MAX(CASE WHEN event = 'join_confirmed' THEN 1 ELSE 0 END) confirmed,
@@ -307,6 +314,7 @@ function rmt_acq_report(int $days = 30, ?string $sinceOverride = null): array {
            it is part of the key: "which channel produced this signup" means which post. */
         $k = $r['src'] . '|' . $r['campaign'] . '|' . $r['content'];
         $agg[$k] ??= ['source' => (string) $r['src'], 'campaign' => (string) $r['campaign'], 'content' => (string) $r['content'],
+                      'planner_visits' => 0, 'planner_joins' => 0, 'planner_trips' => 0, 'planner_reviews' => 0,
                       'sessions' => 0, 'human' => 0, 'landed' => 0, 'signup_started' => 0, 'signed_up' => 0,
                       'confirmed' => 0, 'trips' => 0, 'alerts' => 0, 'alerts_on' => 0, 'cards' => 0, 'selfcheck_human' => 0,
                       // The first campaign's actions (2026-10-11): a review written, a travel map shared or kept.
@@ -336,6 +344,13 @@ function rmt_acq_report(int $days = 30, ?string $sinceOverride = null): array {
         $human = $cls === 'human';
         if ($human) {
             $agg[$k]['human']++;
+            // Same-second ties do not establish order.
+            if (!empty($r['planner_start']) && !(int) $r['selfcheck']) {
+                $agg[$k]['planner_visits']++;
+                foreach (['planner_join','planner_trip','planner_review'] as $step) {
+                    if (($r[$step] ?? '') > $r['planner_start']) $agg[$k][$step . 's']++;
+                }
+            }
             /* Ours, driven at production to check what a campaign visitor sees. Counted here so the
                number can be taken back out rather than quietly left in. */
             if ((int) ($r['selfcheck'] ?? 0) === 1) $agg[$k]['selfcheck_human']++;

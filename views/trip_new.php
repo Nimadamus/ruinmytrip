@@ -49,7 +49,7 @@
         <button class="btn btn-primary" type="submit">Post this trip</button>
         <p class="hint" style="margin:6px 0 0">Check the city, dates and audience above. If your plans change, you can change any of that later.</p>
       </div>
-      <details style="margin:0 0 6px"><summary class="btn btn-ghost btn-sm">Add a title, description or travel preferences</summary>
+      <details style="margin:0 0 6px"><summary class="btn btn-ghost btn-sm" style="white-space:normal">Add trip details</summary>
       <div style="padding-top:12px">
     <?php endif; ?>
 
@@ -90,7 +90,7 @@
       <input type="text" id="title" name="title" value="<?= e(input('title')) ?>" placeholder="Three quiet mornings in Kyoto">
 
       <label for="body">Anything you want to say</label>
-      <textarea id="body" name="body" rows="4" placeholder="Where you are staying, what you are hoping to do, what you want a warning about."><?= e(input('body')) ?></textarea>
+      <textarea id="body" name="body" rows="4" placeholder="What would you like to do? Leave out addresses and contact details."><?= e(input('body')) ?></textarea>
 
       <label for="photos">Photos <span class="muted">(up to 6)</span></label>
       <input type="file" id="photos" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple>

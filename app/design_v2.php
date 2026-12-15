@@ -110,6 +110,14 @@ function rmt_city_top_places(int $destId, int $limit = 12): array {
     return array_slice($keep, 0, $limit);
 }
 
+// A dated source applies only to the highlighted fact, never to the surrounding community posts.
+function rmt_city_planning_note(string $slug): ?array {
+    static $data;
+    $data ??= json_decode(file_get_contents(BASE_PATH . '/database/editorial/planning_notes.json'), true);
+    $note = $data['cities'][$slug] ?? null;
+    return $note ? $note + ['checked' => $data['checked']] : null;
+}
+
 // Compact reading list for a city-specific cost article or a traveler page with no plans.
 // One bounded query. Only public places with actual editorial text qualify.
 function rmt_city_reading_list(int $destId): array {

@@ -1,0 +1,430 @@
+{
+  "checked": "2026-12-15",
+  "cities": {
+    "accra-ghana": {
+      "title": "National Museum",
+      "body": "Use the National Museum fee table when you budget for Accra. The same page has a separate price list for forts and regional museums.",
+      "url": "https://gmmb.gov.gh/fees-and-charges/"
+    },
+    "amsterdam-netherlands": {
+      "title": "Hotel tax",
+      "body": "For a room priced before VAT, compare 12.5% in 2026 with the city’s announced 16% rate for 2027. Check which year your booking covers.",
+      "url": "https://www.amsterdam.nl/nieuws-uit-b-en-w-23-september-2026"
+    },
+    "athens-greece": {
+      "title": "Acropolis entry",
+      "body": "Choose a time slot before planning the rest of your day. The ticket office lists a 15-minute entry window on either side of your time.",
+      "url": "https://hhticket.gr/tap_b2c_new/english/"
+    },
+    "banff-canada": {
+      "title": "Park admission",
+      "body": "Parks Canada lists regular daily admission at C$12.25 per adult and C$24.50 per family or group. Check for seasonal free-entry periods.",
+      "url": "https://parks.canada.ca/pn-np/ab/banff/visit/tarifs-fees?park=998"
+    },
+    "bangkok-thailand": {
+      "title": "Grand Palace",
+      "body": "The 500-baht foreign visitor ticket includes Wat Phra Kaew. Count both stops as one admission in your budget.",
+      "url": "https://www.royalgrandpalace.th/en/visit/practical-information"
+    },
+    "barcelona-spain": {
+      "title": "Hotel surcharge",
+      "body": "A four-star stay from April 2026 through March 2027 carries €3.40 regional tax plus €5 city surcharge per taxable night and guest. The Spanish and Catalan tables disagree on the four-star surcharge from April 2027. Confirm it with your hotel.",
+      "url": "https://atc.gencat.cat/ca/tributs/ieet/quota-tributaria"
+    },
+    "berlin-germany": {
+      "title": "Overnight tax",
+      "body": "Berlin charges 7.5% on the taxable accommodation amount. Check whether your quote already includes the tax before adding it again.",
+      "url": "https://www.berlin.de/sen/finanzen/steuern/downloads/uebernachtungsteuer/uebernachtungsteuergesetz-ab-2026.pdf#page=2"
+    },
+    "boracay-philippines": {
+      "title": "White Beach",
+      "body": "Choose a pickup point by station. White Beach spans about four kilometres divided into three stations.",
+      "url": "https://philippines.travel/activities/beaches"
+    },
+    "budapest-hungary": {
+      "title": "Public transport",
+      "body": "A standard BKK single ticket costs 500 Ft. The operator lists a higher 700 Ft price for a single ticket bought on the spot.",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/"
+    },
+    "buenos-aires-argentina": {
+      "title": "Colón Fábrica",
+      "body": "Budget about 40 minutes for the guided visit to the theatre workshops. Check the venue before heading to the main opera house.",
+      "url": "https://turismo.buenosaires.gob.ar/es/article/colon-fabrica"
+    },
+    "buzios-brazil": {
+      "title": "Orla Bardot",
+      "body": "Look for the waterfront walk named Calçadão da Orla Bardot. The town is about 170 km from Rio, so allow for the transfer when planning your first day.",
+      "url": "https://visitbrasil.com/en/location/buzios/"
+    },
+    "cairo-egypt": {
+      "title": "Grand Egyptian Museum",
+      "body": "Choose an admission window on the museum’s own booking page. Check the date and visitor category before comparing prices.",
+      "url": "https://tickets.gem.eg/"
+    },
+    "cancun-mexico": {
+      "title": "Quintana Roo visitor tax",
+      "body": "Check the state’s VISITAX portal for the charge on foreign tourists. Use the official payment page to avoid intermediary fees.",
+      "url": "https://visitax.gob.mx/sitio/"
+    },
+    "cape-town-south-africa": {
+      "title": "Table Mountain",
+      "body": "The cableway lists an online adult return at R475 through June 2027. Check operating conditions before leaving for the lower station.",
+      "url": "https://www.tablemountain.net/plan-your-visit/buy-tickets"
+    },
+    "cartagena-colombia": {
+      "title": "San Felipe Castle",
+      "body": "Check the operator’s admission schedule for Castillo de San Felipe de Barajas before buying a tour that includes entry.",
+      "url": "https://fortificacionescartagena.com.co/wp-content/uploads/2026/01/RESOLUCION-MODIFICACION-POLITICA-TARIFA-2.pdf#page=2"
+    },
+    "casablanca-morocco": {
+      "title": "Hassan II Mosque",
+      "body": "The mosque lists 140 dirhams for foreign adults on a paid guided visit. Students and residents have separate rates.",
+      "url": "https://fmh2.ma/fr/mosqu%C3%A9e/visites/visites-guid%C3%A9es-payantes"
+    },
+    "chiang-mai-thailand": {
+      "title": "Airport transfers",
+      "body": "For the airport’s EVme VIP taxi, the first two kilometres start at 150 baht. The airport lists a separate 100-baht fee.",
+      "url": "https://chiangmai.airportthai.co.th/service/transportation/detail/934"
+    },
+    "copenhagen-denmark": {
+      "title": "City Pass Small",
+      "body": "The 24-hour adult pass starts at DKK 100. Check the included zones before deciding between Small and Large.",
+      "url": "https://www.publictransport.dk/tickets/citypass"
+    },
+    "cusco-peru": {
+      "title": "Machu Picchu tickets",
+      "body": "Check availability on Peru’s Tu Boleto portal before arranging the rest of the journey. Match your ticket to the route and date you want.",
+      "url": "https://tuboleto.cultura.pe/disponibilidad/llaqta_machupicchu"
+    },
+    "dubai-uae": {
+      "title": "Burj Khalifa",
+      "body": "Compare deck levels when pricing tickets. The standard At the Top experience includes levels 124 and 125.",
+      "url": "https://www.burjkhalifa.ae/experiences/observation-decks/"
+    },
+    "dublin-ireland": {
+      "title": "Leap Card",
+      "body": "The adult TFI 90 Minute Fare is €2 on eligible services. Check the eligible routes before counting an airport transfer.",
+      "url": "https://www.transportforireland.ie/fares/leap-card/tfi-90-minute-fare/"
+    },
+    "dubrovnik-croatia": {
+      "title": "Old Town",
+      "body": "Use the local tourism office’s guide to plan your route around the medieval walls. Confirm admission separately before booking.",
+      "url": "https://tzdubrovnik.hr/lang/13/user_files/novak/Dubrovnik_riviera_info_english.pdf#page=3"
+    },
+    "edinburgh-scotland": {
+      "title": "Visitor levy",
+      "body": "From 24 July 2026, allow 5% on accommodation before VAT for the first five nights. Bookings made and at least partly paid before 1 October 2025 are exempt.",
+      "url": "https://www.edinburgh.gov.uk/visitor-levy-summary"
+    },
+    "havana-cuba": {
+      "title": "Old Havana",
+      "body": "Plan a walk between the historic centre’s plazas. Use UNESCO’s map to distinguish the old city from the wider fortifications.",
+      "url": "https://whc.unesco.org/en/list/204"
+    },
+    "ho-chi-minh-city-vietnam": {
+      "title": "Metro Line 1",
+      "body": "The Bến Thành to Suối Tiên line has 14 stations. Check the stop closest to your destination before choosing a transfer.",
+      "url": "https://ubmttq.hochiminhcity.gov.vn/tin-tuc/chitiet/6946/quan-5-tham-quan-trai-nghiem-tuyen-metro-so-1-ben-thanh--suoi-tien"
+    },
+    "hoi-an-vietnam": {
+      "title": "Ancient Town",
+      "body": "The heritage office lists a 120,000 VND admission option. Check which monuments it covers before choosing your stops.",
+      "url": "https://hoianheritage.net/en/news/news-events/announcement-of-the-visiting-in-hoi-an-ancient-town-125.html"
+    },
+    "hong-kong": {
+      "title": "Tourist Octopus",
+      "body": "The sold tourist card costs HK$39. It starts with no stored value, so add a separate amount for rides.",
+      "url": "https://www.octopus.com.hk/en/consumer/octopus-cards/products/sold-tourist/index.html"
+    },
+    "istanbul-turkiye": {
+      "title": "MuseumPass İstanbul",
+      "body": "The operator lists €105 for five days from first entry. Compare the included venues with your itinerary before buying.",
+      "url": "https://www.muze.gov.tr/urun-detay?CatalogNo=WEB-MSP01-05-009"
+    },
+    "jaipur-india": {
+      "title": "Walled city",
+      "body": "Use the historic city’s main bazaars and grid of streets to plan a walking route. Keep a separate time slot for Amber Fort.",
+      "url": "https://whc.unesco.org/en/list/1605/"
+    },
+    "kathmandu-nepal": {
+      "title": "Durbar Square",
+      "body": "Nepal’s tourism board lists NPR 1,000 for the international visitor category including the Tribhuvan Museum. Check the separate regional rates.",
+      "url": "https://ntb.gov.np/plan-your-trip/before-you-come/heritage-site-entry-fees"
+    },
+    "krakow-poland": {
+      "title": "Wawel Royal Castle",
+      "body": "The castle sells tickets by exhibition. Pick the rooms you want to see before comparing the total with a combined ticket.",
+      "url": "https://bilety.wawel.krakow.pl/en/wawel/tickets"
+    },
+    "kyoto-japan": {
+      "title": "Lodging tax",
+      "body": "Since March 2026 the nightly charge depends on the accommodation price per person. Use the individual rate when splitting a room.",
+      "url": "https://www.city.kyoto.lg.jp/gyozai/page/0000346705.html"
+    },
+    "las-vegas-usa": {
+      "title": "Strip buses",
+      "body": "The RTC lists an $8 pass for 24 hours on Strip and Downtown routes. Compare it with the shorter pass for a single outing.",
+      "url": "https://rtcws.rtcsnv.com/mobile/geoFares.html"
+    },
+    "lima-peru": {
+      "title": "Museo Larco",
+      "body": "General admission is S/45 online or S/50 on site. Check the reduced rates if you qualify.",
+      "url": "https://www.museolarco.org/en/plan-your-visit/"
+    },
+    "lisbon-portugal": {
+      "title": "Overnight tax",
+      "body": "Lisbon’s municipal overnight tax is €4 per eligible guest per night. Look for it as a separate line on your booking.",
+      "url": "https://www.lisboa.pt/fileadmin/info_administrativa/notificacoes/editais/gerais/Edital_234_2024.pdf#page=1"
+    },
+    "london-uk": {
+      "title": "Bus and tram fares",
+      "body": "The adult Hopper fare is £1.85. Use the same payment method for each eligible bus or tram journey within an hour of your first tap.",
+      "url": "https://tfl.gov.uk/how-to-pay/check-travel-costs/bus-and-tram-fares?intcmp=79996"
+    },
+    "maldives": {
+      "title": "Green tax",
+      "body": "Check which category your accommodation falls under. Resort rates and rates at smaller properties on inhabited islands can differ.",
+      "url": "https://www.mira.gov.mv/Files/GetFile/d053fdce-42dc-4972-aa78-c9a459515077#page=1"
+    },
+    "manaus-brazil": {
+      "title": "Teatro Amazonas",
+      "body": "The state’s 2026 service guide lists R$20 for a full-price visit. Confirm the visiting schedule separately from performances.",
+      "url": "https://cultura.am.gov.br/wp-content/uploads/2026/09/Carta-de-Servicos-SEC-AM-2026.pdf#page=27"
+    },
+    "manila-philippines": {
+      "title": "Fort Santiago",
+      "body": "The Intramuros Administration lists regular admission at PHP 75. Check the last entry time before planning an evening visit.",
+      "url": "https://intramuros.gov.ph/hours-deprecated/"
+    },
+    "marrakech-morocco": {
+      "title": "Jardin Majorelle",
+      "body": "The garden recommends booking online in advance. Choose a time slot before arranging a ride across town.",
+      "url": "https://www.jardinmajorelle.com/en/thegarden/"
+    },
+    "medellin-colombia": {
+      "title": "Cívica card",
+      "body": "The metro lists COP 12,100 for a Cívica Eventual card. Budget separately for the rides you load onto it.",
+      "url": "https://www.metrodemedellin.gov.co/usuarios"
+    },
+    "mexico-city-mexico": {
+      "title": "National Museum of Anthropology",
+      "body": "INAH lists MX$210 for foreign visitors and MX$105 for national visitors. The museum normally opens Tuesday through Sunday.",
+      "url": "https://lugares.inah.gob.mx/es/node/4955"
+    },
+    "miami-usa": {
+      "title": "Transit fares",
+      "body": "Miami-Dade lists a standard Metrobus and Metrorail fare increase from $2.25 to $2.75 on 1 February 2027.",
+      "url": "https://www.miamidade.gov/global/transportation/metrorail.page"
+    },
+    "milan-italy": {
+      "title": "City transport",
+      "body": "ATM’s €2.20 ticket lasts 90 minutes from first validation. Confirm the zones if you travel beyond the city.",
+      "url": "https://www.atm.it/en/ViaggiaConNoi/Biglietti/Pages/tickets_milan.aspx"
+    },
+    "montego-bay-jamaica": {
+      "title": "Airport pickup",
+      "body": "Check the airport’s ground transportation options before arranging your pickup. Confirm the destination and total fare with the operator.",
+      "url": "https://www.mbjairport.com/transfer-tour-operators"
+    },
+    "munich-germany": {
+      "title": "Day ticket",
+      "body": "The MVV single-day ticket runs from validation until 6 am the next day. Choose the zones for your route.",
+      "url": "https://www.mvv-muenchen.de/en/tickets-subscriptions-prices/single-day-ticket/"
+    },
+    "nairobi-kenya": {
+      "title": "National park",
+      "body": "Kenya Wildlife Service lists US$80 for the non-resident adult category. Check the separate resident and African citizen rates before booking.",
+      "url": "https://kws.go.ke/park/nairobi-national-park/"
+    },
+    "naples-italy": {
+      "title": "Pompeii",
+      "body": "Tickets are personal and entry is capped at 20,000 a day. Check which villas your ticket covers before leaving Naples.",
+      "url": "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/"
+    },
+    "nassau-bahamas": {
+      "title": "Queen’s Staircase",
+      "body": "Look for the landmark also known as the 66 Steps. The limestone staircase was carved by enslaved people in the 1790s.",
+      "url": "https://www.bahamas.com/plan-your-trip/things-to-do/the-queens-staircase"
+    },
+    "new-orleans-usa": {
+      "title": "Jazzy Pass",
+      "body": "The one-day Jazzy Pass costs $3 at the regular fare. Compare that with $1.25 per single ride.",
+      "url": "https://www.norta.com/ride-with-us/how-to-pay/fares"
+    },
+    "new-york-city-usa": {
+      "title": "JFK taxi fare",
+      "body": "A yellow taxi between JFK and Manhattan has a $70 base fare. Allow for applicable surcharges, tolls and tip on top.",
+      "url": "https://www.nyc.gov/site/tlc/passengers/taxi-fare.page"
+    },
+    "nice-france": {
+      "title": "Bus and tram",
+      "body": "A Solo ticket costs €1.70 and allows connections within 74 minutes. Check the route before relying on it for the airport.",
+      "url": "https://www.lignesdazur.com/titres-et-tarifs/quel-titre-pour-mon-deplacement/titres-au-voyage/solo/?Frequency=All&Profile=All"
+    },
+    "oaxaca-mexico": {
+      "title": "Monte Albán",
+      "body": "INAH lists MX$210 for foreign visitors and MX$105 for national visitors. Last admission is listed at 4 pm.",
+      "url": "https://lugares.inah.gob.mx/es/node/5803"
+    },
+    "osaka-japan": {
+      "title": "Accommodation tax",
+      "body": "For stays from September 2025, the prefecture lists ¥400 per person per night for the ¥15,000 to under ¥20,000 band and ¥500 from ¥20,000.",
+      "url": "https://www.pref.osaka.lg.jp/o070070/toshimiryoku/syukuhakuzei/"
+    },
+    "paris-france": {
+      "title": "Louvre admission",
+      "body": "The 2026 Louvre tariff lists €22 for EEA citizens or residents and €32 for other full-price visitors. Check eligibility for free entry.",
+      "url": "https://api-www.louvre.fr/sites/default/files/2025-12/2026-14-01_Grille_tarifaire_ENG.pdf#page=1"
+    },
+    "petra-jordan": {
+      "title": "Petra admission",
+      "body": "The one-day ticket for the accommodated visitor category costs JOD 50. Check eligibility if you are visiting Jordan for the day.",
+      "url": "https://www.visitpetra.jo/en/Petrafees"
+    },
+    "phuket-thailand": {
+      "title": "Airport bus",
+      "body": "The Smart Bus lists a flat 100-baht fare on the airport–Patong–Rawai route. Check the stop before booking a private transfer.",
+      "url": "https://www.phuketsmartbus.com/payment/"
+    },
+    "porto-portugal": {
+      "title": "Metrobus tickets",
+      "body": "Metrobus lists €1.40 for a Z2 occasional ticket. Check the zones before extending your route.",
+      "url": "https://metrobus.metrodoporto.pt/faqs/"
+    },
+    "prague-czechia": {
+      "title": "Accommodation fee",
+      "body": "Prague sets the fee at CZK 50 per eligible person for each day of the stay excluding arrival day.",
+      "url": "https://praha.eu/documents/d/praha/vyhlaska_c_18_2019_sb_3078187#page=1"
+    },
+    "punta-cana-dominican-republic": {
+      "title": "Tourist card",
+      "body": "The Dominican tax authority lists a US$10 single-entry tourist card. Check whether your airfare already includes the charge.",
+      "url": "https://dgii.gov.do/sobreTarjetaTurista/Paginas/default.aspx"
+    },
+    "queenstown-nz": {
+      "title": "Airport bus",
+      "body": "Airport buses take cash. The operator lists lower standard fares with a Bee Card, so compare the options if you plan several rides.",
+      "url": "https://www.queenstownairport.co.nz/parking-transport/transport-options/public-bus-transport/"
+    },
+    "reykjavik-iceland": {
+      "title": "City bus",
+      "body": "Strætó lists an adult single fare of ISK 690 in the capital area. Check regional prices separately.",
+      "url": "https://www.straeto.is/en/news/changes-in-price-list-at-straeto-6"
+    },
+    "rio-de-janeiro-brazil": {
+      "title": "Corcovado train",
+      "body": "The timed return train ticket includes access to Christ the Redeemer. Check the inclusions before buying an additional entrance ticket.",
+      "url": "https://tremdocorcovado.rio/en/ingressos"
+    },
+    "rome-italy": {
+      "title": "Trevi Fountain",
+      "body": "Since 2 February 2026, access to the basin closest to the fountain costs €2 for paying visitors. Check the entry hours and exemptions.",
+      "url": "https://www.turismoroma.it/en/node/168455"
+    },
+    "san-francisco-usa": {
+      "title": "Cable car fares",
+      "body": "SFMTA’s approved budget sets a $12 single cable car ride from 4 January 2027. Check the date before comparing a pass with individual tickets.",
+      "url": "https://www.sfmta.com/ar/node/45318"
+    },
+    "san-jose-costa-rica": {
+      "title": "National Museum",
+      "body": "Costa Rica’s National Museum lists US$11 general admission for international visitors. Check the student rate if you carry school identification.",
+      "url": "https://www.museocostarica.go.cr/visitar/"
+    },
+    "santorini-greece": {
+      "title": "Cruise arrivals",
+      "body": "Greece sets a €20 disembarkation fee for cruise passengers landing on Santorini from June through September. Other months have different rates.",
+      "url": "https://www.aade.gr/sites/default/files/2024-12/%CE%9D%205162%202024%20%CE%A6%CE%95%CE%9A%20198.pdf#page=13"
+    },
+    "seminyak-bali-indonesia": {
+      "title": "Bali visitor levy",
+      "body": "Bali’s foreign tourist levy is IDR 150,000. Check your eligibility and keep your payment confirmation for the island.",
+      "url": "https://lovebali.baliprov.go.id/gubernur/v3/BaliGovernorRegulation.pdf#page=5"
+    },
+    "seoul-south-korea": {
+      "title": "Climate Card",
+      "body": "A five-day short-term Climate Card pass costs KRW 15,000. Check which routes it covers before counting an airport journey.",
+      "url": "https://english.seoul.go.kr/policy/transportation/climate-card/"
+    },
+    "shanghai-china": {
+      "title": "Metro tickets",
+      "body": "Metro fares depend on distance. Choose the destination station at the ticket machine before paying.",
+      "url": "https://service.shanghai.gov.cn/sheninfo/specialdetail.aspx?Id=d65e7dd2-d6ed-4ced-b15e-a556a3874dad"
+    },
+    "siem-reap-cambodia": {
+      "title": "Angkor temples",
+      "body": "The official one-day Angkor Temples Park pass costs US$37. Compare the longer passes if you plan visits on separate days.",
+      "url": "https://www.angkorenterprise.gov.kh/en/available-tickets"
+    },
+    "singapore": {
+      "title": "Tourist Pass",
+      "body": "The one-day Singapore Tourist Pass costs S$17. Compare that with paying per ride if you only plan a few stops.",
+      "url": "https://thesingaporetouristpass.com.sg/faq/singapore-tourist-pass/"
+    },
+    "stockholm-sweden": {
+      "title": "Public transport",
+      "body": "A standard adult SL single ticket costs SEK 43 and lasts 75 minutes. Check the time of your last connection.",
+      "url": "https://sl.se/en/fares-and-tickets/visitor-tickets/single-journey-tickets"
+    },
+    "sydney-australia": {
+      "title": "Airport rail",
+      "body": "The adult station access charge at the airport is A$18.61 for an Opal fare, on top of the train fare. Single-trip tickets have a separate rate.",
+      "url": "https://transportnsw.info/travel-info/using-public-transport/getting-to-airport"
+    },
+    "tehran-iran": {
+      "title": "Golestan Palace",
+      "body": "UNESCO identifies Golestan Palace as a Qajar-era complex. Check current access directly before making plans to visit.",
+      "url": "https://whc.unesco.org/en/list/1422/"
+    },
+    "tel-aviv-israel": {
+      "title": "Airport terminals",
+      "body": "The airport lists a free internal shuttle for rail passengers arriving at Terminal 3 with flights from Terminal 1. Check your terminal before leaving.",
+      "url": "https://www.iaa.gov.il/airports/ben-gurion/directions/directions-list/"
+    },
+    "tokyo-japan": {
+      "title": "Tokyo hotel tax",
+      "body": "From 1 April 2027, stays below ¥13,000 per guest per night are exempt. At or above that threshold, the city applies 3% after rounding the taxable charge down to the nearest ¥100.",
+      "url": "https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/jigyousha/qa"
+    },
+    "tulum-mexico": {
+      "title": "Archaeological site",
+      "body": "INAH lists MX$210 admission for foreign visitors and a separate MX$295 GAFSACOMM charge. Check both line items when comparing tours.",
+      "url": "https://lugares.inah.gob.mx/es/node/5786"
+    },
+    "ubud-indonesia": {
+      "title": "Bali visitor levy",
+      "body": "The provincial foreign tourist levy is IDR 150,000. Check exemptions and retain the receipt as you travel around Bali.",
+      "url": "https://lovebali.baliprov.go.id/gubernur/v3/BaliGovernorRegulation.pdf#page=5"
+    },
+    "vancouver-canada": {
+      "title": "YVR airport rail",
+      "body": "Some trips starting at the airport or other Sea Island stations carry a C$6.50 AddFare. Check your direction and ticket type.",
+      "url": "https://www.translink.ca/transit-fares/transferring-and-addfare"
+    },
+    "venice-italy": {
+      "title": "2027 day visits",
+      "body": "The city has scheduled 72 access-fee days for 2027, up from 60 in 2026. Check your day and exemption status before paying.",
+      "url": "https://live.comune.venezia.it/index.php/it/2026/10/contributo-di-accesso-la-giunta-approva-il-calendario-2027-72-giornate-da-venerdi-santo"
+    },
+    "vienna-austria": {
+      "title": "Overnight tax",
+      "body": "The city rate rises from 5% to 8% on 1 July 2027. For stays crossing that date, calculate the nights on each side separately.",
+      "url": "https://www.wien.gv.at/amtswege/ortstaxe"
+    },
+    "warsaw-poland": {
+      "title": "Transit tickets",
+      "body": "Validate your ticket as soon as you board a bus or tram, or at the gates before entering the metro.",
+      "url": "https://go2warsaw.pl/en/getting-around-warsaw/"
+    },
+    "zanzibar-tanzania": {
+      "title": "Stone Town",
+      "body": "Use the UNESCO site map to locate the historic centre before planning a walking route through Stone Town.",
+      "url": "https://whc.unesco.org/en/list/173"
+    },
+    "zurich-switzerland": {
+      "title": "24-hour transport",
+      "body": "Zurich’s city zone 110 counts as two zones. The ZVV table lists CHF 9.60 for an adult second-class 24-hour ticket covering one or two zones.",
+      "url": "https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html"
+    }
+  }
+}

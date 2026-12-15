@@ -14,10 +14,9 @@
   <?php if ($intent !== null): ?>
     <p style="font-size:1.05rem;margin:0 0 10px"><b><?= e($intent) ?></b></p>
   <?php endif; ?>
-  <p class="muted">RuinMyTrip is a travel community: post where you are going, see whose dates overlap
-    yours, meet up in public, and write reviews other travelers can trust. Free, 16+, takes a minute.
+  <p class="muted">Save a city checklist, post your dates or share a review. Free for ages 16+.
     <a href="<?= e(url('start')) ?>">How it works</a>.</p>
-  <?php if ($errors): ?><div class="errors"><ul><?php foreach($errors as $e):?><li><?= e($e) ?></li><?php endforeach;?></ul></div><?php endif; ?>
+  <?php if ($errors): ?><div class="errors" role="alert" tabindex="-1" autofocus><ul><?php foreach($errors as $e):?><li><?= e($e) ?></li><?php endforeach;?></ul></div><?php endif; ?>
   <form method="post" action="<?= e(url('register')) ?>"><?= csrf_field() ?>
     <?php /* Where the visitor was headed before they needed an account -- usually a review they
              were about to write. Carried through the form so a validation error does not lose it
@@ -27,6 +26,8 @@
       <p class="hint" style="margin:0 0 10px">Invited by <b>@<?= e($refName) ?></b>. They will hear when you join.</p>
     <?php endif; ?>
     <?php $qjReturn = (string) ($return ?? ''); include __DIR__ . '/_quick_join_fields.php'; ?>
+    <label hidden data-show-password><input type="checkbox"> Show password</label>
+    <script defer src="<?= e(rmt_asset('assets/js/travel-inputs.js')) ?>"></script>
     <div style="margin-top:12px"><button class="btn btn-primary btn-block">Create account</button></div>
   </form>
   <p class="muted" style="margin-top:16px">Already have an account? <a href="<?= e(url('login') . (!empty($return) ? '?return=' . rawurlencode((string) $return) : '')) ?>">Sign in</a></p>

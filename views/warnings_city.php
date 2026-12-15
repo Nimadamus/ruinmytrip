@@ -124,6 +124,9 @@ $typeShort = static fn(string $t): string => trim((string) preg_replace('/:.*$/'
     <?php if ($type !== null): ?><a class="btn btn-ghost btn-sm" href="<?= e($warnUrl) ?>">All warnings for <?= e($city) ?></a><?php endif; ?>
     <?php if ($cityListed): ?><a class="btn btn-ghost btn-sm" href="<?= e($cityUrl) ?>"><?= e($city) ?>: places, costs and travelers</a><?php endif; ?>
     <a class="btn btn-ghost btn-sm" href="<?= e(url('ruined?d=' . $d['slug'])) ?>">What travelers say went wrong in <?= e($city) ?></a>
+    <?php if (!empty($planningGuide)): ?>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('g/' . $planningGuide['slug'])) ?>">Plan a visit to <?= e($city) ?></a>
+    <?php endif; ?>
     <a class="btn btn-ghost btn-sm" href="<?= e(url('safety')) ?>">Meeting people safely</a>
   </p>
 </div>

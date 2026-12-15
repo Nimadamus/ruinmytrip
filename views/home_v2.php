@@ -59,7 +59,7 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
       <p class="v2-hx-eyebrow">Honest travel, before you book</p>
       <?php if ($p1Home): ?>
       <h1 class="v2-hx-h1 p1-hx-h1" id="hx-title">Don't let hidden fees, scams, and tourist traps <span class="v2-hx-accent">ruin your trip.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
-      <p class="v2-hx-lede">Check local fees and scams, save a city checklist and share what surprised you. We label our research separately from traveler reports.</p>
+      <p class="v2-hx-lede">Check fees and scams before you book. Save a city checklist and share what surprised you.</p>
       <?php else: ?>
       <h1 class="v2-hx-h1" id="hx-title">Find out what could ruin <br class="v2-hx-br">your trip, <span class="v2-hx-accent">before it does.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
       <p class="v2-hx-lede">The tourist traps, hidden fees and travel scams travelers wish somebody had warned them about. Read real reviews, real warnings and real experiences so you can travel smarter, safer and better prepared.</p>
@@ -68,7 +68,7 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
             data-suggest-url="<?= e(url('suggest')) ?>" data-suggest-click="<?= e(url('suggest/click')) ?>">
         <svg class="v2-hx-search-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <label class="sr-only" for="v2-home-q"><?= $p1Home ? 'Where are you going?' : 'Search a city, country or place' ?></label>
-        <input type="search" name="q" id="v2-home-q" placeholder="<?= $p1Home ? 'Where are you going? e.g., Las Vegas, Rome, Cancun...' : 'Search a city, country or place' ?>" autocomplete="off">
+        <input type="search" name="q" id="v2-home-q" placeholder="<?= $p1Home ? 'Find a city' : 'Search a city, country or place' ?>" autocomplete="off">
         <button class="v2-hx-search-btn" type="submit">Search <?= $hxSvg('arrow', 20) ?></button>
       </form>
       <?php if ($p1Home && $p1Top): ?>
@@ -80,15 +80,15 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
 
     <?php if ($p1Home): ?>
     <ul class="v2-hx-cards p1-value">
-      <li><div class="v2-hx-card v2-hx-card-warn">
+      <li><a href="<?= e(url('tourist-tax-calculator')) ?>" data-cta="home_tax" class="v2-hx-card v2-hx-card-warn">
         <span class="v2-hx-card-ico"><?= $hxSvg('bolt', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Spot Hidden Costs</b><span>Tourist taxes, resort fees and the charges that never make the booking page.</span></span></div></li>
-      <li><div class="v2-hx-card v2-hx-card-dest">
+        <span class="v2-hx-card-txt"><b>Calculate hotel taxes</b><span>Estimate the tax for your stay.</span></span></a></li>
+      <li><a href="<?= e(url('ruined')) ?>" data-cta="home_warn" class="v2-hx-card v2-hx-card-dest">
         <span class="v2-hx-card-ico"><?= $hxSvg('shield', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Avoid Local Scams</b><span>The tricks official travel advice and travelers warn about, city by city.</span></span></div></li>
-      <li><div class="v2-hx-card v2-hx-card-rev">
+        <span class="v2-hx-card-txt"><b>Check travel warnings</b><span>Read sourced advice and traveler reports.</span></span></a></li>
+      <li><a href="<?= e(url('explore')) ?>" data-cta="home_explore" class="v2-hx-card v2-hx-card-rev">
         <span class="v2-hx-card-ico"><?= $hxSvg('check', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Build a Trip Checklist</b><span>Save the warnings that matter for your trip and keep them in one place.</span></span></div></li>
+        <span class="v2-hx-card-txt"><b>Start a city checklist</b><span>Pick a destination and save the tips you need.</span></span></a></li>
     </ul>
 
     <?php if ($p1Top): ?>
@@ -98,9 +98,9 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
         <a href="<?= e(url('explore')) ?>" data-cta="home_dest_all">Explore Traps <?= $hxSvg('arrow', 16) ?></a>
       </div>
       <nav class="trip-shortcuts" aria-label="Plan your trip">
-        <a href="<?= e(url('tourist-tax-calculator')) ?>">Estimate hotel taxes</a>
-        <a href="<?= e(url('tourist-tax-2027')) ?>">Check 2027 changes</a>
-        <?php if ($p1Going): ?><a href="<?= e(url('buddies')) ?>">Find a travel buddy</a><?php endif; ?>
+        <a data-cta="home_rate" href="<?= e(url('review/new?src=home')) ?>">Review a place</a>
+        <a data-cta="home_tax_changes" href="<?= e(url('tourist-tax-2027')) ?>">Check 2027 changes</a>
+        <?php if ($p1Going): ?><a data-cta="home_buddy_dates" href="<?= e(url('buddies')) ?>">Find a travel buddy</a><?php endif; ?>
       </nav>
       <ul class="p1-top-grid">
         <?php foreach ($p1Top as $i => $pc):
@@ -108,7 +108,7 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
           $pSrc = $pSet !== '' ? (string) strtok($pSet, ' ') : abs_url((string) $pc['hero_url']);
           $pv = $pc['preview']; ?>
         <li class="p1-top-card">
-          <a class="p1-top-img" href="<?= e(url('d/' . $pc['slug']) . '#warnings') ?>" data-cta="home_city" tabindex="-1" aria-hidden="true"><img src="<?= e($pSrc) ?>"<?php if ($pSet !== ''): ?> srcset="<?= e($pSet) ?>" sizes="(max-width: 700px) 92vw, 380px"<?php endif; ?> alt="" width="380" height="200" loading="<?= $i < 1 ? 'eager' : 'lazy' ?>" decoding="async"></a>
+          <a class="p1-top-img" href="<?= e(url('d/' . $pc['slug']) . '#warnings') ?>" data-cta="home_city" tabindex="-1" aria-hidden="true"><img src="<?= e($pSrc) ?>"<?php if ($pSet !== ''): ?> srcset="<?= e($pSet) ?>" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 380px"<?php endif; ?> alt="" width="380" height="200" loading="<?= $i < 1 ? 'eager' : 'lazy' ?>" decoding="async"></a>
           <div class="p1-top-txt">
             <h3><a href="<?= e(url('d/' . $pc['slug']) . '#warnings') ?>" data-cta="home_city"><?= e((string) $pc['name']) ?></a></h3>
             <p class="p1-top-n"><?= (int) $pc['count'] ?> <?= (int) $pc['count'] === 1 ? 'warning' : 'warnings' ?></p>

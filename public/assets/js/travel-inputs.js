@@ -1,4 +1,44 @@
 (() => {
+  const reveal = document.querySelector('[data-show-password]');
+  if (reveal) {
+    const password = reveal.closest('form').querySelector('input[name=password]');
+    const toggle = reveal.querySelector('input');
+    password.after(reveal);
+    reveal.hidden = false;
+    toggle.checked = false;
+    toggle.addEventListener('change', () => {
+      password.type = toggle.checked ? 'text' : 'password';
+    });
+  }
+  const filters = document.querySelector('[data-meet-filter]');
+  if (filters) {
+    const cards = Array.from(document.querySelectorAll('[data-meet-city]'));
+    const city = filters.querySelector('select');
+    const [from, to] = filters.querySelectorAll('input');
+    const status = filters.querySelector('output');
+    const names = new Set(cards.map(card => card.dataset.meetCity).filter(Boolean));
+    Array.from(names).sort().forEach(name => city.add(new Option(name, name)));
+    function update() {
+      const invalid = from.value && to.value && from.value > to.value;
+      let count = 0;
+      for (const card of cards) {
+        const {meetCity, first, last} = card.dataset;
+        card.hidden = Boolean(!invalid && ((city.value && city.value !== meetCity) ||
+          (from.value && last < from.value) || (to.value && first > to.value)));
+        if (!card.hidden) count++;
+      }
+      status.textContent = invalid ? 'Choose an end date on or after the start. Showing all plans.' :
+        count ? count + (count === 1 ? ' plan' : ' plans') : 'No overlap. Try other dates or clear the filters.';
+    }
+    filters.addEventListener('change', update);
+    filters.querySelector('button').addEventListener('click', () => {
+      city.value = from.value = to.value = '';
+      update();
+      city.focus();
+    });
+    filters.hidden = false;
+    update();
+  }
   const bio = document.querySelector('#bio');
   const count = document.querySelector('[data-bio-count]');
   if (bio && count) {

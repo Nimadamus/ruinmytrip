@@ -7,17 +7,16 @@ $anything = (bool) $items; ?>
   <p class="crumbs"><a href="<?= e(url()) ?>">Home</a> / Meetups</p>
   <div class="section-head">
     <div><h1 style="margin:0">Meet other travelers</h1>
-      <p class="hint" style="margin:.3rem 0 0">Meetups anyone can post, and plans on somebody's trip
-        that they opened to other people. Same thing, one list.
+      <p class="hint" style="margin:.3rem 0 0">Find a public meetup or join a plan another traveler has opened up.
         Want company for a whole trip or a cruise? <a href="<?= e(url('buddies')) ?>">Find a travel buddy</a>.</p></div>
     <?php /* The host route is offered to everyone, signed in or not. A page that says "when a
              traveler hosts one, it shows up here" and never shows anyone how is the reason there
              were none. The 18+ rule is enforced on the route, and stated here rather than hiding
              the button, so an under-18 member is told why instead of wondering. */ ?>
     <?php if (!$me): ?>
-      <a class="btn btn-accent btn-sm" href="<?= e(url('register?return=' . rawurlencode('/meetup/new'))) ?>">Host a meetup</a>
+      <a data-cta="meetup_host" class="btn btn-accent btn-sm" href="<?= e(url('register?return=' . rawurlencode('/meetup/new'))) ?>">Host a meetup</a>
     <?php elseif ($canHost): ?>
-      <a class="btn btn-accent btn-sm" href="<?= e(url('meetup/new')) ?>">Host a meetup</a>
+      <a data-cta="meetup_host" class="btn btn-accent btn-sm" href="<?= e(url('meetup/new')) ?>">Host a meetup</a>
     <?php else: ?>
       <span class="hint">Hosting and attending are 18+.</span>
     <?php endif; ?>
@@ -28,16 +27,28 @@ $anything = (bool) $items; ?>
       <h3>No upcoming public meetups yet</h3>
       <p class="muted" style="margin:0">Check who is traveling on your dates. Adults can also host a public meetup or open a plan from an existing trip.</p>
       <p style="margin:16px 0 0">
-        <?php if ($canHost): ?><a class="btn btn-accent" href="<?= e(url('meetup/new')) ?>">Host a meetup</a><?php endif; ?>
-        <a class="btn btn-ghost" href="<?= e(url('buddies')) ?>">Find travelers by date</a>
+        <?php if (!$me): ?><a class="btn btn-accent" data-cta="meetup_host" href="<?= e(url('register?return=' . rawurlencode('/meetup/new'))) ?>">Join to host a meetup</a><?php endif; ?>
+        <?php if ($canHost): ?><a data-cta="meetup_host" class="btn btn-accent" href="<?= e(url('meetup/new')) ?>">Host a meetup</a><?php endif; ?>
+        <a data-cta="meetup_dates" class="btn btn-ghost" href="<?= e(url('buddies')) ?>">Find travelers by date</a>
         <a class="btn btn-ghost" href="<?= e(url('explore')) ?>">Explore destinations</a>
       </p>
     </div>
   <?php else: ?>
+    <fieldset class="trip-filter" data-meet-filter hidden>
+      <legend>Filter these plans</legend>
+      <label>City <select><option value="">All cities</option></select></label>
+      <label>From <input type="date"></label>
+      <label>Through <input type="date"></label>
+      <button type="button" class="btn btn-ghost">Clear</button>
+      <output aria-live="polite"></output>
+    </fieldset>
+    <script defer src="<?= e(rmt_asset('assets/js/travel-inputs.js')) ?>"></script>
     <div class="grid g-2" style="padding:14px 0 50px">
       <?php foreach ($items as $it): $r = $it['row']; ?>
         <?php if ($it['kind'] === 'meetup'): ?>
-          <article class="card"><div class="card-body">
+          <article class="card" data-meet-city="<?= e((string) ($r['dest_name'] ?? '')) ?>"
+            data-first="<?= e(substr($it['when'], 0, 10)) ?>"
+            data-last="<?= e(substr((string) (empty($r['day']) && !empty($r['trip_to']) ? $r['trip_to'] : $it['when']), 0, 10)) ?>"><div class="card-body">
             <span class="chip"><?= e((string) $r['dest_name']) ?></span>
             <h3 style="margin:.4rem 0 .2rem"><a href="<?= e(url('meetup/'.(int) $r['id'])) ?>"><?= e((string) $r['title']) ?></a></h3>
             <p class="muted" style="margin:0"><?= e(date('l, M j, Y · g:ia', strtotime((string) $r['date_start']))) ?></p>
@@ -50,7 +61,9 @@ $anything = (bool) $items; ?>
         <?php else: ?>
           <?php /* A plan somebody opened to other travelers. Same card, because it is the same
                    offer: turn up on this day and you will not be on your own. */ ?>
-          <article class="card"><div class="card-body">
+          <article class="card" data-meet-city="<?= e((string) ($r['dest_name'] ?? '')) ?>"
+            data-first="<?= e(substr($it['when'], 0, 10)) ?>"
+            data-last="<?= e(substr((string) (empty($r['day']) && !empty($r['trip_to']) ? $r['trip_to'] : $it['when']), 0, 10)) ?>"><div class="card-body">
             <?php if (!empty($r['dest_name'])): ?><span class="chip"><?= e((string) $r['dest_name']) ?></span><?php endif; ?>
             <h3 style="margin:.4rem 0 .2rem"><a href="<?= e(url('activity/'.(int) $r['id'])) ?>"><?= e((string) $r['title']) ?></a></h3>
             <p class="muted" style="margin:0"><?php

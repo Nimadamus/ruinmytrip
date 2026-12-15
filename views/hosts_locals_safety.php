@@ -51,5 +51,7 @@
       <li>Keep your passport, money and phone with you, and have a backup place to stay in mind.</li>
       <li>Every stay page has a <b>Report this stay</b> link for the guest and the host. Moderators review every report.</li>
     </ul>
+    <p><a href="<?= e(url('hosts-locals/how-it-works')) ?>">How hosting works</a> ·
+      <a href="<?= e(url('hosts-locals/become-a-host')) ?>">Read the host requirements</a></p>
   </article>
 </div>

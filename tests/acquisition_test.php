@@ -466,6 +466,24 @@ foreach (['referer', 'referrer', 'user_agent', 'ip'] as $forbidden) {
 }
 
 echo "\n-- and measuring still cannot break the site --\n";
+$event = $pdo->prepare("INSERT INTO contribution_events
+    (event, journey, visitor, acq_source, acq_content, detail, is_authed, created_at)
+    VALUES (?, ?, ?, 'planning-test', ?, ?, 0, ?)");
+foreach (['normal','selfcheck','no-proof'] as $mode) {
+    foreach (['trip_created','cta_click','cta_click','join_created','review_publish_success'] as $i => $step) {
+        if ($mode === 'no-proof' && $step !== 'cta_click') continue;
+        $event->execute([$step, $mode, $mode, $mode, $step === 'cta_click' ? 'home_tax' : null, '2026-12-10 10:00:0'.$i]);
+    }
+}
+$testRows = array_filter(rmt_acq_report(0), static fn($row) => $row['source'] === 'planning-test');
+foreach ($testRows as $row) {
+    $eligible = $row['content'] === 'normal' ? 1 : 0;
+    ok('deduplicated shortcut visits '.$row['content'], $row['planner_visits'], $eligible);
+    ok('signup follows shortcut '.$row['content'], $row['planner_joins'], $eligible);
+    ok('review follows shortcut '.$row['content'], $row['planner_reviews'], $eligible);
+    ok('earlier trip excluded '.$row['content'], $row['planner_trips'], 0);
+}
+ok('all three groups tested', count($testRows), 3);
 $pdo->exec('DROP TABLE contribution_events');
 $threw = false;
 try { rmt_track('landing_view'); } catch (Throwable $e) { $threw = true; }
