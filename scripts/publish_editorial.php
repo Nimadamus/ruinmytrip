@@ -52,6 +52,8 @@ if (!$files) fail("no editorial content found in {$dir}");
  */
 $items = $placeItems = [];
 foreach ($files as $f) {
+    // These source tables are read directly by the views and never published as database records.
+    if (in_array(basename($f), ['planning_notes.json', 'tax_sources.json'], true)) continue;
     $json = json_decode((string) file_get_contents($f), true);
     // questions.json belongs to scripts/publish_questions.php; failing on it here stopped every
     // editorial file from publishing at boot, because the load runs before any write.
