@@ -190,7 +190,7 @@ function rmt_tt_cities(): array {
             'tip' => 'Hotels also pass on a Tourism Improvement District assessment of 2% to 2.25%, not counted here.'],
         'seattle' => ['name' => 'Seattle', 'cur' => 'USD', 'dest' => '', 'note' => 'seattle-hotel-tax-2026',
             'rate' => '15.7% of the room price', 'tiers' => $one(['pct' => 15.7]),
-            'tip' => 'Washington State rate table for Seattle lodging, 1 October to 31 December 2026.'],
+            'tip' => 'Washington State rate table for Seattle lodging, 1 October 2026 to 31 March 2027.'],
         'tokyo' => ['name' => 'Tokyo', 'cur' => 'JPY', 'dest' => 'tokyo-japan', 'note' => 'tokyo-accommodation-tax-2026',
             'rate' => '0 to 200 yen per person per night', 'tiers' => $one(['bands' => [[0, 0], [10000, 100], [15000, 200]]]),
             'tip' => 'From 1 April 2027 the nightly tax is 3% per person from ¥13,000. Drop the last two digits of the taxable price before multiplying by three.'],
@@ -256,6 +256,29 @@ function rmt_tt_estimate(array $city, array $tier, int $nights, int $people, int
         $night += $amount * $people;
     }
     return ['total' => round($night * $paid, 2), 'paid_nights' => $paid, 'nights' => $nights, 'per_night' => round($night, 2)];
+}
+
+/** US hotel tax notes that open with a worked answer and the room tax form. San Francisco has its own wording in views/blog_show.php. */
+const RMT_TT_US_QUOTE = ['austin', 'boston', 'chicago', 'denver', 'honolulu', 'houston', 'las-vegas', 'los-angeles', 'miami',
+    'nashville', 'new-orleans', 'new-york', 'orlando', 'philadelphia', 'san-diego', 'seattle', 'washington-dc'];
+
+/** @return ?array{key:string,city:array,tiers:array,rows:array} one night, one room, from the same rates the calculator uses */
+function rmt_tt_us_quote(string $noteSlug): ?array {
+    foreach (RMT_TT_US_QUOTE as $key) {
+        $city = rmt_tt_cities()[$key];
+        if ($city['note'] !== $noteSlug) continue;
+        $tiers = array_filter($city['tiers'], static fn(array $t): bool => ($t['label'] ?? '') !== '');
+        $rows = [];
+        if ($tiers) {
+            foreach ($tiers as $t) $rows[] = [$t['label'], rmt_tt_estimate($city, $t, 1, 1, 1, 300.0)['total'], 300.0];
+        } else {
+            foreach ([150.0, 200.0, 300.0] as $price) {
+                $rows[] = ['$' . (int) $price . ' room', rmt_tt_estimate($city, reset($city['tiers']), 1, 1, 1, $price)['total'], $price];
+            }
+        }
+        return ['key' => $key, 'city' => $city, 'tiers' => $tiers, 'rows' => $rows];
+    }
+    return null;
 }
 
 // Tokyo Tax Bureau, FAQ 27 to 29. Rate is per guest per night, regardless of booking date.

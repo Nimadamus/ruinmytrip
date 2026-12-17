@@ -91,5 +91,14 @@ foreach ($sources as $key => $source) {
         $fail++;
     }
 }
+// Every US hotel tax note opens with the answer, at the calculator's own rates (2026-12-16).
+foreach ($C as $k => $c) {
+    $q = rmt_tt_us_quote($c['note']);
+    if (($q !== null) !== in_array($k, RMT_TT_US_QUOTE, true) || ($q && $q['key'] !== $k)) { echo "FAIL $k quote mapping\n"; $fail++; }
+}
+foreach ([['washington-dc', 2, 47.85], ['boston', 2, 44.85], ['los-angeles', 1, 48.0], ['chicago', 0, 52.20], ['new-york', 2, 21.13], ['nashville', 2, 52.75], ['new-orleans', 1, 46.0]] as [$k, $row, $want]) {
+    if (abs(rmt_tt_us_quote($C[$k]['note'])['rows'][$row][1] - $want) > 0.005) { echo "FAIL $k quote\n"; $fail++; }
+}
+if (rmt_tt_us_quote('san-francisco-hotel-tax-2026') !== null || rmt_tt_us_quote('maldives-green-tax-2026') !== null) { echo "FAIL quote on the wrong note\n"; $fail++; }
 echo $fail ? "FAILED\n" : "ok\n";
 exit($fail ? 1 : 0);

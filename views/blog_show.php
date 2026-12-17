@@ -33,6 +33,7 @@
       </form>
       <small>One room. District assessments and other charges are excluded.</small>
     </section>
+  <?php elseif ($isEd && ($usq = rmt_tt_us_quote((string) $p['slug'])) !== null): include __DIR__ . '/_hotel_tax_quote.php'; ?>
   <?php endif; ?>
   <?php /* On the first screen (2026-10-17): under the summary it started 1.2 screens down on a laptop
            and 1.8 on a phone, past where a 2 to 10 second visit ever scrolls. */ ?>
