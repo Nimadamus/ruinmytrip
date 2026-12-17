@@ -32,7 +32,7 @@ STORE = os.path.join(HOME, 'rmt_research', 'seo_engine')
 DB = os.path.join(STORE, 'gsc.sqlite')
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SSH = ['ssh', '-o', 'ConnectTimeout=15', '-o', 'BatchMode=yes', '-i', os.path.join(HOME, '.ssh', 'wd_hetzner_ed25519'),
-       'root@137.220.40.95']
+       'root@66.42.65.200']
 LISTING = set(g.LISTING_PATHS)
 CTR = {1: .28, 2: .15, 3: .10, 4: .07, 5: .05, 6: .04, 7: .03, 8: .025, 9: .02, 10: .018}
 

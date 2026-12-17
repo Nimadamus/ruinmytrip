@@ -1,3 +1,15 @@
+# RuinMyTrip state 2026-12-16 (this file, worktree ~/rmt-utility-1215 = main; the copy in ~/rmt-phase1 is old)
+- LIVE: main 1f194ce, image community_1f194ce, built 12/15 10:27 AM PST, on bl-prod-2 66.42.65.200 (container srv-ruinmytrip-1). Rollback images: rollback_20261215_56bab14, rollback_20261215_6cdfee1. Trap: box folder /srv/src/ruinmytrip still says 6cdfee1; trust the image tag.
+- Shipped 12/15: trip planning links, 2027 tax estimates, private trip budget, meetups to buddies, hosts/reviews links, new titles for Zanzibar guide, San Francisco hotel tax, Banff (database/meta_tests.json).
+- KPI week 12/9 to 12/15, UNDER target: 18 humans (22), 8 search (14), 0 signups (1), Google 3 clicks (10; last days incomplete). Planner starts NOT read.
+- Zanzibar 11/18 title test FAILED: 2,280 impressions, 0 clicks, 11/18 to 12/14; title replaced 12/15. Judge the three new titles from 12/15 on, not earlier.
+- Review 33 (Amsterdam): fixed, new slug indexed, old one redirects.
+- 12/16: /cruise-planner had never been crawled by Google. Indexing requested and confirmed for /cruise-planner, /hosts-locals, /buddies/road-trip, San Francisco tax, Banff, Zanzibar.
+- Core pages still not indexed and not requested: /map, /travelers, /terms, /guidelines, /affiliate, /safety, /contact, /hosts-locals/{how-it-works,safety,become-a-host,destinations,destinations/cape-town-south-africa}.
+- Weekly SEO report (task RMT SEO Weekly, Mon 7:15 AM, runs from ~/rmt-partner) pointed at the old server; IP fixed 12/16 there and on main. Full report run not tested yet: check Monday 12/21.
+- NEXT: (1) recheck indexing of the six pages; (2) Mon 12/21 KPI read vs 12/22 targets 26/17/13/6/2; second week under on clicks = improve pages Google already shows, not new pages; (3) Venice and Amsterdam fees only if an official page is readable.
+
+# Earlier notes
 - 12/10 9:21 PM PST: NEW /cruise-port-fees (6cdfee1, rollback image rollback_20261210_31f165f): Greece, Iceland, Japan, Barcelona, Dominican Republic fees read 12/10 from official pages; Venice, Amsterdam, Alaska left out (unreadable or conflicting). In sitemap-core, footer, linked from /cruise-gratuities; GSC indexing requested 12/10.
 - 12/10 PM: NEW /cruise-gratuities calculator, 8 lines (MSC + Disney added 8:54 PM PST, 31f165f, rollback image rollback_20261210_f9904ca), rates read verbatim 12/10 from each line official page; in sitemap, footer, planner link.
 - 12/10 PM: Nima "forget reddit": Drafts B and C dropped, no Reddit work.
