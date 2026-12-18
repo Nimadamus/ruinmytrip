@@ -27,7 +27,7 @@
 
   <section class="tt-table">
     <h2>Before you sail</h2>
-    <p>Each amount was read on the official page linked under it on <?= e(date('j F Y', strtotime(RMT_CRUISE_FEES_READ))) ?>. Places change these charges, so your booking and your line's notices are the final word.</p>
+    <p>Each amount was read on the official page linked under it on <?= e(date('j F Y', strtotime(RMT_CRUISE_FEES_READ))) ?>, unless its note gives a later date. Places change these charges, so your booking and your line's notices are the final word.</p>
     <p>Daily crew charges are a separate line on the same bill: <a href="<?= e(url('cruise-gratuities')) ?>">see what your line adds per day</a>. Already booked? <a href="<?= e(url('cruise-planner')) ?>">Get a dated checklist for your sailing</a>, free, no account.</p>
   </section>
 </div>

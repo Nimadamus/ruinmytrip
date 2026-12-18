@@ -10,7 +10,11 @@ declare(strict_types=1);
  * Iceland: island.is VAT in tourism guide 1.5 (ISK 1.600), MSC says the same for 2026 and 2027;
  * Japan: japan.travel (JNTO) 3,000 yen, NTA rate from 1 July 2026; under 2 exempt per MSC;
  * Barcelona: ATC tariff table, CR1 4,00 / CR2 6,00 plus city surcharge 5,00 (1 Apr 2026 to 31 Mar 2027).
- * A place whose official page cannot be read is left out, never guessed (Venice, 2027 not published).
+ * Amsterdam (read 2026-12-18): amsterdam.nl belastingtarieven 2026 (dagtoeristenbelasting 15,- per passagier)
+ * and 2027 (15,50 per passagier per dag); amsterdam.nl/toeristenbelastingen: the ship operator owes it for
+ * cruise passengers on a transit stop.
+ * A place whose official page cannot be read is left out, never guessed (Venice: cda.ve.it lists 2027
+ * dates but no 2027 amount as of 2026-12-18).
  */
 const RMT_CRUISE_FEES_READ = '2026-12-10';
 const RMT_CRUISE_FEES = [
@@ -57,13 +61,22 @@ const RMT_CRUISE_FEES = [
         'note' => 'Dominican citizens, legal residents, holders of a valid Dominican visa and Brazilian nationals do not pay the tourist card. MSC Fly and Cruise guests using La Romana airport skip both fees only when they land on embarkation day and fly out on disembarkation day.',
         'source' => 'https://www.msccruises.com/manage-booking/before-you-go/cruise-passenger-fee',
         'source_name' => 'MSC Cruises destination fees page'],
+    'amsterdam' => ['place' => 'Amsterdam',
+        'rows' => [
+            ['Ship stops in Amsterdam during the cruise, 2026', '€15'],
+            ['Ship stops in Amsterdam during the cruise, from 1 January 2027', '€15.50'],
+        ],
+        'unit' => 'per passenger, per day',
+        'note' => 'This is the city day tourist tax. The ship operator owes it to the city for passengers on a stop along the route, so check your booking for how your line passes it on. Read on the City of Amsterdam pages on 18 December 2026.',
+        'source' => 'https://www.amsterdam.nl/belastingtarieven-2027',
+        'source_name' => 'City of Amsterdam tax rates 2027'],
 ];
 
 /** GET /cruise-port-fees */
 function cruise_fees_page(array $a): void {
     $meta = [
         'title' => 'Cruise port fees 2026: passenger taxes in Greece, Iceland, Japan and Barcelona | RuinMyTrip',
-        'description' => 'What a cruise passenger pays per port in Mykonos, Santorini and the rest of Greece, Iceland, Japan, Barcelona and La Romana, read from official pages, with when it lands on your onboard bill.',
+        'description' => 'What a cruise passenger pays per port in Mykonos, Santorini and the rest of Greece, Iceland, Japan, Barcelona, Amsterdam and La Romana, read from official pages, with when it lands on your onboard bill.',
         'canonical' => url('cruise-port-fees'),
     ];
     view('cruise_fees', [], $meta);
