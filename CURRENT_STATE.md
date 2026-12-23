@@ -1,3 +1,14 @@
+# 2026-12-23 READ FIRST: Google visibility collapsed on 12/13
+- Impressions per day: 12/12 292, 12/13 19, 12/14 to 12/22 between 1 and 5. Every page type fell together (blog 1,120 to 10, 10 days before vs after). Other sites on the same Search Console account did not drop.
+- Not technical, as far as checked 12/23: pages still indexed and crawled, live 200 with index/follow and right canonical, robots.txt fine, sitemap read 12/22, no manual action, no security issue, no removals.
+- Likely cause (inference, not proven): Google demoted the site. Dashboard: spam update 12/8 to 12/9, core update 11/24 to 12/18. Same pattern in September: spam update 9/24, impressions 752 to 171 the week of 9/28, back in November. The drop came before our 12/15 release.
+- 9/14 to 12/12: 502 sitemap URLs, 54 had 20+ impressions, 22 got any click. 70 ticket/pass notes, 86 /d and 83 /g pages: 0 clicks. Clicks came from US hotel tax notes (17) and travel-buddies/cruise-buddies (11).
+- KPI week 12/16 to 12/22, target missed: 19 humans (26), 9 search (17), 0 Google clicks (13), 0 planner starts (6), 1 signup (2). Weekly report ran 12/21.
+- Washington DC, LA, Chicago tax notes are indexed. The three blog notes (2 Banff, Zanzibar tax) NOT requested on purpose: more of the same templated notes.
+- /cruise-port-fees Amsterdam checked in the browser at phone width: OK.
+- PROPOSED, waits for Nima: fold the 70 ticket/pass notes into their city or place pages with 301 redirects (keep the text, no noindex). Nothing changed yet. No new notes until then.
+- Raw data and scripts: ~/rmt_growth_1205/seo1223 (drop.py, hist.py, conc.py).
+
 # RuinMyTrip state 2026-12-16 (this file, worktree ~/rmt-utility-1215 = main; the copy in ~/rmt-phase1 is old)
 - LIVE: main 734782f, image community_734782f (community_0f668bb plus 3 files), deployed 12/18 on bl-prod-2 66.42.65.200 (container srv-ruinmytrip-1; ssh -i ~/.ssh/wd_hetzner_ed25519 root@; compose file /srv/compose.yaml; build folder /srv/build/rmt_734782f). Rollback image: rollback_20261218_0f668bb. Trap: box folder /srv/src/ruinmytrip still says 6cdfee1; trust the image tag.
 - DEPLOY: small layered build (FROM the live image, COPY changed files from git archive), tag latest, `docker compose up -d --no-build --no-deps ruinmytrip` in /srv. Since 12/15 the live startup script only serves: NO migrations, editorial publish, search index, sitemap build or notices run at start (swapped in on purpose by the 12/15 application-only rollout). After changing database/editorial/blog.json, compare with production, then run rmt_upsert_editorial_blog() inside the container (touches changed posts only). Full publish_editorial.php --apply rewrites every destination and place: do not use it for one note.
