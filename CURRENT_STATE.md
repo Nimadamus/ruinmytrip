@@ -24,7 +24,7 @@
 - 12/18 indexing requested and confirmed: /hosts-locals/destinations, /hosts-locals/safety, Boston tax note. Washington DC tax note: clicked, confirmation not seen, request again. Los Angeles and Chicago tax notes: Google answered "problem submitting your indexing request, try again later" twice.
 - Still to request: Los Angeles, Chicago, Washington DC tax notes, then the three blog notes above. Lower value: /terms, /guidelines, /affiliate, /safety, /contact, Cape Town hosts page. Raw: ~/rmt_growth_1205/seo1218/insp.json. Trap: the Search Console tab freezes after 3 or 4 inspections; load a fresh page between them.
 - Weekly SEO report (task RMT SEO Weekly, Mon 7:15 AM, runs from ~/rmt-partner) pointed at the old server; IP fixed 12/16 there and on main. Full report run not tested yet: check Monday 12/21.
-- NEXT: (1) request the pages still to request (list above); (2) Mon 12/21 KPI read vs 12/22 targets 26/17/13/6/2 and confirm the weekly report ran; second week under on clicks = improve pages Google already shows, not new pages; (3) Venice and Amsterdam fees only if an official page is readable.
+- NEXT: (1) Mon 12/28 KPI read and the first look at impressions after the 12/23 merge; (2) January: Venice 2027 fee on cda.ve.it, Amsterdam 16% hotel tax on amsterdam.nl, only if the official page is readable.
 
 # Earlier notes
 - 12/10 9:21 PM PST: NEW /cruise-port-fees (6cdfee1, rollback image rollback_20261210_31f165f): Greece, Iceland, Japan, Barcelona, Dominican Republic fees read 12/10 from official pages; Venice, Amsterdam, Alaska left out (unreadable or conflicting). In sitemap-core, footer, linked from /cruise-gratuities; GSC indexing requested 12/10.
