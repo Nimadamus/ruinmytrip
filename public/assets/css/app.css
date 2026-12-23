@@ -1874,3 +1874,11 @@ button.act-tile{width:100%;text-align:left;font:inherit;cursor:pointer}
 .trip-budget output { display:block; white-space:pre-line; overflow-wrap:anywhere; background:#e7f6f2; color:#123e38; border-radius:10px; padding:.85rem; line-height:1.55; font-variant-numeric:tabular-nums; }
 .trip-budget output::first-line { font-size:.88rem; }
 .trip-budget button { margin:.65rem 0; min-height:44px; }
+
+/* Ticket and pass notes merged into city and place pages (views/_merged_notes.php) */
+.merged-note{margin:16px 0 0;scroll-margin-top:90px;overflow-wrap:anywhere}
+.merged-note + .merged-note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.merged-note h3{font-size:1.12rem;margin:0 0 6px}
+.merged-note h4{font-size:1rem;margin:14px 0 4px}
+.merged-note p{margin:0 0 .6rem}
+.merged-note .merged-note-lead{color:var(--muted)}

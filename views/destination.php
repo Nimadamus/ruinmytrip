@@ -553,6 +553,13 @@
         </div>
       <?php endif; ?>
 
+      <?php /* Ticket and pass notes that used to be their own /blog pages (database/seo/merged_notes.json). */
+            $mergedNotes = rmt_merged_notes_for('/d/' . $d['slug']); if ($mergedNotes): ?>
+        <div class="section-rule" style="margin-top:34px"><h2>Tickets and passes in <?= e($d['name']) ?>, 2026</h2></div>
+        <p class="hint" style="margin:0">Researched by the RuinMyTrip team from official sources. <?= rmt_editorial_badge() ?></p>
+        <?php include __DIR__ . '/_merged_notes.php'; ?>
+      <?php endif; ?>
+
       <?php /* Our own 2026 notes that cite this city (taxes, tickets, entry rules), matched on a link
                to this page inside the post body, and the city's own guide. Labelled as ours, below
                everything travelers wrote. */ ?>

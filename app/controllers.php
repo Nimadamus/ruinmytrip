@@ -1986,6 +1986,8 @@ function blog_index(array $a): void {
 }
 
 function blog_show(array $a): void {
+    // Merged into a place or city page (database/seo/merged_notes.json): one hop, to the text itself.
+    if (($to = rmt_merged_note_target((string) $a['slug'])) !== null) redirect_permanent(url(ltrim($to, '/')) . '#' . $a['slug']);
     $p = q_one("SELECT * FROM blog_posts WHERE slug=?", [$a['slug']]);
     if (!$p || $p['status']!=='published') not_found();
     $p['author'] = author((int)$p['user_id']);

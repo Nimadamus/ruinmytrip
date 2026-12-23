@@ -21,7 +21,7 @@ for p in / /explore /travelers /founding /d/kyoto-japan /guides /reviews /meetup
          /d/san-francisco-usa /d/manaus-brazil /d/buzios-brazil \
          /blog /blog/tourist-taxes-2026 /blog/amsterdam-tourist-tax-2026 \
          /blog/kyoto-lodging-tax-2026 /blog/edinburgh-visitor-levy-2026 \
-         /blog/anne-frank-house-tickets-2026 /blog/sagrada-familia-tickets-2026 \
+         /p/anne-frank-house-amsterdam /p/basilica-de-la-sagrada-familia-barcelona \
          /blog/barcelona-tourist-tax-2026 \
          /b7c4e91a2d8f4e0c9a1b6d5f3e8c2a70.txt /google415ee1e6530e2d0f.html; do check "$p" 200; done
 echo "-- editorial layer (expect 200) --"

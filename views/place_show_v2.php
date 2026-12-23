@@ -202,10 +202,11 @@ $statusLabel = rmt_place_status_label((string) $p['status']);
           </section>
         <?php endif; ?>
 
-        <?php $tnote = rmt_ticket_note_for_place((string) $p['slug']); if ($tnote !== null): ?>
+        <?php $mergedNotes = rmt_merged_notes_for('/p/' . $p['slug']); if ($mergedNotes): ?>
           <section class="pv2-card">
             <h2 class="pv2-h2">Tickets in 2026</h2>
-            <p style="margin:0">Every price, discount and booking rule, sourced from the official site: <a href="<?= e(url('blog/' . $tnote['slug'])) ?>"><?= e($tnote['title']) ?></a></p>
+            <p class="hint" style="margin:0">Researched by the RuinMyTrip team from official sources. <?= rmt_editorial_badge() ?></p>
+            <?php include __DIR__ . '/_merged_notes.php'; ?>
           </section>
         <?php endif; ?>
 

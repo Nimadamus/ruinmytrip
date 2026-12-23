@@ -34,6 +34,7 @@ require BASE_PATH . '/app/communities.php';   // the list rule reads the communi
 require BASE_PATH . '/app/posts.php';
 require BASE_PATH . '/app/indexability.php';
 require BASE_PATH . '/app/travelers_hub.php';  // the travelers page is submitted only once a member is on it
+require BASE_PATH . '/app/editorial_blog.php';   // merged ticket notes date the city and place pages
 require BASE_PATH . '/app/sitemap.php';
 
 function rmt_top_tags(int $n = 10): array { return []; }

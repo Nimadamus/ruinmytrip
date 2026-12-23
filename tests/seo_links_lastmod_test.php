@@ -145,9 +145,10 @@ foreach ($dests as $d) {
     foreach ((array) (rmt_city_scams((string) $d['slug'])['items'] ?? []) as $it) {
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $it['checked']) && $it['checked'] <= $today) $want[] = (string) $it['checked'];
     }
+    if (rmt_merged_notes_for('/d/' . $d['slug'])) $want[] = min($today, rmt_merged_notes_config()['on']);   // merged ticket notes
     if (!$want || max($want) !== $mod) $bad[] = $d['slug'] . " got $mod want " . ($want ? max($want) : 'null');
 }
-ok('every city date is the newest real review or scam check, never in the future', !$bad, implode('; ', array_slice($bad, 0, 3)));
+ok('every city date is the newest real review, scam check or note merge, never in the future', !$bad, implode('; ', array_slice($bad, 0, 3)));
 ok('some cities have a date', $dated > 0, (string) $dated);
 ok('a city with nothing dated gets null', rmt_sitemap_destination_mod(-1, 'no-such-city') === null);
 

@@ -167,7 +167,9 @@ function rmt_sitemap_group(string $group): array {
             if (!$allow) break;
             foreach (rmt_index_places() as $pl) {
                 if (!isset($allow[(string) $pl['slug']]) || !$pl['verdict']['ok']) continue;
-                $add('/p/' . $pl['slug'], $pl['updated_at'] ?? null);
+                $mod = $pl['updated_at'] ?? null;
+                if (rmt_merged_notes_for('/p/' . $pl['slug'])) $mod = max((string) $mod, rmt_merged_notes_config()['on']);
+                $add('/p/' . $pl['slug'], $mod);
             }
             break;
 
@@ -344,7 +346,8 @@ function rmt_sitemap_generate(): array {
  *
  * A destination row has no timestamp, so until 2026-11-10 the destinations sitemap carried no
  * lastmod at all and a rewritten city page looked exactly like an untouched one. Two things on
- * the page do carry a real date: a sourced scam item (the day it was checked against the official
+ * the page do carry a real date (three since 2026-12-23: a merged ticket note, dated the day of the
+ * merge): a sourced scam item (the day it was checked against the official
  * advice it quotes) and a published review of the city (the day it was published). The newer of
  * the two is the date. Nothing else moves it: not a deploy, not a sitemap rebuild, not a review's
  * updated_at, which editorial publish runs touch without changing a word. A city with neither
@@ -367,6 +370,8 @@ function rmt_sitemap_destination_mod(int $destId, string $slug): ?string {
         $c = (string) ($it['checked'] ?? '');
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $c) && ($d = rmt_sitemap_day($c)) !== null) $days[] = $d;
     }
+    // A ticket note merged into the page: the day its text arrived.
+    if (rmt_merged_notes_for('/d/' . $slug) && ($d = rmt_sitemap_day(rmt_merged_notes_config()['on'])) !== null) $days[] = $d;
     $today = gmdate('Y-m-d');
     $days = array_filter($days, static fn(string $x): bool => $x <= $today);
     return $days ? max($days) : null;

@@ -205,6 +205,9 @@ function rmt_destination_page_description(array $d): string {
             $line = trim((string) ($post['summary'] ?? ''));
             if ($line !== '') return $line;
         }
+        foreach (rmt_merged_notes_for('/d/' . $slug) as $post) {
+            if (trim($post['summary']) !== '') return trim($post['summary']);
+        }
     }
     return '';
 }

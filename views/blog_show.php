@@ -54,11 +54,6 @@
   <div style="white-space:<?= $isEd ? 'normal' : 'pre-wrap' ?>"><?= $isEd ? $p['body'] : rmt_linkify_mentions(rmt_linkify_tags(nl2br(e($p['body'])))) ?></div>
   <?php /* A partner link only on our own utility notes, only once a program is joined (app/partners.php). */
         if ($isEd) echo rmt_partner_block_for_post((string) $p['slug']); ?>
-  <?php $tplace = $isEd ? rmt_place_for_ticket_note((string) $p['slug']) : null;
-        $tplaceRow = $tplace !== null ? q_one("SELECT slug, name FROM places WHERE slug = ? AND status = 'active'", [$tplace]) : null;
-        if ($tplaceRow): ?>
-    <p style="margin:18px 0 0">Opening hours, map and what it is like inside: <a href="<?= e(url('p/' . $tplaceRow['slug'])) ?>"><?= e((string) $tplaceRow['name']) ?></a></p>
-  <?php endif; ?>
   <?php if ($util && $utilTicket && $utilTt === null):
         $byg = ['topic' => 'scams', 'city' => (string) $blogDest['slug'], 'name' => (string) $blogDest['name'],
                 'source' => 'ticket_note', 'return' => '/blog/' . (string) $p['slug'] . '#byg'];

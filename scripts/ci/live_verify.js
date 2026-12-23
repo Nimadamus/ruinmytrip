@@ -28,8 +28,8 @@ const PAGES = [
   // Phase 2 (2026-11-07)
   ['/d/lisbon-portugal', /Scams and traps in Lisbon/, 'lisbon scams section'],
   ['/d/mexico-city-mexico', /Happened to you\? Tell the next traveler/, 'scam item invites a warning'],
-  ['/blog/westminster-abbey-tickets-2026', /32 pounds for an adult ticket/, 'westminster corrected'],
-  ['/blog/edinburgh-castle-tickets-2026', /11\.50 pounds online/, 'edinburgh corrected'],
+  ['/p/westminster-abbey-london', /32 pounds for an adult ticket/, 'westminster corrected'],
+  ['/d/edinburgh-scotland', /11\.50 pounds online/, 'edinburgh corrected'],
   ['/blog/venice-access-fee-2026', /the 2026 fee days are over/, 'venice update'],
   ['/affiliate', /Where a paid link can appear/, 'affiliate policy'],
 ];

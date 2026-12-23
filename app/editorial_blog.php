@@ -51,8 +51,13 @@ function rmt_upsert_editorial_blog(): int {
             }
         }
         $created = (string) ($p['created_at'] ?? gmdate('Y-m-d\TH:i:s\Z'));
-        $have = q_one('SELECT id, title, summary, body, cover_url, category FROM blog_posts WHERE slug = ?', [$slug]);
+        $have = q_one('SELECT id, title, summary, body, cover_url, category, status FROM blog_posts WHERE slug = ?', [$slug]);
+        /* A merged note keeps its row (and anything members attached to it) but is no longer a page:
+           status 'merged' keeps it out of the blog index, search, feeds and sitemap. Only a move
+           into or out of 'merged' counts as a change, so a post a moderator removed stays removed. */
+        $status = rmt_is_merged_note($slug) ? 'merged' : 'published';
         if ($have
+            && ((string) $have['status'] === 'merged') === ($status === 'merged')
             && (string) $have['title'] === $title
             && (string) $have['summary'] === $summary
             && (string) $have['body'] === $body
@@ -63,11 +68,11 @@ function rmt_upsert_editorial_blog(): int {
         $now = gmdate('Y-m-d\TH:i:s\Z');
         if ($have) {
             db()->prepare('UPDATE blog_posts SET user_id=?, title=?, summary=?, body=?, cover_url=?, category=?, status=?, updated_at=? WHERE id=?')
-               ->execute([$uid, $title, $summary, $body, $cover, $cat, 'published', $now, (int) $have['id']]);
+               ->execute([$uid, $title, $summary, $body, $cover, $cat, $status, $now, (int) $have['id']]);
         } else {
             db()->prepare('INSERT INTO blog_posts (user_id, slug, title, summary, body, cover_url, category, status, created_at, updated_at)
                            VALUES (?,?,?,?,?,?,?,?,?,?)')
-               ->execute([$uid, $slug, $title, $summary, $body, $cover, $cat, 'published', $created, $now]);
+               ->execute([$uid, $slug, $title, $summary, $body, $cover, $cat, $status, $created, $now]);
         }
         /* Tell the search engines this page exists.
            Member written pages have announced themselves since the queue was built: a guide, a
@@ -78,6 +83,9 @@ function rmt_upsert_editorial_blog(): int {
            above has already skipped everything unchanged: only a genuinely new or edited page
            gets announced, which is the only thing IndexNow is for. */
         if (function_exists('rmt_seo_announce')) rmt_seo_announce('/blog/' . $slug);
+        if ($status === 'merged' && function_exists('rmt_seo_announce') && ($to = rmt_merged_note_target($slug)) !== null) {
+            rmt_seo_announce($to);
+        }
         $written++;
     }
     return $written;
@@ -189,20 +197,59 @@ function rmt_place_ticket_pairs(): array {
     return $m;
 }
 
-/** The editorial ticket note paired with a place page: ['slug','title'] or null. */
-function rmt_ticket_note_for_place(string $placeSlug): ?array {
-    $note = rmt_place_ticket_pairs()[$placeSlug] ?? null;
-    if ($note === null) return null;
+/** The merge list, database/seo/merged_notes.json: ['on' => day, 'notes' => slug => true]. */
+function rmt_merged_notes_config(): array {
+    static $m = null;
+    if ($m !== null) return $m;
+    $raw = json_decode((string) @file_get_contents(BASE_PATH . '/database/seo/merged_notes.json'), true);
+    $m = ['on' => (string) ($raw['merged_on'] ?? ''), 'notes' => []];
+    foreach ((array) ($raw['notes'] ?? []) as $s) if (is_string($s) && $s !== '') $m['notes'][$s] = true;
+    return $m;
+}
+
+function rmt_is_merged_note(string $slug): bool {
+    return isset(rmt_merged_notes_config()['notes'][$slug]);
+}
+
+/**
+ * Where a merged note now lives: '/p/<place>' for its paired place while that place is active, else
+ * '/d/<city>'. Null when the slug is not merged or neither page exists, so nothing redirects to a 404.
+ */
+function rmt_merged_note_target(string $slug): ?string {
+    if (!rmt_is_merged_note($slug)) return null;
+    $place = array_search($slug, rmt_place_ticket_pairs(), true);
+    if (is_string($place) && q_one("SELECT 1 x FROM places WHERE slug = ? AND status = 'active'", [$place])) return '/p/' . $place;
     foreach (rmt_editorial_blog_items() as $p) {
-        if (($p['slug'] ?? '') === $note) return ['slug' => $note, 'title' => (string) $p['title']];
+        if (($p['slug'] ?? '') !== $slug) continue;
+        $city = (string) ($p['destination_slug'] ?? '');
+        return $city !== '' && q_one('SELECT 1 x FROM destinations WHERE slug = ?', [$city]) ? '/d/' . $city : null;
     }
     return null;
 }
 
-/** The place slug paired with a ticket note, or null. */
-function rmt_place_for_ticket_note(string $noteSlug): ?string {
-    $place = array_search($noteSlug, rmt_place_ticket_pairs(), true);
-    return is_string($place) ? $place : null;
+/**
+ * The merged notes printed on one page ('/d/<slug>' or '/p/<slug>'), full text. Headings inside a
+ * note drop two levels, because the note itself now sits under an h2 and an h3.
+ *
+ * @return list<array{slug:string,title:string,summary:string,body:string}>
+ */
+function rmt_merged_notes_for(string $path): array {
+    $kind = substr($path, 0, 3);
+    $slug = substr($path, 3);
+    $pairs = rmt_place_ticket_pairs();
+    $out = [];
+    foreach (rmt_editorial_blog_items() as $p) {
+        $s = (string) ($p['slug'] ?? '');
+        if (!rmt_is_merged_note($s)) continue;
+        // Cheap test first: only a note about this page is worth a database look, and a city note with
+        // no paired place needs none, because the city page asking already exists.
+        $mine = $kind === '/p/' ? ($pairs[$slug] ?? null) === $s : ($p['destination_slug'] ?? null) === $slug;
+        if (!$mine) continue;
+        if (($kind === '/p/' || in_array($s, $pairs, true)) && rmt_merged_note_target($s) !== $path) continue;
+        $out[] = ['slug' => $s, 'title' => (string) $p['title'], 'summary' => (string) $p['summary'],
+                  'body' => (string) preg_replace('#<(/?)h2\b#', '<$1h4', (string) $p['body'])];
+    }
+    return $out;
 }
 
 /**

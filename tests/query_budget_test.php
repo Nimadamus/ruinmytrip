@@ -68,8 +68,10 @@ $cases = [];
    cities list can leave out the ones still below the content threshold.
    69 from 2026-11-27: Phase 1 warnings block (app/phase1.php): one read of the city's published
    traveler reports and one grouped count of Helpful / Saved Me votes. Measured on the same
-   database: main 67, this branch 69. */
-$cases[] = ['the city page', 69, static function () use ($dest) {
+   database: main 67, this branch 69.
+   70 from 2026-12-23: ticket notes merged into the city and place pages. A city whose note belongs to
+   one of its places reads that place's status once, so the note prints on one page and never on both. */
+$cases[] = ['the city page', 70, static function () use ($dest) {
     destination(['slug' => (string) $dest['slug']]);
 }];
 
