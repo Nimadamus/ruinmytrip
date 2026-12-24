@@ -10,6 +10,8 @@ declare(strict_types=1);
  * Iceland: island.is VAT in tourism guide 1.5 (ISK 1.600), MSC says the same for 2026 and 2027;
  * Japan: japan.travel (JNTO) 3,000 yen, NTA rate from 1 July 2026; under 2 exempt per MSC;
  * Barcelona: ATC tariff table, CR1 4,00 / CR2 6,00 plus city surcharge 5,00 (1 Apr 2026 to 31 Mar 2027).
+ * Barcelona 2027 to 2030 short stop totals: ajuntament.barcelona.cat/premsa/2026/12/23/saprova-definitivament-la-modificacio-de-les-ordenances-fiscals-de-2027/
+ *   (table image: surcharge 5/12/16/20/24, total 11/18/22/26/30); April 2027 start: the 2026-09-25 press release.
  * Amsterdam (read 2026-12-18): amsterdam.nl belastingtarieven 2026 (dagtoeristenbelasting 15,- per passagier)
  * and 2027 (15,50 per passagier per dag); amsterdam.nl/toeristenbelastingen: the ship operator owes it for
  * cruise passengers on a transit stop.
@@ -46,10 +48,11 @@ const RMT_CRUISE_FEES = [
     'barcelona' => ['place' => 'Barcelona',
         'rows' => [
             ['Ship in port 12 hours or less: €6 Catalan tax plus €5 city surcharge', '€11'],
+            ['The same short stop in 2027: €6 Catalan tax plus €12 city surcharge', '€18'],
             ['Ship in port more than 12 hours: €4 Catalan tax plus €5 city surcharge', '€9'],
         ],
         'unit' => 'per person, per day or part of a day',
-        'note' => 'These rates run from 1 April 2026 to 31 March 2027. The city surcharge goes up to €6 on 1 April 2027.',
+        'note' => 'These rates run from 1 April 2026 to 31 March 2027. On 23 December 2026 the city council gave final approval to a higher surcharge for stops under 12 hours: €12 in 2027, €16 in 2028, €20 in 2029 and €24 in 2030, for totals of €18, €22, €26 and €30. The city said in September it expected the rise to start in April 2027. For longer stops the city surcharge goes to €6 on 1 April 2027. Read on the Barcelona City Council press pages on 23 December 2026.',
         'source' => 'https://atc.gencat.cat/ca/tributs/ieet/quota-tributaria/',
         'source_name' => 'Catalan Tax Agency tariff table'],
     'dominican' => ['place' => 'Dominican Republic (La Romana)',

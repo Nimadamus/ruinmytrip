@@ -13,5 +13,6 @@ foreach (RMT_CRUISE_FEES as $k => $f) {
 $chk(RMT_CRUISE_FEES['greece']['rows'][0][1] === '€20' && RMT_CRUISE_FEES['iceland']['rows'][0][1] === 'ISK 1,600', 'key rates');
 $chk(!isset(RMT_CRUISE_FEES['venice']), 'unread places left out');
 $chk(RMT_CRUISE_FEES['amsterdam']['rows'][0][1] === '€15' && RMT_CRUISE_FEES['amsterdam']['rows'][1][1] === '€15.50', 'amsterdam rates');
+$chk(RMT_CRUISE_FEES['barcelona']['rows'][0][1] === '€11' && RMT_CRUISE_FEES['barcelona']['rows'][1][1] === '€18', 'barcelona rates');
 echo $fail ? "$fail failed\n" : "ok\n";
 exit($fail ? 1 : 0);
