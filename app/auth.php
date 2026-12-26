@@ -166,6 +166,8 @@ function require_verified_email(): void {
 /** Issue a verification token and email it. Returns [ok, detail]; never throws. */
 function send_verification_email(array $u): array {
     try {
+        // A flood of unconfirmed signups stops all confirmation email (app/bot_guard.php).
+        if (function_exists('rmt_confirm_mail_allowed') && !rmt_confirm_mail_allowed()) return [false, 'paused'];
         $raw = rmt_token_issue((int)$u['id'], 'verify');
         $link = rtrim(cfg('app_url'), '/') . '/verify-email?token=' . $raw;
         return rmt_mail_verification((string)$u['email'], (string)$u['username'], $link);

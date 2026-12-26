@@ -30,9 +30,11 @@ function rmt_csp_enforced(): string {
 }
 
 function rmt_csp_report_only(string $nonce): string {
+    // Turnstile, only when it is configured (app/bot_guard.php): its script, and the frame it runs in.
+    $cf = function_exists('rmt_turnstile_enabled') && rmt_turnstile_enabled() ? 'https://challenges.cloudflare.com' : '';
     return implode('; ', [
         "default-src 'self'",
-        "script-src 'self' 'nonce-{$nonce}' https://cdnjs.cloudflare.com",
+        "script-src 'self' 'nonce-{$nonce}' https://cdnjs.cloudflare.com" . ($cf !== '' ? " $cf" : ''),
         "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
         // Place photos are imported from many hosts (Wikimedia Commons and others) and stored
         // media may sit on an R2 public host, so any https image is allowed. Map tiles are images.
@@ -42,7 +44,7 @@ function rmt_csp_report_only(string $nonce): string {
         "media-src 'self' blob:",
         "worker-src 'self'",
         "manifest-src 'self'",
-        "frame-src 'none'",
+        'frame-src ' . ($cf !== '' ? $cf : "'none'"),
         "object-src 'none'",
         "base-uri 'self'",
         'form-action ' . RMT_CSP_FORM_ACTION,

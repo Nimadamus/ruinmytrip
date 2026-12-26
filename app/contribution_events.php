@@ -228,7 +228,9 @@ const RMT_CONTRIB_SOURCES = [
 const RMT_CONTRIB_REASONS = ['validation', 'auth', 'verification', 'rate_limit', 'permission', 'duplicate', 'server', 'other',
     // A form whose security token had expired, or a browser that never sent the session cookie back
     // (2026-10-11). Both used to be a bare 403 that recorded nothing and threw the text away.
-    'csrf', 'no_cookie'];
+    'csrf', 'no_cookie',
+    // Stopped by the hidden field or Turnstile, or sent within seconds of the first page (2026-12-25).
+    'bot', 'too_fast'];
 
 /**
  * Is this request a crawler?

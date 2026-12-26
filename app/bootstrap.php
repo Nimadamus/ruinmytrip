@@ -20,6 +20,7 @@ require BASE_PATH . '/app/idempotency.php';
 require BASE_PATH . '/app/mail.php';
 require BASE_PATH . '/app/tokens.php';
 require BASE_PATH . '/app/ratelimit.php';
+require BASE_PATH . '/app/bot_guard.php';
 require BASE_PATH . '/app/auth.php';
 require BASE_PATH . '/app/quick_join.php';
 require BASE_PATH . '/app/reviews.php';

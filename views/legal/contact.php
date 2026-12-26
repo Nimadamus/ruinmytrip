@@ -56,10 +56,11 @@
       </select>
       <label for="message">Tell us</label>
       <textarea id="message" name="message" maxlength="2000" required
-                placeholder="What happened, and where on the site."></textarea>
+                placeholder="What happened, and where on the site."><?= e((string) input('message')) ?></textarea>
       <label for="contact_email" style="margin-top:14px">Your email
         <span class="muted">(optional, and the only way we can reply)</span></label>
-      <input type="email" id="contact_email" name="contact_email" maxlength="190">
+      <input type="email" id="contact_email" name="contact_email" maxlength="190" value="<?= e((string) input('contact_email')) ?>">
+      <?= rmt_turnstile_field('contact') ?>
       <div style="margin-top:18px"><button class="btn btn-accent" type="submit">Send</button></div>
     </form>
   <?php endif; ?>

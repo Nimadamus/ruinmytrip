@@ -144,6 +144,7 @@ function rmt_sailing_join_url(array $a): string {
 }
 
 function rmt_sailing_send_confirm(array $a, string $raw): bool {
+    if (function_exists('rmt_confirm_mail_allowed') && !rmt_confirm_mail_allowed()) return false; // app/bot_guard.php
     $link = abs_url(url('sailing-alerts/confirm/' . $raw));
     $label = rmt_sailing_alert_label($a);
     $html = rmt_mail_layout('Switch on your sailing alert',

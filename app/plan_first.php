@@ -405,9 +405,9 @@ function plan_join_submit(array $a): void {
         view('plan_join', ['draft' => $draft, 'errors' => $errors] + rmt_plan_join_context($draft),
              ['title' => 'Almost there | RuinMyTrip', 'robots' => 'noindex,nofollow', 'canonical' => '']);
     };
-    if (!rmt_join_rate_ok()) {
-        rmt_track('join_failure', ['source' => 'plan', 'reason' => 'rate_limit']);
-        $render(['Too many accounts created from this connection. Try again later.']);
+    if ($stop = rmt_join_blocked()) {
+        rmt_track('join_failure', ['source' => 'plan', 'reason' => $stop['reason']]);
+        $render([$stop['error']]);
         return;
     }
     rmt_track('join_submit', ['source' => 'plan']);

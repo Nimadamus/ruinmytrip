@@ -5499,14 +5499,10 @@ function register_form(array $a): void {
 function register_submit(array $a): void {
     csrf_check();
     $return = rmt_safe_return_path((string) input('return'));
-    if (rmt_form_too_fast()) {
-        view('auth/register', ['errors' => ['That was very quick. Please press Create account once more.'], 'return' => $return],
+    if ($stop = rmt_join_blocked()) {
+        rmt_track('join_failure', ['source' => rmt_join_source($return), 'reason' => $stop['reason']]);
+        view('auth/register', ['errors' => [$stop['error']], 'return' => $return],
              ['title' => 'Join RuinMyTrip']); return;
-    }
-    if (!rmt_join_rate_ok()) {
-        rmt_track('join_failure', ['source' => rmt_join_source($return), 'reason' => 'rate_limit']);
-        view('auth/register', ['errors'=>['Too many accounts created from this connection. Try again later.'], 'return'=>$return],
-             ['title'=>'Join RuinMyTrip']); return;
     }
     rmt_track('join_submit', ['source' => rmt_join_source($return)]);
     $t0 = microtime(true);
@@ -6204,6 +6200,15 @@ function page_contact_submit(array $a): void {
     if (!rmt_rate_ok('feedback', $me ? (string) $me['id'] : rmt_client_ip(), 20, 3600)) {
         view('legal/contact', ['errors' => ['That is a lot of messages at once. Try again shortly.'], 'sent' => false],
              ['title' => 'Contact RuinMyTrip', 'robots' => 'noindex,follow']);
+        return;
+    }
+    // The December script left "Test" here 253 times. A signed out visitor gets a slower door.
+    $stop = $me ? '' : (rmt_form_too_fast() ? 'That was very quick. Please press Send once more.'
+          : (!preg_match('/\S\s+\S/u', $msg = trim((string) input('message'))) && mb_strlen($msg) < 12 ? 'Tell us what happened, in a sentence or two.'
+          : (!rmt_rate_ok('contact_day', rmt_ip_unit(), 5, 86400) ? 'That is a lot of messages from one connection today. Try again tomorrow.'
+          : (!rmt_turnstile_ok('contact') ? 'We could not check that you are a person. Please try once more.' : ''))));
+    if ($stop !== '' && !rmt_honeypot_tripped()) {
+        view('legal/contact', ['errors' => [$stop], 'sent' => false], ['title' => 'Contact RuinMyTrip', 'robots' => 'noindex,follow']);
         return;
     }
     if (rmt_honeypot_tripped()) {

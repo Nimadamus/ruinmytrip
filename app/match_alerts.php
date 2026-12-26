@@ -201,6 +201,7 @@ function rmt_alert_join_url(array $a): string {
 }
 
 function rmt_alert_send_confirm(array $a, string $raw): bool {
+    if (function_exists('rmt_confirm_mail_allowed') && !rmt_confirm_mail_allowed()) return false; // app/bot_guard.php
     $link = abs_url(url('alerts/confirm/' . $raw));
     $label = rmt_alert_label($a);
     $html = rmt_mail_layout('Switch on your match alert',

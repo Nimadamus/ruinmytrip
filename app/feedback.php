@@ -160,5 +160,8 @@ function rmt_feedback_open_for_place(int $placeId): int {
  * learns nothing it can adjust to.
  */
 function rmt_honeypot_tripped(): bool {
-    return trim((string) ($_POST['hp_note'] ?? '')) !== '';
+    foreach (['hp_note', 'website'] as $f) {
+        if (isset($_POST[$f]) && (!is_string($_POST[$f]) || trim($_POST[$f]) !== '')) return true;
+    }
+    return false;
 }

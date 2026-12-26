@@ -166,6 +166,7 @@ function rmt_byg_off_url(array $s): string {
 }
 
 function rmt_byg_send_confirm(array $s, string $raw): bool {
+    if (function_exists('rmt_confirm_mail_allowed') && !rmt_confirm_mail_allowed()) return false; // app/bot_guard.php
     $link = abs_url(url('updates/confirm/' . $raw));
     $label = rmt_byg_label($s);
     $sum = rmt_byg_summary($s);

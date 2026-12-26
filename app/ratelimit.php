@@ -66,24 +66,58 @@ function rmt_rate_retry_after(int $windowSeconds): int {
     return max(1, ($windowStart + $windowSeconds) - time());
 }
 
+/** A connection as one identifier: an IPv4 address, or the /64 a home or phone is given in IPv6. */
+function rmt_ip_unit(?string $ip = null): string { return rmt_ip_prefix($ip ?? rmt_client_ip(), 32, 64); }
+
+/** Its neighbourhood: the IPv4 /24 or IPv6 /48, which is what one hosting customer usually holds. */
+function rmt_ip_subnet(?string $ip = null): string { return rmt_ip_prefix($ip ?? rmt_client_ip(), 24, 48); }
+
+function rmt_ip_prefix(string $ip, int $v4bits, int $v6bits): string {
+    $bin = @inet_pton($ip);
+    if ($bin === false) return $ip;
+    $bits = strlen($bin) === 4 ? $v4bits : $v6bits;
+    $keep = intdiv($bits, 8);
+    $out = inet_ntop(substr($bin, 0, $keep) . str_repeat("\0", strlen($bin) - $keep));
+    return $bits === strlen($bin) * 8 ? (string) $out : $out . '/' . $bits;
+}
+
+/** How often a bucket was hit in the current window, without adding a hit. */
+function rmt_rate_hits(string $action, string $identifier, int $windowSeconds): int {
+    $windowStart = intdiv(time(), $windowSeconds) * $windowSeconds;
+    $row = q_one('SELECT hits FROM rate_limits WHERE bucket = ? AND window_start = ?', [$action . ':' . strtolower(trim($identifier)), $windowStart]);
+    return (int) ($row['hits'] ?? 0);
+}
+
+/** Accounts made: per connection an hour and a day, per neighbourhood an hour. Then presses an hour. */
+const RMT_JOIN_IP_HOUR = 3;
+const RMT_JOIN_IP_DAY = 6;
+const RMT_JOIN_NET_HOUR = 6;
+const RMT_JOIN_TRIES_IP = 10;
+const RMT_JOIN_TRIES_NET = 30;
+
 /**
- * The join limit: five accounts an hour from one connection, counting accounts actually made.
+ * The join limit: three accounts an hour from one connection, counting accounts actually made.
  *
  * It used to count every press of Create account, so a traveler who mistyped an email and then a
  * password twice was shut out for the hour and told "Too many accounts created" with none made
  * (reproduced in the member journey check, 2026-10-11). Phones on one carrier often share an
- * address, which made that worse. Presses are still capped, at a level no person reaches, so a
- * script cannot hammer the form either.
+ * address, which made that worse. Presses are still capped, at a level a person does not reach, so
+ * a script cannot hammer the form either. Tightened 2026-12-25 from five an hour with no daily or
+ * subnet limit, which four connections used to make 181 accounts (app/bot_guard.php).
  */
 function rmt_join_rate_ok(): bool {
-    $ip = rmt_client_ip();
-    if (!rmt_rate_ok('register_try', $ip, 30, 3600)) return false;
-    $windowStart = intdiv(time(), 3600) * 3600;
-    $row = q_one('SELECT hits FROM rate_limits WHERE bucket = ? AND window_start = ?', ['register_ip:' . strtolower($ip), $windowStart]);
-    return (int) ($row['hits'] ?? 0) < 5;
+    $ip = rmt_ip_unit(); $net = rmt_ip_subnet();
+    $ipOk = rmt_rate_ok('register_try', $ip, RMT_JOIN_TRIES_IP, 3600);
+    $netOk = rmt_rate_ok('register_try_net', $net, RMT_JOIN_TRIES_NET, 3600);
+    return $ipOk && $netOk
+        && rmt_rate_hits('register_ip', $ip, 3600) < RMT_JOIN_IP_HOUR
+        && rmt_rate_hits('register_ip_day', $ip, 86400) < RMT_JOIN_IP_DAY
+        && rmt_rate_hits('register_net', $net, 3600) < RMT_JOIN_NET_HOUR;
 }
 
 /** Count one account made from this connection toward rmt_join_rate_ok(). */
 function rmt_join_rate_record(): void {
-    rmt_rate_ok('register_ip', rmt_client_ip(), 5, 3600);
+    rmt_rate_ok('register_ip', rmt_ip_unit(), RMT_JOIN_IP_HOUR, 3600);
+    rmt_rate_ok('register_ip_day', rmt_ip_unit(), RMT_JOIN_IP_DAY, 86400);
+    rmt_rate_ok('register_net', rmt_ip_subnet(), RMT_JOIN_NET_HOUR, 3600);
 }
