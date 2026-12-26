@@ -61,8 +61,8 @@ foreach (['views/layout/header.php' => 'the header', 'views/layout/footer.php' =
     ok(str_contains((string) file_get_contents(BASE_PATH . '/' . $file), "url('events')"),
        "linked from $where");
 }
-ok(str_contains((string) file_get_contents(BASE_PATH . '/app/sitemap.php'), "'/events'"),
-   'and listed in the sitemap');
+ok(!str_contains((string) file_get_contents(BASE_PATH . '/app/sitemap.php'), "'/events'"),
+   'and is not submitted to Google while it is a list of other sites');
 
 echo "\n";
 if ($fail > 0) { echo "FAIL: {$fail} case(s) failed, {$pass} passed\n"; exit(1); }

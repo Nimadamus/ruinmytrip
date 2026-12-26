@@ -36,11 +36,11 @@ $plain = static fn(string $h): string => trim((string) preg_replace('/\s+/', ' '
 
 $items = array_column(rmt_editorial_blog_items(), null, 'slug');
 $notes = array_keys(rmt_merged_notes_config()['notes']);
-ok(count($notes) === 71, 'the merge list holds 71 notes (' . count($notes) . ')');
+ok(count($notes) === 120, 'the merge list holds 120 notes (' . count($notes) . ')');
 ok((bool) preg_match('/^\d{4}-\d{2}-\d{2}$/', rmt_merged_notes_config()['on']), 'the merge has a day');
 foreach ($notes as $n) {
     ok(isset($items[$n]), "$n is in blog.json");
-    ok(rmt_blog_topic($n) === 'ticket', "$n is a ticket note, never a tax note");
+    ok((bool) preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) rmt_merged_notes_config()['notes'][$n]), "$n knows the day it moved");
     $to = rmt_merged_note_target($n);
     ok($to !== null, "$n has a target");
     $on = array_column(rmt_merged_notes_for((string) $to), null, 'slug');
@@ -67,7 +67,7 @@ $rows = [];
 foreach ($GLOBALS['ran'] as $r) {
     $rows[$r[1]] = ['id' => 1, 'title' => $r[2], 'summary' => $r[3], 'body' => $r[4], 'cover_url' => $r[5], 'category' => $r[6], 'status' => $r[7]];
 }
-ok(count(array_filter($rows, static fn($r) => $r['status'] === 'merged')) === 71, 'publishing stores 71 notes as merged');
+ok(count(array_filter($rows, static fn($r) => $r['status'] === 'merged')) === 120, 'publishing stores 120 notes as merged');
 ok($rows['tourist-taxes-2026']['status'] === 'published', 'a tax note stays published');
 $GLOBALS['rows'] = $rows;
 ok(rmt_upsert_editorial_blog() === 0, 'a second publish changes nothing');

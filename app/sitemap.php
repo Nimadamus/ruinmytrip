@@ -82,18 +82,21 @@ function rmt_sitemap_group(string $group): array {
             // in their own sitemaps, when they pass rmt_sitemap_articles() (2026-10-30).
             // /reviews comes back on its own once a traveler, rather than the house account,
             // has published one.
-            foreach (['/', '/map', '/tourist-tax-calculator', '/tourist-tax-2027', '/explore', '/events', '/travelers', '/buddies', '/buddies/cruise', '/cruise-planner', '/cruise-gratuities', '/cruise-port-fees', '/buddies/backpacking', '/buddies/road-trip', '/founding', '/start',
-                      '/editorial-policy', '/terms', '/privacy', '/guidelines', '/affiliate',
-                      '/safety', '/contribute', '/about', '/contact'] as $p) $add($p);
+            /* Trimmed 2026-12-25 (his recovery order): only pages that answer a search are handed to
+               Google. Forms, account doors, legal boilerplate and member lists stay open and
+               indexable, they are just not submitted. A people page comes back below on its own once
+               real members are on it. */
+            foreach (['/', '/tourist-tax-calculator', '/tourist-tax-2027', '/cruise-gratuities', '/cruise-port-fees', '/cruise-planner',
+                      '/ruined', '/explore', '/buddies', '/buddies/cruise', '/about', '/editorial-policy', '/privacy', '/safety'] as $p) $add($p);
             foreach (array_keys(RMT_BUDDY_LANDING) as $bl) $add('/' . rmt_buddy_landing_path($bl));
-            /* Hosts & Locals (approved by Nima 2026-10-31): the written pages always, and a city page
-               only when a real member is on it, the same rule its own robots tag follows. */
-            foreach (['/hosts-locals', '/hosts-locals/how-it-works', '/hosts-locals/safety', '/hosts-locals/become-a-host', '/hosts-locals/destinations'] as $p) $add($p);
+            /* Hosts & Locals: a city page only when a real member is on it, and the hub only then too. */
             if (function_exists('rmt_hl_city_counts')) {
+                $hlAny = false;
                 foreach (q_all('SELECT id, slug FROM destinations') as $hd) {
                     $hc = rmt_hl_city_counts((int) $hd['id']);
-                    if ($hc['locals'] + $hc['hosts'] + $hc['going'] > 0) $add('/hosts-locals/destinations/' . $hd['slug']);
+                    if ($hc['locals'] + $hc['hosts'] > 0) { $add('/hosts-locals/destinations/' . $hd['slug']); $hlAny = true; }
                 }
+                if ($hlAny) $add('/hosts-locals');
             }
             // Sailing pages, only once a real member has posted that ship and day (app/sailings.php, 2026-11-19).
             if (function_exists('rmt_sailings_live')) {
@@ -168,7 +171,7 @@ function rmt_sitemap_group(string $group): array {
             foreach (rmt_index_places() as $pl) {
                 if (!isset($allow[(string) $pl['slug']]) || !$pl['verdict']['ok']) continue;
                 $mod = $pl['updated_at'] ?? null;
-                if (rmt_merged_notes_for('/p/' . $pl['slug'])) $mod = max((string) $mod, rmt_merged_notes_config()['on']);
+                if (($md = rmt_merged_day('/p/' . $pl['slug'])) !== null) $mod = max((string) $mod, $md);
                 $add('/p/' . $pl['slug'], $mod);
             }
             break;
@@ -370,8 +373,8 @@ function rmt_sitemap_destination_mod(int $destId, string $slug): ?string {
         $c = (string) ($it['checked'] ?? '');
         if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $c) && ($d = rmt_sitemap_day($c)) !== null) $days[] = $d;
     }
-    // A ticket note merged into the page: the day its text arrived.
-    if (rmt_merged_notes_for('/d/' . $slug) && ($d = rmt_sitemap_day(rmt_merged_notes_config()['on'])) !== null) $days[] = $d;
+    // A note or guide merged into the page: the day its text arrived.
+    if (($d = rmt_sitemap_day(rmt_merged_day('/d/' . $slug))) !== null) $days[] = $d;
     $today = gmdate('Y-m-d');
     $days = array_filter($days, static fn(string $x): bool => $x <= $today);
     return $days ? max($days) : null;
@@ -391,11 +394,20 @@ function rmt_sitemap_place_allowlist(?string $file = null): array {
 
 /** The parts currently cached, in index order. */
 function rmt_sitemap_parts(): array {
-    $rows = q_all("SELECT group_key, part, url_count, generated_at FROM sitemap_cache");
+    $rows = q_all("SELECT group_key, part, url_count, generated_at, xml FROM sitemap_cache");
     $order = array_flip(RMT_SITEMAP_GROUPS);
     usort($rows, static fn($a, $b) => [$order[$a['group_key']] ?? 99, (int) $a['part']]
                                   <=> [$order[$b['group_key']] ?? 99, (int) $b['part']]);
     return $rows;
+}
+
+/**
+ * The day a child sitemap last changed: the newest real lastmod of the URLs in it, or null when none
+ * of them has one. Never the day the cache was rebuilt, which is what the index said until 2026-12-25.
+ */
+function rmt_sitemap_part_mod(array $row): ?string {
+    preg_match_all('#<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>#', (string) ($row['xml'] ?? ''), $m);
+    return $m[1] ? max($m[1]) : null;
 }
 
 /** Is anything cached, and is the oldest part still fresh? */
@@ -461,6 +473,7 @@ function rmt_sitemap_articles(string $kind): array {
         $no = static function (string $why) use (&$exclude, $slug): void { $exclude[] = ['slug' => $slug, 'reason' => $why]; };
         if (!preg_match('/^[a-z0-9\-]+$/', $slug))                   { $no('slug the route cannot serve'); continue; }
         if (!rmt_indexable($isBlog ? 'blog' : 'guide', $r)['ok'])     { $no('not indexable'); continue; }
+        if (!$isBlog && rmt_merged_guide_target($slug) !== null)      { $no('merged into its city page'); continue; }
         if ((int) $r['premium'] === 1)                                { $no('premium preview'); continue; }
         if (rmt_sitemap_is_placeholder((string) $r['title'], $body))  { $no('placeholder text'); continue; }
         $words = rmt_sitemap_words($body);

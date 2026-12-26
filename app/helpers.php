@@ -8,7 +8,9 @@ function e(?string $s): string { return htmlspecialchars((string)$s, ENT_QUOTES,
 function cfg(string $k, $default = null) { return $GLOBALS['config'][$k] ?? $default; }
 
 function url(string $path = ''): string {
-    return rtrim((string)cfg('app_url'), '/') . '/' . rmt_url_escape(ltrim($path, '/'));
+    $path = ltrim($path, '/');
+    if (function_exists('rmt_merged_path')) $path = rmt_merged_path($path);
+    return rtrim((string)cfg('app_url'), '/') . '/' . rmt_url_escape($path);
 }
 
 /**
@@ -212,6 +214,11 @@ function rmt_track_landing(string $robots): void {
     }
 }
 
+/** Screens that are only a form to sign in, join or reset with. Nothing on them answers a search. */
+function rmt_form_only_view(string $view): bool {
+    return str_starts_with($view, 'auth/');
+}
+
 /** Render a view within the layout. */
 function view(string $name, array $data = [], array $meta = []): void {
     extract($data, EXTR_SKIP);
@@ -261,6 +268,9 @@ function view(string $name, array $data = [], array $meta = []): void {
        and the sitemap; the tag itself says index on every page except a member's private account
        screens (his 2026-09-13 exception). */
     $__meta['robots'] = (!empty($__meta['private']) || rmt_private_account_path()) ? 'noindex, nofollow' : 'index, follow';
+    /* The one other exception, his order of 2026-12-25: sign in, join, password reset and the other
+       form only screens are doors, not pages. Every content page stays indexed. */
+    if (rmt_form_only_view($name) && $__meta['robots'] === 'index, follow') $__meta['robots'] = 'noindex, follow';
 
     $__view = BASE_PATH . '/views/' . $name . '.php';
     require BASE_PATH . '/views/layout/header.php';

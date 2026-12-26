@@ -203,7 +203,11 @@ function rmt_merged_notes_config(): array {
     if ($m !== null) return $m;
     $raw = json_decode((string) @file_get_contents(BASE_PATH . '/database/seo/merged_notes.json'), true);
     $m = ['on' => (string) ($raw['merged_on'] ?? ''), 'notes' => []];
-    foreach ((array) ($raw['notes'] ?? []) as $s) if (is_string($s) && $s !== '') $m['notes'][$s] = true;
+    foreach ((array) ($raw['notes'] ?? []) as $s) if (is_string($s) && $s !== '') $m['notes'][$s] = $m['on'];
+    // Later batches carry their own day, so an old page's lastmod does not move when a new one is merged.
+    foreach ((array) ($raw['later'] ?? []) as $b) {
+        foreach ((array) ($b['notes'] ?? []) as $s) if (is_string($s) && $s !== '') $m['notes'][$s] = (string) ($b['merged_on'] ?? '');
+    }
     return $m;
 }
 
@@ -250,6 +254,46 @@ function rmt_merged_notes_for(string $path): array {
                   'body' => (string) preg_replace('#<(/?)h2\b#', '<$1h4', (string) $p['body'])];
     }
     return $out;
+}
+
+/** The day text last arrived on this page from a merged note or guide, or null. */
+function rmt_merged_day(string $path): ?string {
+    $on = rmt_merged_notes_config()['notes'];
+    $days = array_map(static fn(array $n): string => $on[$n['slug']], rmt_merged_notes_for($path));
+    if (str_starts_with($path, '/d/') && in_array(substr($path, 3), rmt_merged_guides()['guides'], true)) $days[] = rmt_merged_guides()['on'];
+    return $days ? max($days) : null;
+}
+
+/** Editorial guides that now live on their city page, database/seo/merged_guides.json: ['on' => day, 'guides' => slug => city]. */
+function rmt_merged_guides(): array {
+    static $m = null;
+    if ($m !== null) return $m;
+    $raw = json_decode((string) @file_get_contents(BASE_PATH . '/database/seo/merged_guides.json'), true);
+    $m = ['on' => (string) ($raw['merged_on'] ?? ''), 'guides' => []];
+    foreach ((array) ($raw['guides'] ?? []) as $s => $d) if (is_string($s) && is_string($d) && $d !== '') $m['guides'][$s] = $d;
+    return $m;
+}
+
+/** '/d/<city>' for a merged guide, or null when it is not merged or the city page does not exist. */
+function rmt_merged_guide_target(string $slug): ?string {
+    static $seen = [];
+    $city = rmt_merged_guides()['guides'][$slug] ?? null;
+    if ($city === null) return null;
+    $seen[$city] ??= (bool) q_one('SELECT 1 x FROM destinations WHERE slug = ?', [$city]);
+    return $seen[$city] ? '/d/' . $city : null;
+}
+
+/**
+ * 'g/<slug>' or 'blog/<slug>' of a merged page as the address its text has now, anything else as is.
+ * url() asks this, so no link on the site ever goes through the 301.
+ */
+function rmt_merged_path(string $path): string {
+    if (!preg_match('#^(g|blog)/([a-z0-9\-]+)$#', $path, $m)) return $path;
+    static $seen = [];
+    if (!array_key_exists($path, $seen)) {
+        $seen[$path] = $m[1] === 'g' ? rmt_merged_guide_target($m[2]) : rmt_merged_note_target($m[2]);
+    }
+    return $seen[$path] === null ? $path : ltrim($seen[$path], '/') . '#' . $m[2];
 }
 
 /**

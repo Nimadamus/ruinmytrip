@@ -554,11 +554,23 @@
       <?php endif; ?>
 
       <?php /* Ticket and pass notes that used to be their own /blog pages (database/seo/merged_notes.json). */
-            $mergedNotes = rmt_merged_notes_for('/d/' . $d['slug']); if ($mergedNotes): ?>
-        <div class="section-rule" style="margin-top:34px"><h2>Tickets and passes in <?= e($d['name']) ?>, 2026</h2></div>
+            $mergedNotes = rmt_merged_notes_for('/d/' . $d['slug']); if ($mergedNotes):
+            $mnTax = (bool) array_filter($mergedNotes, static fn(array $n): bool => rmt_blog_topic($n['slug']) !== 'ticket');
+            $mnTick = (bool) array_filter($mergedNotes, static fn(array $n): bool => rmt_blog_topic($n['slug']) === 'ticket'); ?>
+        <div class="section-rule" style="margin-top:34px"><h2><?= $mnTax ? ($mnTick ? 'Taxes, fees and tickets' : 'Taxes and fees') : 'Tickets and passes' ?> in <?= e($d['name']) ?>, 2026</h2></div>
         <p class="hint" style="margin:0">Researched by the RuinMyTrip team from official sources. <?= rmt_editorial_badge() ?></p>
         <?php include __DIR__ . '/_merged_notes.php'; ?>
       <?php endif; ?>
+
+      <?php /* The city's own guide, whole, when it is merged here (database/seo/merged_guides.json). */
+            if (!empty($cityGuide) && rmt_merged_guide_target((string) $cityGuide['slug']) !== null): ?>
+        <section class="city-guide" id="<?= e($cityGuide['slug']) ?>">
+          <div class="section-rule" style="margin-top:34px"><h2><?= e((string) $cityGuide['title']) ?></h2></div>
+          <p class="hint" style="margin:0">Researched by the RuinMyTrip team from official sources. <?= rmt_editorial_badge() ?></p>
+          <p class="merged-note-lead"><?= e((string) $cityGuide['summary']) ?></p>
+          <?= preg_replace('#<(/?)h2\b#', '<$1h3', (string) $cityGuide['body']) ?>
+        </section>
+      <?php $cityGuide = null; endif; ?>
 
       <?php /* Our own 2026 notes that cite this city (taxes, tickets, entry rules), matched on a link
                to this page inside the post body, and the city's own guide. Labelled as ours, below

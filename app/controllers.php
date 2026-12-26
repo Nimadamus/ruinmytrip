@@ -412,7 +412,7 @@ function destination(array $a): void {
     $relatedPosts = rmt_blog_posts_for_destination((string) $d['slug']);
     /* The city's published guide. Linked from nowhere else on the site since 2026-09-21, so the 80
        editorial guides were reachable only through /guides, which nothing links to either. */
-    $cityGuide = q_one("SELECT g.slug, g.title FROM guides g JOIN users u ON u.id = g.user_id
+    $cityGuide = q_one("SELECT g.slug, g.title, g.summary, g.body FROM guides g JOIN users u ON u.id = g.user_id
                          WHERE g.destination_id = ? AND g.status = 'published' AND g.premium = 0 AND u.role = ?
                          ORDER BY g.id LIMIT 1", [$id, RMT_EDITORIAL_ROLE]);
     $been = $me ? (bool) rmt_visit_get((int)$me['id'], $id) : false;
@@ -1776,6 +1776,8 @@ function guides_index(array $a): void {
 }
 
 function guide_show(array $a): void {
+    // Merged into its city page (database/seo/merged_guides.json): one hop, to the text itself.
+    if (rmt_merged_guide_target((string) $a['slug']) !== null) redirect_permanent(url('g/' . $a['slug']));
     $g = q_one("SELECT g.*, d.name dest_name, d.slug dest_slug FROM guides g
                 LEFT JOIN destinations d ON d.id=g.destination_id WHERE g.slug=?", [$a['slug']]);
     if (!$g || $g['status']!=='published') not_found();
@@ -6838,7 +6840,7 @@ function sitemap(array $a): void {
         echo '  <sitemap><loc>'
            . e(url(rmt_sitemap_filename((string) $row['group_key'], (int) $row['part'])))
            . '</loc>';
-        $mod = rmt_sitemap_day((string) $row['generated_at']);
+        $mod = rmt_sitemap_part_mod($row);
         if ($mod) echo '<lastmod>'.e($mod).'</lastmod>';
         echo "</sitemap>\n";
     }
@@ -7490,6 +7492,7 @@ function cron_indexnow(array $a): void {
             rmt_seo_announce('/blog/' . $r['slug']); $queued++;
         }
         foreach (q_all("SELECT slug FROM guides WHERE status = 'published'") as $r) {
+            if (rmt_merged_guide_target((string) $r['slug']) !== null) continue;
             rmt_seo_announce('/g/' . $r['slug']); $queued++;
         }
         foreach (q_all("SELECT DISTINCT p.slug FROM places p
