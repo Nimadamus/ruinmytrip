@@ -4,8 +4,22 @@ declare(strict_types=1);
 function csrf_token(): string {
     if (empty($_SESSION['_csrf'])) {
         $_SESSION['_csrf'] = bin2hex(random_bytes(32));
+        $_SESSION['_csrf_at'] = microtime(true);
     }
     return $_SESSION['_csrf'];
+}
+
+/**
+ * Was this form sent within moments of the visitor's very first page?
+ *
+ * From 2026-12-23 a script opened /register and posted it inside the same second with strangers'
+ * email addresses: 181 accounts, none confirmed, each one mailing somebody who never asked. No
+ * person fills in an email and a password that fast. A session from before this stamp existed is
+ * let through, and the caller asks for a second press rather than turning anybody away.
+ */
+function rmt_form_too_fast(float $seconds = 3.0, ?float $now = null): bool {
+    $at = $_SESSION['_csrf_at'] ?? null;
+    return is_float($at) && (($now ?? microtime(true)) - $at) < $seconds;
 }
 
 function csrf_field(): string {

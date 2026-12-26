@@ -5499,6 +5499,10 @@ function register_form(array $a): void {
 function register_submit(array $a): void {
     csrf_check();
     $return = rmt_safe_return_path((string) input('return'));
+    if (rmt_form_too_fast()) {
+        view('auth/register', ['errors' => ['That was very quick. Please press Create account once more.'], 'return' => $return],
+             ['title' => 'Join RuinMyTrip']); return;
+    }
     if (!rmt_join_rate_ok()) {
         rmt_track('join_failure', ['source' => rmt_join_source($return), 'reason' => 'rate_limit']);
         view('auth/register', ['errors'=>['Too many accounts created from this connection. Try again later.'], 'return'=>$return],

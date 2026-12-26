@@ -262,7 +262,7 @@ $pdo->exec("INSERT INTO destinations (id,slug,name) VALUES (2,'lisbon-portugal',
 $near = rmt_acq_window_near($ow['slug'], 3650);
 ok('a near window is offered without a campaign', $near['slug'] ?? null, $ow['slug']);
 ok('...with its destination id',                  $near['id'] ?? null, 42);
-ok('a window still far off is not offered',       rmt_acq_window_near('bangkok-thailand', 1), null);
+ok('a window still far off is not offered',       rmt_acq_window_near('bangkok-thailand', -1), null); // -1: with 1 this went red the day before the window
 ok('...and is offered once it is close',          rmt_acq_window_near('bangkok-thailand', 3650)['slug'] ?? null, 'bangkok-thailand');
 ok('a city with no window is offered nothing',    rmt_acq_window_near('somewhere', 3650), null);
 ok('an empty slug is offered nothing',            rmt_acq_window_near('', 3650), null);

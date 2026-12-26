@@ -48,6 +48,17 @@ $u = rmt_username_from('maria.lopez');
 ok('a taken one gets a number', (bool) preg_match('/^maria_lopez\d+$/', $u), true);
 
 echo "\nThe short form:\n";
+// A script that opens the form and posts it in the same second is asked to press again (2026-12-25).
+$_SESSION = [];
+ok('a session without the stamp passes', rmt_form_too_fast(), false);
+csrf_token();
+$stamp = $_SESSION['_csrf_at'];
+ok('same second is too fast', rmt_form_too_fast(3.0, $stamp + 0.4), true);
+ok('a person taking five seconds passes', rmt_form_too_fast(3.0, $stamp + 5.0), false);
+csrf_token();
+ok('asking for the token again keeps the first time', $_SESSION['_csrf_at'], $stamp);
+$_SESSION = [];
+
 $r = @rmt_register_quick('new.person@example.com', 'longenough1', false);
 ok('no 16+ tick, no account', $r['ok'], false);
 ok('and nothing was written', (int) q_one("SELECT COUNT(*) c FROM users WHERE email='new.person@example.com'")['c'], 0);
