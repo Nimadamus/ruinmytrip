@@ -18,7 +18,7 @@ $wPage = (string) preg_replace('/#.*$/', '', $wReturn);
 $wToday = date('Y-m-d');
 $wMax = date('Y-m-d', strtotime('+730 days'));
 ?>
-<section class="card byg watch-city" id="byg" style="margin:22px 0;border-left:4px solid #0f766e"><div class="card-body">
+<section class="card byg watch-city" id="byg" style="margin:22px 0;border-left:4px solid #0b5f86"><div class="card-body">
   <h2 class="h-card" style="margin:0 0 6px"><?= $wName !== '' ? 'Going to ' . e($wName) . '? Take this with you' : 'Take this with you' ?></h2>
   <p class="hint" style="margin:0 0 10px">We email you this page's answer now. Add your trip date and we remind you 14 days and 3 days before you leave, with anything that changed in the <?= e($wWhat) ?>. No password, no newsletter, one click to stop.</p>
   <form method="post" action="<?= e(url('updates')) ?>" class="ma-form">

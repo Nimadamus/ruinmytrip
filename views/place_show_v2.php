@@ -131,9 +131,6 @@ $statusLabel = rmt_place_status_label((string) $p['status']);
         <?php if (!$closed): ?>
           <section class="pv2-card pv2-rate">
             <?php include __DIR__ . '/_rate_place.php'; ?>
-            <?php if ($stats['c'] === 0): ?>
-              <p class="hint" style="margin:8px 0 0">No traveler has reviewed it yet. Yours would be the first on this page, and the bad parts are the useful parts.</p>
-            <?php endif; ?>
           </section>
         <?php endif; ?>
 
@@ -227,18 +224,15 @@ $statusLabel = rmt_place_status_label((string) $p['status']);
           </section>
         <?php endif; ?>
 
+        <?php if (!$reviews): ?>
+        <?php if (!$closed): ?><p class="rv-ask" id="reviews"><span>Been here? Say what it actually cost and what you wish you had known.</span>
+          <a class="btn btn-ghost btn-sm" rel="nofollow" data-review-cta="place" data-place-id="<?= (int) $p['id'] ?>" href="<?= e($reviewHref) ?>">Write a review</a></p><?php endif; ?>
+        <?php else: ?>
         <section class="pv2-card" id="reviews">
           <div class="pv2-head">
-            <h2 class="pv2-h2"><?= $stats['c'] > 0 ? 'What travelers said' : 'Traveler reviews' ?></h2>
-            <?php if (!$closed && $reviews): ?><a class="btn btn-ghost btn-sm" rel="nofollow" data-review-cta="place" data-place-id="<?= (int) $p['id'] ?>" href="<?= e($reviewHref) ?>">Write a review</a><?php endif; ?>
+            <h2 class="pv2-h2">What travelers said</h2>
+            <?php if (!$closed): ?><a class="btn btn-ghost btn-sm" rel="nofollow" data-review-cta="place" data-place-id="<?= (int) $p['id'] ?>" href="<?= e($reviewHref) ?>">Write a review</a><?php endif; ?>
           </div>
-          <?php if (!$reviews): ?>
-            <div class="pv2-empty">
-              <p class="pv2-empty-t">No traveler reviews yet</p>
-              <p class="muted" style="margin:0 0 14px">Say what it actually cost and what you wish you had known. Stars and a few sentences, no account needed to start.</p>
-              <?php if (!$closed): ?><a class="btn btn-accent" rel="nofollow" data-review-cta="place" data-place-id="<?= (int) $p['id'] ?>" href="<?= e($reviewHref) ?>">Write the first review</a><?php endif; ?>
-            </div>
-          <?php endif; ?>
           <?php foreach ($reviews as $r): $href = url('review/' . (int) $r['id'] . '/' . ($r['slug'] ?: rmt_review_slug($r))); ?>
             <article class="pv2-review">
               <div class="pv2-head"><span class="stars"><?= stars((int) $r['rating']) ?></span><?php if (show_verified($r)): ?><span class="verified">Verified</span><?php endif; ?></div>
@@ -255,6 +249,7 @@ $statusLabel = rmt_place_status_label((string) $p['status']);
             </article>
           <?php endforeach; ?>
         </section>
+        <?php endif; ?>
 
         <?php if ($editorial): ?>
           <section class="pv2-card">

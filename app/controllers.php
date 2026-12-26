@@ -143,8 +143,8 @@ function home(array $a): void {
            places search already sends people to, then cities with photographs. Every number on it
            is a count of rows. */
         $homeView = 'home_v2';
-        $v2Places = rmt_home_v2_places(6);
-        $v2Official = rmt_home_v2_official(array_map('intval', array_column($v2Places, 'id')), 3);
+        $v2Places = [];
+        $v2Official = rmt_home_v2_official([], 3);
         $v2Notes = rmt_home_recent_notes(3);
         $placeCounts = [];
         foreach (q_all("SELECT destination_id, COUNT(*) n FROM places WHERE status = 'active' GROUP BY destination_id") as $pc) {
@@ -173,8 +173,8 @@ function home(array $a): void {
         $v2Reviews = $reviews;
     }
     view($homeView, compact('v2Notes', 'live', 'featuredCities', 'trending','stories','reviews','meetups','stat_destinations','stat_community_reviews','stat_editorial_reviews','stat_travelers','stat_places','refUser','ruinedLines','ruinedTotal','askDests','goingSoon','liveCities') + (isset($v2Places) ? compact('v2Places','v2Cities','v2CityCount','v2Reviews','v2Official') : []), [
-        'title' => 'Travel Reviews, Meetups & Local Connections | RuinMyTrip',
-        'description' => 'Read travel reviews, check hidden fees and post your trip dates. Find travel buddies, meet locals or host a public meetup in the city you know.',
+        'title' => 'Hidden Travel Fees, Tourist Taxes & Traps | RuinMyTrip',
+        'description' => 'Work out hotel and tourist tax, cruise gratuities and port fees, see what changes in 2027, and read the scam warnings for your city before you book.',
         'jsonld' => jsonld(['@context'=>'https://schema.org','@graph'=>[
             ['@type'=>'WebSite','@id'=>cfg('app_url').'/#website','name'=>'RuinMyTrip','url'=>cfg('app_url'),
              'publisher'=>['@id'=>cfg('app_url').'/#organization'],

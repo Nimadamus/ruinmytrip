@@ -23,8 +23,8 @@ $quiet = array_values(array_filter($rows, static fn($r) => ($r['locals'] + $r['h
       <?php endforeach; ?>
     </div>
   <?php endif; ?>
-  <h2 class="hl-h2" style="font-size:1.3rem">Waiting for their first member</h2>
-  <p class="hint">Live in one of these? You could be the first local travelers meet there.</p>
+  <h2 class="hl-h2" style="font-size:1.3rem">More cities</h2>
+  <p class="hint">Live in one of these? Travelers can meet you there.</p>
   <ul style="columns:2 180px;padding-left:18px">
     <?php foreach ($quiet as $c): ?>
       <li><a href="<?= e(url('hosts-locals/destinations/' . $c['slug'])) ?>"><?= e((string) $c['name']) ?></a> <span class="hint"><?= e((string) ($c['country'] ?? '')) ?></span></li>

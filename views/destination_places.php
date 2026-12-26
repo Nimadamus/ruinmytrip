@@ -83,12 +83,11 @@
       <h3>Know a place<?= $type ? ' like this' : '' ?> in <?= e($d['name']) ?>? Add it with a review.</h3>
       <p class="muted" style="margin:0">
         Places appear the moment somebody reviews one. We do not import listings or invent them to
-        look busy. If you stayed, ate, or booked something in <?= e($d['name']) ?>, you are the
-        first entry.
+        look busy.
       </p>
       <p style="margin:16px 0 0">
         <a class="btn btn-accent" data-review-cta="browse" data-destination-id="<?= (int) $d['id'] ?>"
-           href="<?= e(url('review/new?destination='.(int)$d['id'].'&src=browse')) ?>">Write the first review</a>
+           href="<?= e(url('review/new?destination='.(int)$d['id'].'&src=browse')) ?>">Write a review</a>
       </p>
     </div>
   <?php endif; ?>

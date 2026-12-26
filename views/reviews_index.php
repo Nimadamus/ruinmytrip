@@ -80,7 +80,7 @@ $writePath = url('review/new' . ($reviewCity ? '?destination=' . (int) $reviewCi
       <h3><?= $mine ? 'You have not written a review yet.' : 'Visited recently? Help the next traveler.' ?></h3>
       <p class="muted" style="margin:0"><?= $mine
         ? 'Start with the last trip you took. The bad parts are the useful parts.'
-        : 'No published reviews match these filters yet. Try a wider search or share what you experienced.' ?></p>
+        : 'No published reviews match these filters. Try a wider search or share what you experienced.' ?></p>
       <p style="margin:16px 0 0"><a class="btn btn-accent" href="<?= e($writePath) ?>">Share your experience</a></p>
     </div>
   <?php elseif (!$mine): ?>

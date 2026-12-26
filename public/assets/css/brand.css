@@ -1,0 +1,80 @@
+/* One look for every page (2026-12-26). Loaded after app.css, design-v2.css and phase1.css, it
+   resets the shared tokens so the header, the forms, the city pages and the calculators all wear
+   the home page's navy and cyan and its one typeface, and it styles the home page's own sections. */
+html.rmt-light{
+  --ink:#0b1f3a; --ink-2:#16345a; --text:#16243a; --paper:#f5f8fc; --card:#fff; --muted:#52637a;
+  --brand:#0b5f86; --brand-2:#0e7fae; --brand-deep:#084a69; --accent:#0c2f5c; --gold:#eab308;
+  --line:#dde6f0; --line-soft:#eaf0f7; --surface-2:#f3f7fc; --surface-3:#e8eff8;
+  --tint:#eef7fd; --tint-2:#dceefa; --display:var(--sans);
+  --v2-ink:#0b1f3a; --v2-navy:#071a35; --v2-teal:#0b5f86; --v2-teal-2:#22b8dc; --v2-orange:#0c2f5c;
+  --v2-orange-2:#22b8dc; --v2-paper:#f5f8fc; --v2-line:#dde6f0; --v2-muted:#52637a;
+}
+.rmt-light h1,.rmt-light h2,.rmt-light .v2-h1,.rmt-light .v2-h2{font-weight:800;letter-spacing:-.025em}
+.rmt-light .btn-primary,.rmt-light .btn-accent,.rmt-light .v2-btn-primary,.rmt-light .v2-btn-accent{
+  background:#071a35;color:#fff;border-color:#071a35;box-shadow:0 8px 20px -12px rgba(7,26,53,.8)}
+.rmt-light .btn-primary:hover,.rmt-light .btn-accent:hover,.rmt-light .v2-btn-primary:hover,.rmt-light .v2-btn-accent:hover{background:#12386a;color:#fff}
+.rmt-light :is(.v2-header,.v2-hx,.v2-band,.v2-city-hero,.p1-report,.buddy-hero,.buddy-home,.dest-hero,.tabbar) :is(.btn-primary,.btn-accent,.v2-btn-primary,.v2-btn-accent){
+  background:#00e5ff;color:#071a35;border-color:#00e5ff}
+.rmt-light :is(.v2-header,.v2-hx,.v2-band,.v2-city-hero,.p1-report,.buddy-hero,.buddy-home,.dest-hero,.tabbar) :is(.btn-primary,.btn-accent,.v2-btn-primary,.v2-btn-accent):hover{background:#5ff0ff;color:#071a35}
+.rmt-light :is(.buddy-hero,.buddy-home){background:linear-gradient(125deg,#071a35,#0c2345 60%,#0b5f86)}
+
+/* The header is see-through only over the home photograph. */
+body:not(:has(.v2-hx)) .v2-header.v2-header-home{background:#071a35}
+.v2-header-home .v2-links>a .v2-li{color:#00e5ff!important;fill:none!important}
+.v2-header-home .v2-links>a:nth-child(4) .v2-li{color:#ff6b75!important}
+@media (min-width:901px) and (max-width:1340px){.v2-header-home .v2-links>a .v2-li{display:none}}
+
+/* footer */
+.rmt-light .site-footer{background:#071a35}
+.v2-nav .site-footer .brand{display:inline-flex;align-items:center;gap:10px;font-style:italic;font-weight:800}
+.v2-nav .site-footer .brand span{color:#00e5ff}
+.site-footer .v2-brand-plane{display:block;filter:none}
+
+/* sign up, log in and the other short forms */
+.form-card h1{margin-top:0;color:var(--ink)}
+.form-card{border-top:4px solid #00b8d9}
+
+/* home */
+.v2-hx-cards.rx-tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rx-tools .v2-hx-card{background:rgba(9,32,62,.86);border:1px solid rgba(148,197,232,.5);box-shadow:none;padding:16px}
+.rx-tools .v2-hx-card:hover{background:#12386a;border-color:#00e5ff;box-shadow:none}
+.rx-tools .v2-hx-card-ico{color:#00e5ff;filter:none}
+.rx-tools .v2-hx-card .v2-hx-card-ico svg{fill:none}
+.rx-tools .v2-hx-card-warn .v2-hx-card-ico{color:#ff7a83}
+.rx-quick{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.rx-quick select{flex:1 1 220px;max-width:360px;min-height:48px;padding:0 14px;border:1px solid #b9c8d9;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+.rx-quick .v2-btn{min-height:48px}
+.rx-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.rx-panel{display:flex;flex-direction:column;min-width:0;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.rx-panel h3{margin:0 0 6px;font-size:1.18rem;color:var(--ink)}
+.rx-panel .v2-link{margin-top:auto;padding-top:16px;white-space:normal}
+.rx-note{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.rx-table{width:100%;border-collapse:collapse;font-size:.96rem}
+.rx-table th,.rx-table td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;font-weight:600}
+.rx-table thead th{font-size:.8rem;color:var(--muted)}
+.rx-table .num{text-align:right;padding-right:0;padding-left:8px;font-variant-numeric:tabular-nums}
+.rx-table td{font-weight:500}
+.rx-table small{display:block;font-weight:400;color:var(--muted);font-size:.84rem;line-height:1.4}
+.rx-table .rx-up{color:#b42318;font-weight:700}
+.rx-changes{list-style:none;margin:0;padding:0}
+.rx-changes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:.95rem}
+.rx-changes li>span:last-child{grid-column:1/-1;color:var(--text)}
+.rx-changes .rx-when{order:2;color:var(--muted);font-size:.86rem;white-space:nowrap}
+.rx-changes b{order:1}.rx-changes li>span:last-child{order:3}
+.rx-new{margin-left:4px;padding:2px 8px;border-radius:999px;background:#dceefa;color:#084a69;font-size:.75rem;font-weight:700}
+.rx-dark{padding:clamp(40px,5vw,64px) 0;background:#071a35;color:#e2e8f0}
+.rx-dark .v2-h2{color:#fff}.rx-dark .v2-sub{color:#b9c8d9}.rx-dark .v2-link{color:#5ff0ff}
+.rx-report{margin:22px 0 0;color:#cbd8e6}.rx-report a{color:#5ff0ff;font-weight:700}
+@media (max-width:1100px){.v2-hx-cards.rx-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .rx-two{grid-template-columns:minmax(0,1fr);gap:14px}
+  .rx-panel{padding:18px 16px}
+  .rx-tools .v2-hx-card{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;min-height:0;text-align:left}
+  .rx-tools .v2-hx-card-ico svg{width:26px;height:26px}
+  .rx-tools{gap:10px}
+  .rx-quick .v2-btn{width:100%}.rx-quick select{max-width:none;flex-basis:100%}
+}
+
+/* one slim line where an empty review shelf used to be */
+.rv-ask{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:26px 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--muted)}
+.rv-ask span{flex:1 1 260px}

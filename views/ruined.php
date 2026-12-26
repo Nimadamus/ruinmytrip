@@ -50,10 +50,9 @@ $ruinedCard = static function (array $r, bool $research): void {
     <h2 id="ruined-travelers" style="margin:0 0 6px">From travelers<?= $dest ? ' who went to ' . e((string) $dest['name']) : '' ?></h2>
     <?php if (!$memberRows): ?>
       <div class="empty-cta" style="margin:10px 0 0">
-        <h3 style="margin-top:0">No traveler warnings<?= $dest ? ' about ' . e((string) $dest['name']) : '' ?> yet</h3>
-        <p class="muted" style="margin:0 0 12px">This wall only grows when somebody who went writes one line. If something nearly ruined your trip, yours is the
-          first one the next traveler reads.</p>
-        <a class="btn btn-accent" href="#ruined-text">Write the first warning</a>
+        <h3 style="margin-top:0">Did something nearly ruin your trip<?= $dest ? ' to ' . e((string) $dest['name']) : '' ?>?</h3>
+        <p class="muted" style="margin:0 0 12px">One line is enough. It goes to the next traveler heading there.</p>
+        <a class="btn btn-accent" href="#ruined-text">Write a warning</a>
       </div>
     <?php else: ?>
       <p class="hint" style="margin:0 0 10px"><?= (int) $memberTotal ?> <?= $memberTotal === 1 ? 'warning' : 'warnings' ?> from travelers so far.</p>

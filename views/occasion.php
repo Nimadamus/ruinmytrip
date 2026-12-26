@@ -91,8 +91,8 @@ $here = '/e/' . $o['slug'];
         <p class="hint">Matched here: anyone in <?= e($city) ?> between <?= e(date('j F', strtotime($o['from']))) ?> and <?= e(date('j F', strtotime($o['to']))) ?>.</p>
       <?php else: ?>
         <div class="callout">
-          <b>Be the first traveler heading to <?= e($city) ?> for <?= e((string) $o['short']) ?>.</b>
-          Add your dates and you are who everybody planning this finds. The moment somebody posts dates that
+          <b>Heading to <?= e($city) ?> for <?= e((string) $o['short']) ?>?</b>
+          Add your dates. The moment somebody posts dates that
           overlap yours, we tell you. Matched here: anyone in <?= e($city) ?> between <?= e(date('j F', strtotime($o['from']))) ?>
           and <?= e(date('j F', strtotime($o['to']))) ?>.
           <p style="margin:10px 0 0"><a class="btn btn-accent" data-cta="occ_trip" href="<?= e($links['trip']) ?>">Add my trip</a></p>

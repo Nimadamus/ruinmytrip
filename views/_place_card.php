@@ -49,11 +49,6 @@ $meta   = array_filter([
         <strong><?= e(number_format($rating, 1)) ?></strong>
         <span class="muted">&middot; <?= $count ?> <?= $count === 1 ? 'review' : 'reviews' ?></span>
       </p>
-    <?php else: ?>
-      <?php /* No traveler has written about this yet, and the card says so rather than leaving a
-               gap that reads like a missing rating. It is also the most useful thing we can tell
-               somebody who has been there. */ ?>
-      <p class="hint" style="margin:0">Been here? Help the next traveler</p>
     <?php endif; ?>
 
     <?php if (!empty($cardActions)): ?>

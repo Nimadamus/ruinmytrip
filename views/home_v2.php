@@ -1,45 +1,34 @@
 <?php
 /**
- * The redesigned home page (app/design_v2.php, surface "home"). Same controller, title,
- * description and structured data as views/home.php; only the body differs.
+ * The home page (app/design_v2.php, surface "home"). Rebuilt 2026-12-26 around the one thing people
+ * came from search for: what a trip really costs before you book it. Order: search and four tools,
+ * hotel tax for a sample stay, the 2027 changes, cruise gratuities and port fees, city warnings,
+ * our labelled reviews, cities, then travel buddies as a secondary tool.
  *
- * The hero says why the site exists and offers the three first actions (warn, explore, find people);
- * then official reviews, places to rate, cities, the travel map, and the questions travelers are
- * asking. Every count is a count of rows; an empty one is not shown.
+ * Every figure is read from the same data the tool page prints (app/tourist_tax.php,
+ * app/tax_study.php, app/cruise_tips.php, app/cruise_fees.php), so the two can never disagree.
+ * A section with no rows is left out; nothing here asks a stranger to fill an empty box.
  *
- * @var list<array> $v2Places @var list<array> $v2Cities @var int $v2CityCount @var int $stat_places
- * @var int $stat_community_reviews @var list<array> $v2Reviews @var list<array> $goingSoon
+ * @var list<array> $v2Cities @var int $v2CityCount @var int $stat_places
+ * @var list<array> $v2Reviews @var list<array> $v2Official @var list<array> $v2Notes
  */
-?>
-<?php
-/* 2026-11-25 hero (Nima's approved mockup): the promise, one search, four doors (warnings,
-   destinations, reviews, travel buddies), the popular cities with their own photographs, and what
-   the site stands for, all inside the first desktop screen over the Santorini photograph. Every
-   number shown is a count of rows; a city with nothing counted yet shows no number at all.
-   The three first actions that lived in the hero (warn in one sentence, official scam chips, find
-   people) moved to the band right under it, unchanged. */
-$h3Scams = rmt_city_scams_all();
-$h3ScamSlugs = array_keys($h3Scams);
-$h3Scam = $h3ScamSlugs ? q_all('SELECT slug, name FROM destinations WHERE slug IN (' . implode(',', array_fill(0, count($h3ScamSlugs), '?')) . ') ORDER BY name', $h3ScamSlugs) : [];
-$hxFirst = ['santorini-greece', 'bangkok-thailand', 'lisbon-portugal', 'barcelona-spain', 'cancun-mexico', 'rome-italy'];
-$hxRows = q_all("SELECT d.slug, d.name, d.country, d.hero_url,
-                        (SELECT COUNT(*) FROM places p WHERE p.destination_id = d.id AND p.status = 'active') places
-                   FROM destinations d WHERE d.hero_url IS NOT NULL AND d.hero_url <> ''
-               ORDER BY CASE WHEN d.slug IN ('santorini-greece','bangkok-thailand','lisbon-portugal','barcelona-spain','cancun-mexico','rome-italy') THEN 0 ELSE 1 END,
-                        places DESC, d.name LIMIT 40");
-usort($hxRows, static function (array $x, array $y) use ($hxFirst): int {
-    $ix = array_search($x['slug'], $hxFirst, true); $iy = array_search($y['slug'], $hxFirst, true);
-    $ix = $ix === false ? 99 : $ix; $iy = $iy === false ? 99 : $iy;
-    return $ix <=> $iy ?: ((int) $y['places'] <=> (int) $x['places']);
-});
-$hxDests = array_slice($hxRows, 0, 12);
-/* Phase 1 (app/phase1.php): the anti trap promise, one search, quick start pills, a three part value
-   strip and the six cities with the most published warnings. Counts and previews are the warnings
-   the city pages show; a city with none is not listed. The social bands below wait for their flags. */
-$p1Home = function_exists('rmt_phase1_on') && rmt_phase1_on();
-$p1Top = $p1Home ? rmt_p1_top_cities(6) : [];
-$p1Going = !$p1Home || rmt_social_on('going');
-$p1Trim = $p1Home && rmt_p1_trim_links(); /* sections that carry internal links stay unless trimming is approved */
+$p1Top = function_exists('rmt_p1_top_cities') ? rmt_p1_top_cities(6) : [];
+$p1Going = !function_exists('rmt_phase1_on') || !rmt_phase1_on() || rmt_social_on('going');
+
+$rxStay = array_slice(rmt_tt_compare(), 0, 6);
+$rxPick = ['amsterdam', 'vienna', 'barcelona', 'glasgow', 'aberdeen', 'cardiff'];
+$rx27 = array_values(array_filter(rmt_tt27_rows(), static fn(array $r): bool => $r['date'] !== '' && in_array($r['key'], $rxPick, true)));
+usort($rx27, static fn(array $a, array $b): int => strcmp($a['date'], $b['date']) ?: strcmp($a['city'], $b['city']));
+$rxDay = static fn(string $d): string => date('j F Y', (int) strtotime($d));
+
+/* Every city page the home page links: the photo grid shows some, the row of names the rest. */
+$rxScam = array_keys(rmt_city_scams_all());
+$rxSlugs = array_values(array_unique(array_merge(
+    ['santorini-greece', 'bangkok-thailand', 'lisbon-portugal', 'barcelona-spain', 'cancun-mexico', 'rome-italy'],
+    array_column($featuredCities ?? [], 'slug'), array_slice($rxScam, 0, 12))));
+$rxShown = array_merge(array_column($v2Cities, 'slug'), array_column($p1Top, 'slug'));
+$rxSlugs = array_values(array_diff($rxSlugs, $rxShown));
+$rxMore = $rxSlugs ? q_all('SELECT slug, name FROM destinations WHERE slug IN (' . implode(',', array_fill(0, count($rxSlugs), '?')) . ') ORDER BY name', $rxSlugs) : [];
 $hxIco = [
   'warn'   => '<path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/>',
   'pin'    => '<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/>',
@@ -49,79 +38,127 @@ $hxIco = [
   'shield' => '<path d="M12 3 19 6v6c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V6l7-3z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
   'check'  => '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.3 9.4"/>',
   'bolt'   => '<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12l1-8z"/>',
+  'calc'   => '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+  'cal'    => '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  'ship'   => '<path d="M4 14.5 12 12l8 2.5-2 5H6l-2-5z"/><path d="M7 13.4V8h10v5.4"/><path d="M12 8V4.5"/><path d="M3 21.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/>',
   'plane'  => '<path d="M21 4.5c-.9-.9-2.3-.9-3.2 0L14 8.3 5.6 5.8 4 7.4l6.6 4.1-3.4 3.4-2.6-.4L3.4 15.7l3.4 1.5 1.5 3.4 1.2-1.2-.4-2.6 3.4-3.4 4.1 6.6 1.6-1.6-2.5-8.4 3.8-3.8c.9-.9.9-2.3 0-3.2z"/>',
 ];
 $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" width="' . $s . '" height="' . $s . '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $hxIco[$k] . '</svg>';
 ?>
-<section class="v2-hx" aria-labelledby="hx-title">
+<section class="v2-hx rx-hero" aria-labelledby="hx-title">
   <div class="wrap v2-hx-in">
     <div class="v2-hx-top">
-      <p class="v2-hx-eyebrow">Travel reviews &amp; meetups</p>
-      <?php if ($p1Home): ?>
-      <h1 class="v2-hx-h1 p1-hx-h1" id="hx-title">Know what to expect. <span class="v2-hx-accent">Meet people there.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
-      <p class="v2-hx-lede">Read reviews, spot hidden fees and find people traveling on your dates. Back home? Share what surprised you.</p>
-      <?php else: ?>
-      <h1 class="v2-hx-h1" id="hx-title">Find out what could ruin <br class="v2-hx-br">your trip, <span class="v2-hx-accent">before it does.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
-      <p class="v2-hx-lede">The tourist traps, hidden fees and travel scams travelers wish somebody had warned them about. Read real reviews, real warnings and real experiences so you can travel smarter, safer and better prepared.</p>
-      <?php endif; ?>
+      <p class="v2-hx-eyebrow">Fees, taxes &amp; traps, checked</p>
+      <h1 class="v2-hx-h1 p1-hx-h1" id="hx-title">Avoid hidden travel fees, tourist taxes <span class="v2-hx-accent">and traps.<svg class="v2-hx-swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13.5C70 5 175 2.5 296 8.5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></h1>
+      <p class="v2-hx-lede">Check your hotel tax, cruise gratuities, port fees and the scams reported in your city before you pay. Every rate links to its source.</p>
       <form class="v2-hx-search" action="<?= e(url('search')) ?>" method="get" role="search"
             data-suggest-url="<?= e(url('suggest')) ?>" data-suggest-click="<?= e(url('suggest/click')) ?>">
         <svg class="v2-hx-search-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <label class="sr-only" for="v2-home-q"><?= $p1Home ? 'Where are you going?' : 'Search a city, country or place' ?></label>
-        <input type="search" name="q" id="v2-home-q" placeholder="<?= $p1Home ? 'Find a city' : 'Search a city, country or place' ?>" autocomplete="off">
+        <label class="sr-only" for="v2-home-q">Where are you going?</label>
+        <input type="search" name="q" id="v2-home-q" placeholder="Where are you going?" autocomplete="off">
         <button class="v2-hx-search-btn" type="submit">Search <?= $hxSvg('arrow', 20) ?></button>
       </form>
-      <?php if ($p1Home && $p1Top): ?>
-      <ul class="p1-pills" aria-label="Quick start">
-        <?php foreach (array_slice($p1Top, 0, 5) as $pc): ?><li><a href="<?= e(url('d/' . $pc['slug']) . '#warnings') ?>" data-cta="home_pill"><?= e((string) $pc['name']) ?></a></li><?php endforeach; ?>
-      </ul>
-      <?php endif; ?>
     </div>
-
-    <?php if ($p1Home): ?>
-    <?php if (rmt_social_on('meetups')): ?>
-    <ul class="v2-hx-cards p1-value" aria-label="Travel community">
+    <ul class="v2-hx-cards rx-tools" aria-label="Tools">
       <?php foreach ([
-        ['reviews', 'home_card_reviews', 'star', 'rev', 'Read travel reviews', 'Check what went wrong and what was worth it.'],
-        ['meetups', 'home_meetups', 'people', 'dest', 'Find a meetup', 'Look for a walk or host a coffee meetup.'],
-        ['hosts-locals', 'home_locals', 'pin', 'warn', 'Meet locals', 'Find local tips or offer to show someone around.'],
+        ['tourist-tax-calculator', 'home_tax', 'calc', 'rev', 'Hotel & tourist tax calculator', 'What the city adds to your room bill.'],
+        ['tourist-tax-2027', 'home_tax_changes', 'cal', 'dest', '2027 fee changes', 'New and rising tourist taxes, with dates.'],
+        ['cruise-gratuities', 'home_cruise_tips', 'ship', 'bud', 'Cruise gratuities & port fees', 'Daily tips by line, plus port charges.'],
+        ['ruined', 'home_warn', 'warn', 'warn', 'City trap warnings', 'Scams, tourist traps and surprise costs.'],
       ] as [$path, $cta, $icon, $tone, $label, $detail]): ?>
         <li><a class="v2-hx-card v2-hx-card-<?= e($tone) ?>" href="<?= e(url($path)) ?>" data-cta="<?= e($cta) ?>">
-          <span class="v2-hx-card-ico"><?= $hxSvg($icon, 40) ?></span>
+          <span class="v2-hx-card-ico"><?= $hxSvg($icon, 36) ?></span>
           <span class="v2-hx-card-txt"><b><?= e($label) ?></b><span><?= e($detail) ?></span></span>
         </a></li>
       <?php endforeach; ?>
     </ul>
-    <nav class="trip-shortcuts" aria-label="Before booking">
-      <a data-cta="home_tax" href="<?= e(url('tourist-tax-calculator')) ?>">Calculate hotel taxes</a>
-      <a data-cta="home_warn" href="<?= e(url('ruined')) ?>">Check travel warnings</a>
-      <a data-cta="home_explore" href="<?= e(url('explore')) ?>">Start a city checklist</a>
-    </nav>
-    <?php else: ?>
-    <ul class="v2-hx-cards p1-value">
-      <li><a href="<?= e(url('tourist-tax-calculator')) ?>" data-cta="home_tax" class="v2-hx-card v2-hx-card-warn">
-        <span class="v2-hx-card-ico"><?= $hxSvg('bolt', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Calculate hotel taxes</b><span>Estimate the tax for your stay.</span></span></a></li>
-      <li><a href="<?= e(url('ruined')) ?>" data-cta="home_warn" class="v2-hx-card v2-hx-card-dest">
-        <span class="v2-hx-card-ico"><?= $hxSvg('shield', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Check travel warnings</b><span>Read sourced advice and traveler reports.</span></span></a></li>
-      <li><a href="<?= e(url('explore')) ?>" data-cta="home_explore" class="v2-hx-card v2-hx-card-rev">
-        <span class="v2-hx-card-ico"><?= $hxSvg('check', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Start a city checklist</b><span>Pick a destination and save the tips you need.</span></span></a></li>
-    </ul>
+  </div>
+</section>
+<script src="<?= e(rmt_asset('assets/js/home-hero.js')) ?>" defer></script>
 
-    <?php endif; ?>
-    <?php if ($p1Top): ?>
-    <div class="v2-hx-pop p1-top">
-      <div class="v2-hx-pop-head">
-        <h2 id="hx-pop"><span class="v2-hx-plane"><?= $hxSvg('warn', 26) ?></span>Know before you go</h2>
-        <a href="<?= e(url('explore')) ?>" data-cta="home_dest_all">Explore cities <?= $hxSvg('arrow', 16) ?></a>
+<section class="v2-section" aria-labelledby="rx-tax">
+  <div class="wrap">
+    <div class="v2-sec-head"><div>
+      <h2 class="v2-h2" id="rx-tax">What will the city add to your hotel bill?</h2>
+      <p class="v2-sub">Pick a city. We work out the tax for four nights, two people and one room at 200 a night, and you can change all of it.</p>
+    </div></div>
+    <form class="rx-quick" method="get" action="<?= e(url('tourist-tax-calculator')) ?>">
+      <label class="sr-only" for="rx-city">City</label>
+      <select id="rx-city" name="city" required>
+        <option value="">Choose a city</option>
+        <?php $rxAll = rmt_tt_cities(); uasort($rxAll, static fn(array $a, array $b): int => strcmp($a['name'], $b['name']));
+        foreach ($rxAll as $k => $c): ?><option value="<?= e((string) $k) ?>"><?= e($c['name']) ?></option><?php endforeach; ?>
+      </select>
+      <input type="hidden" name="nights" value="4"><input type="hidden" name="people" value="2"><input type="hidden" name="price" value="200">
+      <button class="v2-btn v2-btn-primary" type="submit" data-cta="home_tax_quick">Work out my tax</button>
+    </form>
+    <div class="rx-two">
+      <div class="rx-panel">
+        <h3>Same stay, very different tax</h3>
+        <p class="rx-note">Four nights, two adults, one room at €200 a night. Four star rate where the city charges by stars.</p>
+        <table class="rx-table"><thead><tr><th scope="col">City</th><th scope="col" class="num">Now</th><th scope="col" class="num">2027</th></tr></thead><tbody>
+        <?php foreach ($rxStay as $r): ?>
+          <tr><th scope="row"><a href="<?= e(url('tourist-tax-calculator?city=' . $r['key'])) ?>" rel="nofollow" data-cta="home_tax_city"><?= e($r['name']) ?></a></th>
+            <td class="num"><?= e(rmt_tt_money($r['now'], 'EUR')) ?></td>
+            <td class="num<?= $r['next'] !== null ? ' rx-up' : '' ?>"><?= $r['next'] !== null ? e(rmt_tt_money((float) $r['next'], 'EUR')) . (stripos((string) $r['status'], 'estimate') !== false ? ' (estimate)' : '') : 'No change listed' ?></td></tr>
+        <?php endforeach; ?>
+        </tbody></table>
+        <a class="v2-link" href="<?= e(url('tourist-tax-calculator')) ?>" data-cta="home_tax">All <?= count($rxAll) ?> cities and their sources →</a>
       </div>
-      <nav class="trip-shortcuts" aria-label="Plan your trip">
-        <a data-cta="home_rate" href="<?= e(url('review/new?src=home')) ?>">Review a place</a>
-        <a data-cta="home_tax_changes" href="<?= e(url('tourist-tax-2027')) ?>">Check 2027 changes</a>
-        <?php if ($p1Going): ?><a data-cta="home_buddy_dates" href="<?= e(url('buddies')) ?>">Find a travel buddy</a><?php endif; ?>
-      </nav>
+      <?php if ($rx27): ?>
+      <div class="rx-panel">
+        <h3>What changes in 2027</h3>
+        <p class="rx-note">From official city and government pages, checked <?= e($rxDay(rmt_tt27_checked())) ?>.</p>
+        <ul class="rx-changes">
+        <?php foreach ($rx27 as $r): ?>
+          <li><span class="rx-when"><?= e($rxDay($r['date'])) ?></span>
+            <b><?php if ($r['note']): ?><a href="<?= e(url('blog/' . $r['note'])) ?>" data-cta="home_note"><?= e($r['city']) ?></a><?php else: ?><?= e($r['city']) ?><?php endif; ?><?= $r['new'] ? ' <span class="rx-new">New</span>' : '' ?></b>
+            <span><?= $r['new'] ? '' : e($r['rate_2026']) . ' becomes ' ?><?= e($r['rate_2027']) ?></span></li>
+        <?php endforeach; ?>
+        </ul>
+        <a class="v2-link" href="<?= e(url('tourist-tax-2027')) ?>" data-cta="home_tax_changes">Every 2027 change →</a>
+      </div>
+      <?php endif; ?>
+    </div>
+  </div>
+</section>
+
+<section class="v2-section v2-section-tint" aria-labelledby="rx-cruise">
+  <div class="wrap">
+    <div class="v2-sec-head"><div>
+      <h2 class="v2-h2" id="rx-cruise">What a cruise adds after the fare</h2>
+      <p class="v2-sub">From the cruise lines and port authorities, read <?= e($rxDay(RMT_CRUISE_TIPS_READ)) ?>.</p>
+    </div><a class="v2-link" href="<?= e(url('cruise-planner')) ?>" data-cta="home_cruise_planner">Cruise checklist planner →</a></div>
+    <div class="rx-two">
+      <div class="rx-panel">
+        <h3>Automatic gratuities, standard cabin</h3>
+        <table class="rx-table"><thead><tr><th scope="col">Cruise line</th><th scope="col" class="num">Per person, per day</th><th scope="col" class="num">Two people, 7 nights</th></tr></thead><tbody>
+        <?php foreach (RMT_CRUISE_TIPS as $line): $rate = (float) $line['tiers'][count($line['tiers']) - 1][1]; ?>
+          <tr><th scope="row"><?= e($line['name']) ?></th><td class="num"><?= e(rmt_tips_money($rate)) ?></td><td class="num"><?= e(rmt_tips_money(rmt_tips_total($rate, 2, 7))) ?></td></tr>
+        <?php endforeach; ?>
+        </tbody></table>
+        <a class="v2-link" href="<?= e(url('cruise-gratuities')) ?>" data-cta="home_cruise_tips">Work out your cruise →</a>
+      </div>
+      <div class="rx-panel">
+        <h3>Port and passenger fees</h3>
+        <table class="rx-table"><thead><tr><th scope="col">Where</th><th scope="col" class="num">Fee</th></tr></thead><tbody>
+        <?php foreach (RMT_CRUISE_FEES as $f): ?>
+          <tr><th scope="row"><?= e($f['place']) ?><small><?= e($f['rows'][0][0]) ?>, <?= e($f['unit']) ?></small></th><td class="num"><?= e($f['rows'][0][1]) ?></td></tr>
+        <?php endforeach; ?>
+        </tbody></table>
+        <a class="v2-link" href="<?= e(url('cruise-port-fees')) ?>" data-cta="home_port_fees">Every port fee and its source →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php if ($p1Top): ?>
+<section class="rx-dark" aria-labelledby="rx-traps">
+  <div class="wrap">
+    <div class="v2-sec-head"><div>
+      <h2 class="v2-h2 v2-on-dark" id="rx-traps">Know before you go</h2>
+      <p class="v2-sub">Published warnings about scams, fees and local rules, city by city.</p>
+    </div><a class="v2-link" href="<?= e(url('ruined')) ?>" data-cta="home_warn">All travel warnings →</a></div>
       <ul class="p1-top-grid">
         <?php foreach ($p1Top as $i => $pc):
           $pSet = function_exists('rmt_media_srcset') ? rmt_media_srcset((string) $pc['hero_url']) : '';
@@ -138,132 +175,18 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
         </li>
         <?php endforeach; ?>
       </ul>
-      <?php /* SEO protection: every city the old Popular Destinations row linked to keeps its home page
-               link (owner, 2026-11-27). Gone only once RMT_P1_TRIM_LINKS is approved. */
-      $p1MoreDests = $p1Trim ? [] : array_values(array_filter($hxDests, static fn(array $d): bool => !in_array((string) $d['slug'], array_column($p1Top, 'slug'), true)));
-      if ($p1MoreDests): ?>
-      <p class="p1-more-dests"><span>More destinations:</span><?php foreach ($p1MoreDests as $d): ?> <a class="v2-chip v2-chip-sm" href="<?= e(url('d/' . $d['slug'])) ?>" data-cta="home_city"><?= e((string) $d['name']) ?></a><?php endforeach; ?></p>
-      <?php endif; ?>
-    </div>
-    <?php endif; ?>
-    <?php else: ?>
-    <ul class="v2-hx-cards">
-      <li><a class="v2-hx-card v2-hx-card-warn" href="<?= e(url('ruined')) ?>" data-cta="home_card_warn">
-        <span class="v2-hx-card-ico"><?= $hxSvg('warn', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Travel Warnings</b><span>Real traveler alerts, scams and things to avoid.</span></span>
-        <span class="v2-hx-card-go"><?= $hxSvg('arrow', 14) ?></span></a></li>
-      <li><a class="v2-hx-card v2-hx-card-dest" href="<?= e(url('explore')) ?>" data-cta="home_explore">
-        <span class="v2-hx-card-ico"><?= $hxSvg('pin', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Explore Destinations</b><span><?php if ($stat_places > 0): ?><?= number_format($stat_places) ?> places with costs, reviews, tips and advice.<?php else: ?>Cities with costs, reviews, tips and advice.<?php endif; ?></span></span>
-        <span class="v2-hx-card-go"><?= $hxSvg('arrow', 14) ?></span></a></li>
-      <li><a class="v2-hx-card v2-hx-card-rev" href="<?= e(url('reviews')) ?>" data-cta="home_card_reviews">
-        <span class="v2-hx-card-ico"><?= $hxSvg('star', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Read Reviews</b><span>Honest, unfiltered experiences from real travelers.</span></span>
-        <span class="v2-hx-card-go"><?= $hxSvg('arrow', 14) ?></span></a></li>
-      <li><a class="v2-hx-card v2-hx-card-bud" href="<?= e(url('buddies')) ?>" data-cta="home_card_buddies">
-        <span class="v2-hx-card-ico"><?= $hxSvg('people', 40) ?></span>
-        <span class="v2-hx-card-txt"><b>Find Travel Buddies</b><span>Connect with like-minded travelers for your next trip.</span></span>
-        <span class="v2-hx-card-go"><?= $hxSvg('arrow', 14) ?></span></a></li>
-    </ul>
-
-    <?php if ($hxDests): ?>
-    <div class="v2-hx-pop">
-      <div class="v2-hx-pop-head">
-        <h2 id="hx-pop"><span class="v2-hx-plane"><?= $hxSvg('plane', 26) ?></span>Popular Destinations</h2>
-        <a href="<?= e(url('explore')) ?>" data-cta="home_dest_all">Explore All Destinations <?= $hxSvg('arrow', 16) ?></a>
-      </div>
-      <div class="v2-hx-car">
-        <button type="button" class="v2-hx-car-btn v2-hx-car-prev" aria-label="Previous destinations" aria-controls="hx-track" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
-        <ul class="v2-hx-track" id="hx-track" aria-labelledby="hx-pop">
-          <?php foreach ($hxDests as $i => $d):
-            $dSet = function_exists('rmt_media_srcset') ? rmt_media_srcset((string) $d['hero_url']) : '';
-            $dSrc = $dSet !== '' ? (string) strtok($dSet, ' ') : abs_url((string) $d['hero_url']);
-            $dScams = isset($h3Scams[$d['slug']]) ? count($h3Scams[$d['slug']]['items']) : 0;
-            $dMeta = [];
-            if ((int) $d['places'] > 0) $dMeta[] = number_format((int) $d['places']) . ' ' . ((int) $d['places'] === 1 ? 'place' : 'places');
-            if ($dScams > 0) $dMeta[] = $dScams . ' scam ' . ($dScams === 1 ? 'alert' : 'alerts'); ?>
-          <li><a class="v2-hx-dest" href="<?= e(url('d/' . $d['slug'])) ?>" data-cta="home_city">
-            <img src="<?= e($dSrc) ?>"<?php if ($dSet !== ''): ?> srcset="<?= e($dSet) ?>" sizes="(max-width: 700px) 46vw, 240px"<?php endif; ?> alt="" width="240" height="180" loading="<?= $i < 6 ? 'eager' : 'lazy' ?>" decoding="async">
-            <span class="v2-hx-dest-txt"><b><?= e((string) $d['name']) ?></b><?php if ((string) $d['country'] !== ''): ?><span><?= e((string) $d['country']) ?></span><?php endif; ?><?php if ($dMeta): ?><small><?= e(implode(' · ', $dMeta)) ?></small><?php endif; ?></span></a></li>
-          <?php endforeach; ?>
-        </ul>
-        <button type="button" class="v2-hx-car-btn v2-hx-car-next" aria-label="More destinations" aria-controls="hx-track" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
-      </div>
-    </div>
-    <?php endif; ?>
-
-    <ul class="v2-hx-benefits" aria-label="Why RuinMyTrip">
-      <li><?= $hxSvg('shield', 30) ?>Real Traveler Insights</li>
-      <li><?= $hxSvg('check', 30) ?>Scam &amp; Fee Alerts</li>
-      <li><?= $hxSvg('people', 30) ?>A Global Travel Community</li>
-      <li><?= $hxSvg('bolt', 30) ?>Travel Smarter, Not Sorrier</li>
-    </ul>
-    <?php endif; ?>
+    <p class="rx-report">Caught by a fee or a scam that is not listed? <a href="<?= e(url('report-a-trap')) ?>" data-cta="home_report">Report a trap</a> and the next traveler sees it.</p>
   </div>
 </section>
-<script src="<?= e(rmt_asset('assets/js/home-hero.js')) ?>" defer></script>
-
-<section class="v2-hero v2-home3-acts" aria-label="Warn, explore, find people">
-  <div class="wrap">
-    <div class="v2-act3<?= $p1Trim ? ' p1-act-one' : '' ?>">
-<?php if (!$p1Trim): ?>
-      <section class="v2-act v2-act-warn" aria-labelledby="act-warn">
-        <span class="v2-act-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></svg></span>
-        <h2 id="act-warn">Warn the next traveler</h2>
-        <p>What nearly ruined your trip? One sentence is enough to save somebody else the same mistake.</p>
-        <form method="get" action="<?= e(url('review/new')) ?>" class="v2-act-form">
-          <input type="hidden" name="src" value="home_warn">
-          <label class="sr-only" for="act-warn-text">What nearly ruined your trip</label>
-          <textarea id="act-warn-text" name="ruined" rows="2" maxlength="280" required placeholder="The taxi that charged triple. The hotel that lied about the pool."></textarea>
-          <button class="v2-btn v2-btn-accent" type="submit" data-cta="home_warn">Warn the next traveler</button>
-        </form>
-        <p class="v2-act-note">No account needed to start. <a href="<?= e(url('ruined')) ?>">Read the warnings</a></p>
-      </section>
 <?php endif; ?>
-
-      <section class="v2-act" aria-labelledby="act-explore">
-        <span class="v2-act-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/></svg></span>
-        <h2 id="act-explore">Explore a destination</h2>
-        <p><?php if ($stat_places > 0): ?><?= number_format($stat_places) ?> places in <?= (int) $v2CityCount ?> cities, with costs, honest reviews<?php else: ?>Cities with costs, honest reviews<?php endif; ?> and, for these cities, the scams official travel advice warns about:</p>
-        <?php if ($h3Scam): ?>
-          <div class="v2-act-chips"><?php foreach (array_slice($h3Scam, 0, 8) as $c): ?><a href="<?= e(url('d/' . $c['slug']) . '#scams') ?>" data-cta="home_scams"><?= e((string) $c['name']) ?></a><?php endforeach; ?></div>
-        <?php endif; ?>
-        <a class="v2-btn v2-btn-glass v2-act-btn" href="<?= e(url('explore')) ?>" data-cta="home_explore">See every city</a>
-      </section>
-
-<?php if ($p1Going): ?>
-      <section class="v2-act" aria-labelledby="act-find">
-        <span class="v2-act-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.3.3 4 2 4.5 5"/></svg></span>
-        <h2 id="act-find">Find travel companions</h2>
-        <p>See who is going where you are going, on your dates. Nobody can message you until you both say yes.</p>
-        <form method="get" action="<?= e(url('buddies')) ?>" class="v2-act-form v2-act-form-row">
-          <label class="sr-only" for="act-find-where">Where are you going</label>
-          <input id="act-find-where" type="text" name="where" placeholder="City or country" autocomplete="off">
-          <button class="v2-btn v2-btn-primary" type="submit" data-cta="home_find">Find people</button>
-        </form>
-        <p class="v2-act-note">Going somewhere? <a href="<?= e(url('plan?cta=home_plan')) ?>" data-cta="home_plan">Post your dates</a> and travelers on the same dates can find you.</p>
-      </section>
-<?php endif; ?>
-    </div>
-
-    <ul class="v2-why v2-why-row" aria-label="What we promise">
-      <li><span class="v2-why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></svg></span><span><b>What went wrong is the point</b>A one star review that explains itself is as welcome as a rave. Nothing is removed for being critical.</span></li>
-      <li><span class="v2-why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg></span><span><b>Nobody can buy a rating</b>No business can pay for a better score, a higher spot or a deleted review.</span></li>
-      <li><span class="v2-why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v6c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V6l7-3z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><span><b>Ours and yours, kept apart</b>Our Official Reviews are always labelled and never counted in traveler ratings.</span></li>
-    </ul>
-    <?php if (!current_user()): ?>
-      <p class="v2-hero-join">A free account keeps your warnings, reviews, trips and travel map together. <a href="<?= e(url('register?src=home_hero')) ?>" data-cta="home_join">Join free</a></p>
-    <?php endif; ?>
-  </div>
-</section>
 
 <?php if (!empty($v2Official)): ?>
 <section class="v2-section v2-section-proof">
   <div class="wrap">
     <div class="v2-sec-head">
       <div>
-        <h2 class="v2-h2">Read before you go</h2>
-        <p class="v2-sub">A few of our Official Reviews, written from official sources and labelled as ours. Traveler reviews are only just starting, so yours could be the first on a place.</p>
+        <h2 class="v2-h2">Is it worth the ticket?</h2>
+        <p class="v2-sub">Our own reviews, written from official sources and labelled as ours.</p>
       </div>
       <a class="v2-link" href="<?= e(url('editorial-policy')) ?>">How we write these →</a>
     </div>
@@ -282,47 +205,11 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
       <?php endforeach; ?>
     </div>
     <?php if (!empty($v2Notes)): ?>
-      <p class="v2-sub" style="margin:18px 0 0">New 2026 notes:
+      <p class="v2-sub" style="margin:18px 0 0">New notes:
         <?php foreach ($v2Notes as $ni => $vn): ?><?= $ni ? ' · ' : ' ' ?><a href="<?= e(url('blog/' . $vn['slug'])) ?>" data-cta="home_note"><?= e((string) $vn['title']) ?></a><?php endforeach; ?>
-        · <a class="v2-link" href="<?= e(url('blog')) ?>">All 2026 notes →</a>
+        · <a class="v2-link" href="<?= e(url('blog')) ?>">All notes →</a>
       </p>
     <?php endif; ?>
-  </div>
-</section>
-<?php endif; ?>
-
-<?php if ($v2Places): ?>
-<section class="v2-section" id="rate">
-  <div class="wrap">
-    <div class="v2-sec-head">
-      <div>
-        <h2 class="v2-h2">Been somewhere lately?</h2>
-        <p class="v2-sub">Tap the stars. No account needed to start, and nothing is lost if you join halfway.</p>
-      </div>
-      <a class="v2-link" href="<?= e(url('review/new?src=home')) ?>" data-cta="home_rate">Rate any place →</a>
-    </div>
-    <div class="v2-rate-grid">
-      <?php foreach ($v2Places as $pl): $plId = (int) $pl['id']; $plN = (int) $pl['traveler_reviews']; ?>
-        <article class="v2-rate-card">
-          <a class="v2-rate-media" href="<?= e(url('p/' . $pl['slug'])) ?>" data-cta="home_place" tabindex="-1" aria-hidden="true"
-             style="background-image:url('<?php $plSet = function_exists('rmt_media_srcset') ? rmt_media_srcset((string) $pl['hero_url']) : ''; /* the 480px copy: the card is never wider */
-                echo e($plSet !== '' ? (string) strtok($plSet, ' ') : abs_url((string) $pl['hero_url'])); ?>')">
-            <span class="v2-rate-glyph"><?= rmt_design_type_glyph((string) $pl['type']) ?></span>
-          </a>
-          <div class="v2-rate-body">
-            <p class="v2-rate-meta"><?= e(rmt_place_type_label((string) $pl['type'])) ?> · <?= e((string) $pl['dest_name']) ?></p>
-            <h3 class="v2-rate-name"><a href="<?= e(url('p/' . $pl['slug'])) ?>" data-cta="home_place"><?= e((string) $pl['name']) ?></a></h3>
-            <div class="v2-stars" role="group" aria-label="Rate <?= e((string) $pl['name']) ?>">
-              <?php for ($s = 1; $s <= 5; $s++): ?>
-                <a href="<?= e(url('review/new?place=' . $plId . '&rating=' . $s . '&src=home')) ?>" data-cta="home_rate"
-                   rel="nofollow" aria-label="<?= $s ?> <?= $s === 1 ? 'star' : 'stars' ?>">★</a>
-              <?php endfor; ?>
-            </div>
-            <p class="v2-rate-note"><?php if ($plN > 0): ?><?= number_format((float) $pl['traveler_avg'], 1) ?> from <?= $plN ?> <?= $plN === 1 ? 'traveler' : 'travelers' ?><?php else: ?>Be the first traveler to review it<?php endif; ?></p>
-          </div>
-        </article>
-      <?php endforeach; ?>
-    </div>
   </div>
 </section>
 <?php endif; ?>
@@ -331,10 +218,10 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
   <div class="wrap">
     <div class="v2-sec-head">
       <div>
-        <h2 class="v2-h2">Cities to explore</h2>
-        <?php if ($stat_places > 0): ?><p class="v2-sub"><?= number_format($stat_places) ?> places in <?= (int) $v2CityCount ?> cities, every one on the map with directions.</p><?php endif; ?>
+        <h2 class="v2-h2">Check your city</h2>
+        <?php if ($stat_places > 0): ?><p class="v2-sub"><?= number_format($stat_places) ?> places in <?= (int) $v2CityCount ?> cities, with prices, opening hours and warnings.</p><?php endif; ?>
       </div>
-      <a class="v2-link" href="<?= e(url('explore')) ?>">All <?= (int) $v2CityCount ?> cities →</a>
+      <a class="v2-link" href="<?= e(url('explore')) ?>" data-cta="home_explore">All <?= (int) $v2CityCount ?> cities →</a>
     </div>
     <div class="v2-city-grid">
       <?php foreach ($v2Cities as $i => $c): ?>
@@ -348,105 +235,14 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
         </a>
       <?php endforeach; ?>
     </div>
-    <?php /* The city and travelers pages the current home page links, so none of them loses its home link. */
-      $v2Shown = array_column($v2Cities, 'slug');
-      $v2More = array_values(array_filter($featuredCities ?? [], static fn(array $c): bool => !in_array($c['slug'], $v2Shown, true))); ?>
-    <?php if ($v2More): ?>
-      <div class="v2-chips v2-chips-wrap v2-home-chips"><?php foreach ($v2More as $c): ?><a class="v2-chip v2-chip-sm" href="<?= e(url('d/' . $c['slug'])) ?>" data-cta="home_city"><?= e((string) $c['name']) ?></a><?php endforeach; ?></div>
+    <?php if ($rxMore): ?>
+      <div class="v2-chips v2-chips-wrap v2-home-chips"><?php foreach ($rxMore as $c): ?><a class="v2-chip v2-chip-sm" href="<?= e(url('d/' . $c['slug'])) ?>" data-cta="home_city"><?= e((string) $c['name']) ?></a><?php endforeach; ?></div>
     <?php endif; ?>
   </div>
 </section>
-
-<section class="v2-hero v2-map-band" aria-labelledby="map-band-h">
-  <div class="wrap">
-    <div class="v2-map-band-grid">
-      <div>
-        <p class="v2-kicker">Free, no account</p>
-        <h2 class="v2-h2 v2-on-dark" id="map-band-h">Color in everywhere you have been</h2>
-        <p class="v2-lede">Tap the countries on the map, then save it and share the picture. Every country you color in is a place you could warn somebody about.</p>
-      </div>
-      <div class="v2-hero-map v2-hero-map-xl tm" data-tm-embed data-tm-readonly="0" data-tm-codes=""
-         data-tm-geo="<?= e(rmt_asset('assets/data/world-map.json')) ?>" data-tm-base="<?= e(url('map')) ?>"
-         data-tm-card="<?= e(url('card/map')) ?>">
-      <div class="v2-map-head">
-        <p class="v2-map-title">Your travel map <span class="v2-map-free">free, no account</span></p>
-        <span class="v2-map-count" data-tm-count>0 countries</span>
-      </div>
-      <div class="tm-map" data-tm-map aria-label="World map: tap the countries you have been to">
-        <p class="tm-loading">Tap the countries you have been to</p>
-      </div>
-      <div class="v2-map-foot">
-        <span class="v2-map-hint" data-tm-status aria-live="polite">Tap a country to color it in.</span>
-        <a class="v2-btn v2-btn-primary v2-btn-sm" data-tm-open data-cta="home_map" href="<?= e(url('map')) ?>">Save and share my map</a>
-      </div>
-    </div>
-    </div>
-  </div>
-</section>
-
-<?php if (!$p1Trim && (!empty($live) || !empty($liveCities))): ?>
-<section class="v2-section">
-  <div class="wrap">
-    <div class="v2-sec-head">
-      <div>
-        <h2 class="v2-h2">From the community</h2>
-        <p class="v2-sub">Questions to answer from experience and lessons from real trips. Anything written by our team says so.</p>
-      </div>
-      <a class="v2-link" href="<?= e(url('talk')) ?>" data-cta="home_talk">All questions →</a>
-    </div>
-    <?php if (!empty($live)): ?>
-    <div class="v2-ask-grid">
-      <?php foreach ($live as $it): ?>
-        <a class="v2-ask<?= !empty($it['editorial']) ? ' v2-ask-ours' : '' ?>" href="<?= e((string) $it['href']) ?>" data-cta="home_talk">
-          <span class="v2-ask-meta"><?= e((string) $it['label']) ?></span>
-          <span class="v2-ask-q"><?= e(mb_strimwidth((string) $it['title'], 0, 150, '…')) ?></span>
-          <span class="v2-ask-foot"><?php if ((string) $it['meta'] !== ''): ?><?= e((string) $it['meta']) ?> · <?php endif; ?><?= e((string) $it['who']) ?></span>
-        </a>
-      <?php endforeach; ?>
-    </div>
-    <?php endif; ?>
-    <?php if (!empty($liveCities)): ?>
-      <h3 class="v2-home-chips-h v2-home-chips-h-gap"><?= !empty($goingSoon) ? 'Who is going, by city' : 'Cities with something happening' ?></h3>
-      <div class="v2-chips v2-chips-wrap v2-home-chips v2-home-live">
-        <?php foreach ($liveCities as $c):
-            $going = (int) $c['going_count']; $meets = (int) $c['meetup_count']; $talk = (int) $c['talk_count'];
-            $hint = $going ? $going . ' going' : ($meets ? $meets . ($meets === 1 ? ' meetup' : ' meetups') : ($talk ? $talk . ($talk === 1 ? ' question' : ' questions') : '')); ?>
-          <a class="v2-chip v2-chip-sm" href="<?= e(url('d/' . $c['slug'] . '/travelers')) ?>"><?= e((string) $c['name']) ?><?php if ($hint !== ''): ?> <span><?= e($hint) ?></span><?php endif; ?></a>
-        <?php endforeach; ?>
-        <a class="v2-chip v2-chip-sm" href="<?= e(url('travelers')) ?>">Every city →</a>
-      </div>
-    <?php endif; ?>
-  </div>
-</section>
-<?php endif; ?>
-
-<?php if (!$p1Trim): ?>
-<section class="v2-section v2-section-tint">
-  <div class="wrap">
-    <div class="v2-sec-head"><div><h2 class="v2-h2">What RuinMyTrip is for</h2><p class="v2-sub">Honest travel, before, during and after the trip.</p></div></div>
-  </div>
-  <div class="wrap v2-how">
-    <div class="v2-how-item">
-      <span class="v2-how-ico" aria-hidden="true">★</span>
-      <h3>Reviews from people who went</h3>
-      <p>Traveler ratings are only ever travelers. Our own research is labelled as ours and never mixed into a traveler score.</p>
-    </div>
-    <div class="v2-how-item">
-      <span class="v2-how-ico" aria-hidden="true">◉</span>
-      <h3>A map of everywhere you have been</h3>
-      <p>Tap the countries, share the picture. Thirty seconds, and it lives on your profile if you want it to.</p>
-    </div>
-    <div class="v2-how-item">
-      <span class="v2-how-ico" aria-hidden="true">☺</span>
-      <h3>Company when your dates overlap</h3>
-      <p>Post where and when. We tell you only when a real traveler will be there the same days.</p>
-    </div>
-  </div>
-</section>
-<?php endif; ?>
 
 <?php if (!empty($v2Reviews)): ?>
-<section class="v2-section v2-section-tint">
+<section class="v2-section">
   <div class="wrap">
     <div class="v2-sec-head"><h2 class="v2-h2">Latest from travelers</h2><a class="v2-link" href="<?= e(url('reviews')) ?>">All reviews →</a></div>
     <div class="v2-review-row">
@@ -463,22 +259,19 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
 <?php endif; ?>
 
 <?php if ($p1Going): ?>
-<section class="v2-band">
+<section class="v2-band rx-band">
   <div class="wrap v2-band-in">
     <div>
-      <h2 class="v2-h2 v2-on-dark">Going somewhere?</h2>
+      <h2 class="v2-h2 v2-on-dark">Traveling solo or on a cruise?</h2>
       <p>Leave your dates and we email you only when a real traveler overlaps them. Nobody can message you until you say yes.</p>
     </div>
     <div class="v2-band-acts">
-      <a class="v2-btn v2-btn-accent" data-cta="home_plan" href="<?= e(url('plan?cta=home_plan')) ?>">Add my dates</a>
       <a class="v2-btn v2-btn-glass" data-cta="home_buddy" href="<?= e(url('buddies')) ?>">Travel buddies</a>
+      <a class="v2-btn v2-btn-glass" data-cta="home_buddy_cruise" href="<?= e(url('buddies/cruise')) ?>">Cruise buddies</a>
     </div>
   </div>
-  <?php /* The travel buddy pages the current home page links, kept so none of them loses its link. */ ?>
   <div class="wrap v2-band-links">
     <span>Popular:</span>
-    <a href="<?= e(is_logged_in() ? url('trip/new') : url('plan?cta=cta_dates')) ?>">Share a trip story</a>
-    <a href="<?= e(url('buddies/cruise')) ?>">Cruise buddies</a>
     <a href="<?= e(url('buddies/backpacking')) ?>">Backpacking</a>
     <a href="<?= e(url('buddies/road-trip')) ?>">Road trips</a>
     <?php foreach (['greece', 'thailand', 'japan', 'italy', 'bali', 'mexico', 'royal-caribbean', 'carnival', 'norwegian'] as $bl): if (!($lp = rmt_buddy_landing($bl))) continue; ?>
@@ -487,4 +280,3 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
   </div>
 </section>
 <?php endif; ?>
-<script src="<?= e(rmt_asset('assets/js/travel-map.js')) ?>" defer></script>

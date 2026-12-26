@@ -13,7 +13,7 @@ $pollReturn = $pollReturn ?? url('post/' . $postId);
   <?php if ($pollShowResults): ?>
     <?php foreach ($poll['options'] as $o): $mine = $poll['my_option_id'] === $o['id']; ?>
       <div style="position:relative;margin:6px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden">
-        <div style="position:absolute;inset:0;width:<?= (int) $o['pct'] ?>%;background:<?= $mine ? 'rgba(15,118,110,.22)' : 'rgba(15,27,45,.07)' ?>"></div>
+        <div style="position:absolute;inset:0;width:<?= (int) $o['pct'] ?>%;background:<?= $mine ? 'rgba(11,95,134,.22)' : 'rgba(15,27,45,.07)' ?>"></div>
         <div style="position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 10px">
           <span><?= $mine ? '✓ ' : '' ?><?= e($o['label']) ?></span><b><?= (int) $o['pct'] ?>%</b>
         </div>

@@ -25,7 +25,7 @@ $tgDoneN = count(array_filter($items, static fn(array $i) => isset($done[$i['key
   </section>
 
   <?php if (!$tgIn): ?>
-    <section class="card" id="join" style="margin:18px 0;border-left:4px solid #0f766e"><div class="card-body">
+    <section class="card" id="join" style="margin:18px 0;border-left:4px solid #0b5f86"><div class="card-body">
       <h2 class="h-card" style="margin:0 0 6px">Join this trip</h2>
       <p class="hint" style="margin:0 0 10px">Put your first name and you can tick things off, say what you will sort out and vote on dates. No account, no password.</p>
       <form method="post" action="<?= e(url($tgBase)) ?>" class="ma-form">

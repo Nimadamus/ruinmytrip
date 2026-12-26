@@ -9,7 +9,7 @@ if (empty($isOwner)) return;
 $tgCode = (string) ($t['group_code'] ?? '');
 $tgUrl = $tgCode !== '' ? rmt_tg_url($tgCode) : '';
 ?>
-<section class="card" id="group" style="margin:18px 0;border-left:4px solid #0f766e"><div class="card-body">
+<section class="card" id="group" style="margin:18px 0;border-left:4px solid #0b5f86"><div class="card-body">
   <h2 class="h-card" style="margin:0 0 6px">Plan it with your group</h2>
   <?php if ($tgUrl === ''): ?>
     <p class="hint" style="margin:0 0 10px">Make one link for your group chat. Friends tap it, put their first name, and see the plan: who is in, the before you go checklist with who is sorting what, the group's tourist tax and a vote on dates. No account needed.</p>

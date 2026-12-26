@@ -114,7 +114,7 @@
                  things that are real on this city today. Never an invented traveler and never a
                  count that is not a count. */ ?>
         <div class="cc-empty" style="margin-bottom:14px">
-          <p style="margin:0 0 4px"><b>You are the first traveler with these dates in <?= e((string) $c['name']) ?>.</b></p>
+          <p style="margin:0 0 4px"><b>Your dates in <?= e((string) $c['name']) ?> are posted.</b></p>
           <p class="hint" style="margin:0 0 10px">You are following <?= e((string) $c['name']) ?>, so the moment
             somebody posts dates that overlap yours we notify you here and by email. Until then, the city's
             questions and the people who have been are below.</p>

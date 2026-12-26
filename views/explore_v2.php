@@ -45,7 +45,7 @@ $exQuery = static fn(array $over): string => url('explore' . (($q = http_build_q
   <?php if ($sort === 'rating'): ?>
     <?php $hasTravelerRating = false; foreach ($dests as $dx) { if ($dx['avg_rating'] !== null) { $hasTravelerRating = true; break; } } ?>
     <?php if (!$hasTravelerRating): ?>
-      <p class="v2-note">No traveler ratings yet, so this list is still A to Z. Our own reviews never fill the ranking.</p>
+      <p class="v2-note">Listed A to Z. Only traveler ratings change this order, never our own reviews.</p>
     <?php endif; ?>
   <?php endif; ?>
 

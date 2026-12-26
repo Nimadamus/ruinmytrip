@@ -63,9 +63,7 @@ foreach ($popular as $pp) $rmt_popular_ids[(int) $pp['id']] = true;
     <section class="onboard-step">
       <h2><span class="onboard-n">2</span> Going somewhere?</h2>
       <p class="hint">City and two dates, never a street address. You can add a travel buddy note later.
-        <?php if ((int) ($upcomingTrips ?? 0) === 0): ?>Nobody has posted dates yet, so yours
-        would be the first listing. You are told when somebody lines up with you.<?php else: ?>You are
-        told when somebody's dates line up with yours.<?php endif; ?></p>
+        You are told when somebody's dates line up with yours.</p>
       <label for="destination_id">City</label>
       <select id="destination_id" name="destination_id">
         <option value="">Not sure yet</option>

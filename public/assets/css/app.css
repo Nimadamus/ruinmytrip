@@ -28,7 +28,7 @@
 
 :root{
   --ink:#0d1826; --ink-2:#1c2b40; --paper:#f6f7f4; --card:#ffffff;
-  --brand:#0f766e; --brand-2:#14b8a6; --brand-deep:#0b5d56; --accent:#e8590c; --gold:#eab308;
+  --brand:#0b5f86; --brand-2:#14b8a6; --brand-deep:#0b5d56; --accent:#e8590c; --gold:#eab308;
   --line:#e7e6e0; --line-soft:#f0efe9; --muted:#5b6b7f; --text:#16202e;
   /* Two shadows stacked, a tight contact edge and a wide soft one. A single blur reads as a
      drop shadow from 2012; the pair is what makes a card look like it is resting on paper. */
@@ -298,7 +298,7 @@ a.ed-badge:hover{background:var(--brand)}
 .section-rule .count{color:var(--muted);font-weight:600;font-size:.95rem}
 
 /* Empty states are a designed part of the page, not an accident. */
-.empty-cta{background:linear-gradient(120deg,#f4f8fb,#eef6f5);border:1px dashed #c9d8dd;
+.empty-cta{background:linear-gradient(120deg,#f4f8fb,#eef6fc);border:1px dashed #c9d8dd;
   border-radius:var(--radius);padding:26px 22px}
 .empty-cta h2,.empty-cta h3{margin-top:0}
 .empty-steps{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:step}
@@ -464,12 +464,12 @@ a,.btn,.card,.chip,input,select,textarea{transition:all .18s var(--ease)}
    light source, and lifts on hover instead of just changing colour. */
 .btn{font-weight:600;letter-spacing:-.006em;padding:.62rem 1.15rem;line-height:1.35}
 .btn-primary{background:linear-gradient(180deg,var(--brand-2),var(--brand));color:#fff;
-  box-shadow:0 1px 2px rgba(13,24,38,.12),0 6px 16px -8px rgba(15,118,110,.7)}
+  box-shadow:0 1px 2px rgba(13,24,38,.12),0 6px 16px -8px rgba(11,95,134,.7)}
 .btn-primary:hover{background:linear-gradient(180deg,#19c9b9,var(--brand-2));
-  box-shadow:0 2px 4px rgba(13,24,38,.14),0 12px 24px -10px rgba(15,118,110,.75)}
+  box-shadow:0 2px 4px rgba(13,24,38,.14),0 12px 24px -10px rgba(11,95,134,.75)}
 .btn-accent{background:linear-gradient(180deg,#f97316,var(--accent));
-  box-shadow:0 1px 2px rgba(13,24,38,.12),0 6px 16px -8px rgba(232,89,12,.65)}
-.btn-accent:hover{box-shadow:0 2px 4px rgba(13,24,38,.14),0 12px 24px -10px rgba(232,89,12,.7)}
+  box-shadow:0 1px 2px rgba(13,24,38,.12),0 6px 16px -8px rgba(12,47,92,.65)}
+.btn-accent:hover{box-shadow:0 2px 4px rgba(13,24,38,.14),0 12px 24px -10px rgba(12,47,92,.7)}
 .btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(13,24,38,.04)}
 .btn-ghost:hover{border-color:#d6d4cc;background:var(--surface-2)}
 /* The same ghost button, standing on a photograph or a dark band. It used to be transparent
@@ -489,9 +489,9 @@ a,.btn,.card,.chip,input,select,textarea{transition:all .18s var(--ease)}
 .card-body h3{font-size:1.1rem;letter-spacing:-.015em}
 
 /* Chips read as metadata, not as buttons, until they are links. */
-.chip{background:var(--tint);border:1px solid rgba(15,118,110,.14);font-weight:600;
+.chip{background:var(--tint);border:1px solid rgba(11,95,134,.14);font-weight:600;
   letter-spacing:.005em;padding:.2rem .72rem}
-a.chip:hover{background:var(--tint-2);border-color:rgba(15,118,110,.3);text-decoration:none}
+a.chip:hover{background:var(--tint-2);border-color:rgba(11,95,134,.3);text-decoration:none}
 
 /* The header is the one element on every page. Glass, a hairline, and a brand that is type. */
 .site-header{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);
@@ -1477,7 +1477,7 @@ main :is(a,b,strong,span,p,h1,h2,h3,h4,li,td){overflow-wrap:anywhere}
 .person-who,.cc-post-main,.cc-post-by,.meta-row,.card-body,.rail-row,.thread-line,.profile-head > div{min-width:0}
 
 /* Travel buddies. Phone first: the search stacks, cards are one column, every control is 44px. */
-.buddy-hero{background:linear-gradient(125deg,#0d1826,#123f48 60%,#0f766e);color:#fff;padding:18px 0 34px;border-radius:0 0 28px 28px}
+.buddy-hero{background:linear-gradient(125deg,#0d1826,#123f48 60%,#0b5f86);color:#fff;padding:18px 0 34px;border-radius:0 0 28px 28px}
 .buddy-hero .crumbs,.buddy-hero .crumbs a{color:#cfe3e6}
 .buddy-hero .eyebrow{color:#7ee0d2;margin:14px 0 4px}
 .buddy-hero h1{color:#fff;font-size:clamp(1.9rem,4.6vw,3.1rem);letter-spacing:-.02em;max-width:20ch;margin:0 0 10px}
@@ -1557,7 +1557,7 @@ main :is(a,b,strong,span,p,h1,h2,h3,h4,li,td){overflow-wrap:anywhere}
 .bdash-acts{display:flex;gap:8px;flex-wrap:wrap}
 .bdash-acts form{margin:0}
 .bdash-acts .btn{min-height:44px}
-.buddy-home{background:linear-gradient(125deg,#0d1826,#123f48 60%,#0f766e);color:#fff}
+.buddy-home{background:linear-gradient(125deg,#0d1826,#123f48 60%,#0b5f86);color:#fff}
 .buddy-home h2{color:#fff}
 .buddy-home p{color:#e3edf2}
 .buddy-mine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
@@ -1702,7 +1702,7 @@ main :is(a,b,strong,span,p,h1,h2,h3,h4,li,td){overflow-wrap:anywhere}
 .act-tile b{font-size:1.02rem;color:var(--ink)}
 .act-tile span{font-size:.9rem;color:var(--muted)}
 .act-tile:hover{border-color:var(--brand);text-decoration:none}
-.act-main{background:var(--tint);border-color:rgba(15,118,110,.3)}
+.act-main{background:var(--tint);border-color:rgba(11,95,134,.3)}
 .city-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .city-tile{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--ink);color:#fff;text-decoration:none}
 .city-tile img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1793,7 +1793,7 @@ button.act-tile{width:100%;text-align:left;font:inherit;cursor:pointer}
 
 /* Numbered circles where nearby map dots merge (public/assets/js/map.js). 44px tap target. */
 .leaflet-marker-icon.map-cluster{display:flex;box-sizing:border-box;align-items:center;justify-content:center;border-radius:50%;
-  background:rgba(15,118,110,.88);color:#fff;font:700 13px/1 system-ui,sans-serif;
+  background:rgba(11,95,134,.88);color:#fff;font:700 13px/1 system-ui,sans-serif;
   border:3px solid rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer}
 .leaflet-marker-icon.map-cluster::before{content:"";position:absolute;inset:-7px;border-radius:50%}
 .map-cluster span{pointer-events:none}
@@ -1836,7 +1836,7 @@ button.act-tile{width:100%;text-align:left;font:inherit;cursor:pointer}
 .tcl-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line-soft)}
 .tcl-item form{margin:0;flex:none}
 .tcl-box{width:28px;height:28px;min-width:28px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:#fff;font-weight:700;line-height:1;cursor:pointer;padding:0}
-.tcl-item.is-done .tcl-box{background:#0f766e;border-color:#0f766e}
+.tcl-item.is-done .tcl-box{background:#0b5f86;border-color:#0b5f86}
 .tcl-item.is-done .tcl-title{text-decoration:line-through;color:var(--muted)}
 .tcl-text{min-width:0}
 .tcl-title{margin:2px 0 2px;font-weight:600}

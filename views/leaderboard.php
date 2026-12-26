@@ -22,8 +22,8 @@
 
   <?php if (!$rows): ?>
     <div class="empty-cta">
-      <h3>No ranked reviewers yet<?= $dest ? ' for '.e($dest['name']) : '' ?>.</h3>
-      <p class="muted" style="margin:0">The board stays empty until a traveler publishes a review. Editorial ratings do not count. First 100 reviewers earn Founding Traveler.</p>
+      <h3>How the board works<?= $dest ? ' for '.e($dest['name']) : '' ?></h3>
+      <p class="muted" style="margin:0">It ranks travelers by the reviews they publish. Editorial ratings do not count. First 100 reviewers earn Founding Traveler.</p>
       <p style="margin:16px 0 0">
         <a class="btn btn-accent" href="<?= e(url('review/new')) ?>">Write a review</a>
         <a class="btn btn-ghost" href="<?= e(url('founding')) ?>">How founding works</a>

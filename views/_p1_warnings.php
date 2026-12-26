@@ -18,7 +18,7 @@ $p1City = (string) $d['name'];
   <div class="p1-warn-head">
     <div>
       <h2 id="p1-warn-h">What could catch you out in <?= e($p1City) ?></h2>
-      <p class="p1-muted"><?php if ($p1N['all'] > 0): ?><?= (int) $p1N['all'] ?> <?= $p1N['all'] === 1 ? 'warning' : 'warnings' ?> from official sources and travelers, each with where it comes from.<?php else: ?>No warnings published for <?= e($p1City) ?> yet.<?php endif; ?></p>
+      <p class="p1-muted"><?php if ($p1N['all'] > 0): ?><?= (int) $p1N['all'] ?> <?= $p1N['all'] === 1 ? 'warning' : 'warnings' ?> from official sources and travelers, each with where it comes from.<?php else: ?>Caught out by a fee, a scam or a local rule in <?= e($p1City) ?>? Report it and we will check it.<?php endif; ?></p>
     </div>
     <?php if (empty($v2Body) && $p1W): ?>
     <form method="post" action="<?= e(url('checklist/save')) ?>" class="p1-inline" data-p1-save data-full="1"><?= csrf_field() ?>
@@ -31,7 +31,7 @@ $p1City = (string) $d['name'];
   <?php if ($p1W): ?>
   <div class="p1-tabs" role="tablist" aria-label="Warning categories">
     <button type="button" role="tab" class="p1-tab" aria-selected="true" data-p1-tab="all">All Warnings <span><?= (int) $p1N['all'] ?></span></button>
-    <?php foreach (RMT_P1_CATS as $ck => $cl): ?>
+    <?php foreach (RMT_P1_CATS as $ck => $cl): if (!$p1N[$ck]) continue; ?>
     <button type="button" role="tab" class="p1-tab" aria-selected="false" data-p1-tab="<?= e($ck) ?>"><?= e($cl) ?> <span><?= (int) $p1N[$ck] ?></span></button>
     <?php endforeach; ?>
   </div>
@@ -67,11 +67,8 @@ $p1City = (string) $d['name'];
     <?php endforeach; ?>
   </div>
   <button type="button" class="p1-more" data-p1-more hidden><span>Show all</span> <span data-p1-more-n></span> <span>warnings</span></button>
-  <?php foreach (RMT_P1_CATS as $ck => $cl): if ($p1N[$ck] > 0) continue; ?>
-  <p class="p1-empty" data-p1-empty="<?= e($ck) ?>" hidden>No <?= e(strtolower($cl)) ?> warnings for <?= e($p1City) ?> yet. Been there? <a href="#report">Report one</a>.</p>
-  <?php endforeach; ?>
   <?php else: ?>
-  <p class="p1-empty">Nothing here yet. If something caught you out in <?= e($p1City) ?>, <a href="#report">tell the next traveler</a>.</p>
+  <p class="p1-empty"><a href="#report">Report a trap in <?= e($p1City) ?></a></p>
   <?php endif; ?>
 </section>
 <?php include __DIR__ . '/_p1_join_dialog.php'; ?>

@@ -83,10 +83,6 @@
         </div>
       <?php endforeach; ?>
     </div>
-  <?php else: ?>
-    <p class="muted" style="margin:0 0 18px">
-      No published traveler reviews yet, and we will not invent one to fill the space.
-    </p>
   <?php endif; ?>
 
   <?php /* What travelers rated, aspect by aspect. Only aspects at least RMT_ASPECT_MIN_SAMPLE
@@ -509,17 +505,12 @@
     </div></div>
   <?php endif; ?>
 
-  <h2 class="h-card" style="margin:0 0 10px">
-    <?= $stats['c'] > 0 ? 'What travelers said' : 'Traveler reviews' ?>
-  </h2>
-
-  <?php if (!$reviews): ?>
-    <div class="empty-cta" style="margin-bottom:50px">
-      <h3>Be the first to review <?= e($p['name']) ?>.</h3>
-      <p class="muted" style="margin:0">The bad parts are the useful parts. Say what it actually cost and what you wish you had known.</p>
-      <p style="margin:16px 0 0"><a class="btn btn-accent" rel="nofollow" data-review-cta="place" data-place-id="<?= (int) $p['id'] ?>"
+  <?php if ($reviews): ?>
+  <h2 class="h-card" style="margin:0 0 10px">What travelers said</h2>
+  <?php else: ?>
+    <p class="rv-ask" id="reviews"><span>Been here? Say what it actually cost and what you wish you had known.</span>
+      <a class="btn btn-ghost btn-sm" rel="nofollow" data-review-cta="place" data-place-id="<?= (int) $p['id'] ?>"
        href="<?= e(url('review/new?place='.(int)$p['id'].'&src=place')) ?>">Share your experience</a></p>
-    </div>
   <?php endif; ?>
 
   <div class="grid" style="gap:14px;padding-bottom:50px">

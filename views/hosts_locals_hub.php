@@ -91,7 +91,7 @@ $back = '/hosts-locals';
               if ($c['locals']) $bits[] = $c['locals'] . ' local' . ($c['locals'] === 1 ? '' : 's');
               if ($c['going'])  $bits[] = $c['going'] . ' going';
               if ($c['hosts'] && !rmt_hosting_paused())  $bits[] = $c['hosts'] . ' hosting soon';
-              echo e($bits ? implode(' · ', $bits) : 'Be the first local here'); ?></small></span>
+              echo e($bits ? implode(' · ', $bits) : 'See the city'); ?></small></span>
         </a>
       <?php endforeach; ?>
     </div>

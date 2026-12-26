@@ -21,7 +21,7 @@ $hubCity = (string) $d['name'];
       $hubLive['checked_in'] > 0 ? $hubLive['checked_in'] . ($hubLive['checked_in'] === 1 ? ' traveler is' : ' travelers are') . ' checked in right now' : '',
     ]); ?>
   <?php if ($hubFacts): ?><p style="margin:0 0 10px"><?= e(implode(', and ', $hubFacts)) ?>.</p>
-  <?php else: ?><p style="margin:0 0 10px">Nobody has posted a trip to <?= e($hubCity) ?> yet. Post your dates and the travelers going when you are will find you. Nobody can message you until you say yes.</p><?php endif; ?>
+  <?php else: ?><p style="margin:0 0 10px">Post your dates and the travelers going when you are will find you. Nobody can message you until you say yes.</p><?php endif; ?>
 
   <?php if ($hubLive['open_trips']): ?>
     <ul style="margin:0 0 10px;padding-left:1.1rem">

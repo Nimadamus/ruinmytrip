@@ -88,7 +88,7 @@ $typeShort = static fn(string $t): string => trim((string) preg_replace('/:.*$/'
             include __DIR__ . '/_story_form.php'; ?>
     </details>
     <?php if ($partners > 0): /* real people going is not an empty ask, so it stays */ ?>
-      <div class="card warnings-cta" style="margin:18px 0;border-left:4px solid #0f766e"><div class="card-body">
+      <div class="card warnings-cta" style="margin:18px 0;border-left:4px solid #0b5f86"><div class="card-body">
         <h2 class="h-card" style="margin:0 0 6px">Do not get caught out in <?= e($city) ?> alone</h2>
         <p style="margin:0 0 10px"><?= (int) $partners ?> <?= $partners === 1 ? 'traveler is' : 'travelers are' ?> looking for company in <?= e($city) ?> this month. Two people are harder to distract, overcharge or separate from a bag than one.</p>
         <a class="btn btn-primary btn-sm" href="<?= e(url('buddies?dest=' . rawurlencode((string) $d['slug']))) ?>">See who is going to <?= e($city) ?></a>
@@ -106,7 +106,7 @@ $typeShort = static fn(string $t): string => trim((string) preg_replace('/:.*$/'
                 'return' => '/warnings/' . (string) $d['slug'] . '#byg'];
         include __DIR__ . '/_byg_form.php'; ?>
 
-  <div class="card warnings-cta" style="margin:18px 0;border-left:4px solid #0f766e"><div class="card-body">
+  <div class="card warnings-cta" style="margin:18px 0;border-left:4px solid #0b5f86"><div class="card-body">
     <?php if ($partners > 0): ?>
       <h2 class="h-card" style="margin:0 0 6px">Do not get caught out in <?= e($city) ?> alone</h2>
       <p style="margin:0 0 10px"><?= (int) $partners ?> <?= $partners === 1 ? 'traveler is' : 'travelers are' ?> looking for company in <?= e($city) ?> this month. Two people are harder to distract, overcharge or separate from a bag than one.</p>

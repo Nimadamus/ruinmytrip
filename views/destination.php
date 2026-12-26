@@ -2,7 +2,7 @@
 <div class="wrap">
   <?php if (empty($v2Body)): /* views/destination_v2.php draws its own hero and includes the rest */ ?>
   <p class="crumbs"><a href="<?= e(url()) ?>">Home</a> / <a href="<?= e(url('explore')) ?>">Explore</a> / <a href="<?= e(url(rmt_country_path((string)$d['country']))) ?>"><?= e($d['country']) ?></a> / <?= e($d['name']) ?></p>
-  <div class="dest-hero"<?= empty($d['hero_url']) ? ' style="min-height:220px;background:linear-gradient(135deg,#0b1f2a,#0f766e)"' : '' ?>>
+  <div class="dest-hero"<?= empty($d['hero_url']) ? ' style="min-height:220px;background:linear-gradient(135deg,#0b1f2a,#0b5f86)"' : '' ?>>
     <?php $heroSet = rmt_media_srcset($d['hero_url'] ?? null); ?>
     <?php if (!empty($d['hero_url'])): ?><img src="<?= e(abs_url($d['hero_url'])) ?>"<?php if ($heroSet !== ''): ?> srcset="<?= e($heroSet) ?>" sizes="(max-width: 1140px) 100vw, 1100px"<?php endif; ?> fetchpriority="high" alt="<?= e($d['name'].', '.$d['country']) ?>"><?php endif; ?>
     <div class="overlay">
@@ -436,31 +436,17 @@
         <p style="margin:0 0 26px"><a href="<?= e(url('d/'.$d['slug'].'/places')) ?>">See all <?= (int) $placeCount ?> places in <?= e($d['name']) ?> &rarr;</a></p>
       <?php endif; ?>
 
+      <?php /* With no traveler review the page says nothing about that: one plain line asks, and the
+               space goes to sourced facts instead of an empty shelf (2026-12-26). */ ?>
+      <?php if (!$reviews): ?>
+        <p class="rv-ask" id="reviews"><span>Been to <?= e($d['name']) ?>? Tell the next traveler what went wrong, not only what went right.</span>
+          <a class="btn btn-ghost btn-sm" data-review-cta="destination" data-destination-id="<?= (int) $d['id'] ?>"
+             href="<?= e(url('review/new?destination='.(int)$d['id'].'&src=destination')) ?>">Share your experience</a></p>
+      <?php else: ?>
       <div class="section-rule" id="reviews">
         <h2>Traveler reviews</h2>
         <span class="count"><?= (int)$avg['c'] ?></span>
       </div>
-      <?php if (!$reviews): ?>
-        <div class="empty-cta">
-          <h3>Be the first traveler to review <?= e($d['name']) ?></h3>
-          <p class="muted" style="margin:0">Been to <?= e($d['name']) ?>? Tell the next traveler what went wrong, not only what went right.</p>
-          <ol class="empty-steps">
-            <li>Rate it out of five, plus safety and value.</li>
-            <li>Say what was great, in specifics.</li>
-            <li>Say what nearly ruined the trip. This field is required.</li>
-          </ol>
-          <p style="margin:16px 0 0">
-            <a class="btn btn-accent" data-review-cta="destination" data-destination-id="<?= (int) $d['id'] ?>"
-             href="<?= e(url('review/new?destination='.(int)$d['id'].'&src=destination')) ?>">Share your experience</a>
-          </p>
-          <?php
-            $shareLabel = 'Ask a friend who went';
-            $shareText = 'Been to ' . $d['name'] . '? What would you recommend or skip? Share your own review.';
-            $shareUrl = url('review/new?destination=' . (int) $d['id'] . '&src=destination');
-            $shareCampaign = 'city-review-invite';
-            include __DIR__ . '/_share.php';
-          ?>
-        </div>
       <?php endif; ?>
       <?php foreach ($reviews as $r): ?>
         <div class="card" style="margin-bottom:14px"><div class="card-body">
@@ -486,16 +472,12 @@
       <?php /* The conversation used to sit here, under everything this site wrote about the city.
                It is the first thing on the page now, in views/_city_community.php. */ ?>
 
-      <?php /* The redesign (views/destination_v2.php) leaves out empty shells: a heading over
-               "none yet" is a room nobody is in. The current page keeps them. */ ?>
-      <?php if (empty($v2Body) || $trips): ?>
+      <?php /* A heading over "none yet" is an empty room, so it only shows with stories in it. */ ?>
+      <?php if ($trips): ?>
       <div class="section-rule">
         <h2>Trip stories</h2>
         <span class="count"><?= $tripCount ?></span>
       </div>
-      <?php endif; ?>
-      <?php if (!$trips && empty($v2Body)): ?>
-        <p class="muted">No trip stories from <?= e($d['name']) ?> yet. <a href="<?= e(url('trip/new')) ?>">Share the first one.</a></p>
       <?php endif; ?>
       <div class="grid" style="gap:16px">
         <?php foreach ($trips as $t): ?>

@@ -39,13 +39,13 @@ foreach ($dests as $dd) if ((int) $dd['id'] === $filterDest) $rmt_city_name = (s
     <div class="empty-cta" style="margin:14px 0 40px">
       <?php if ($rmt_filtered): ?>
         <h3>Going? Add your dates first.</h3>
-        <p class="muted" style="margin:0">You would be the first, which is the one people find.
+        <p class="muted" style="margin:0">We tell you the moment somebody's dates overlap yours.
           <?php if ($rmt_city_name !== ''): ?>Nothing here is hidden from you: this is everything
             posted publicly for <?= e($rmt_city_name) ?>.<?php endif; ?></p>
       <?php else: ?>
-        <h3>Be the first traveler with dates on the board.</h3>
-        <p class="muted" style="margin:0">Whoever goes first is the traveler everybody arriving after
-          them sees. Post the city and the range; nothing finer is ever shown.</p>
+        <h3>Post your dates.</h3>
+        <p class="muted" style="margin:0">Add the city and the range, and we tell you the moment somebody
+          overlaps. Nothing finer is ever shown.</p>
       <?php endif; ?>
       <p style="margin:14px 0 0">
         <a class="btn btn-primary btn-sm" href="<?= e($me ? url('trip/new') : url('plan?cta=cta_dates')) ?>">Post your dates</a>

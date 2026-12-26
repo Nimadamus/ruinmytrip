@@ -26,7 +26,7 @@
   <?php if ($sort === 'rating'): ?>
     <?php $hasTravelerRating = false; foreach ($dests as $dx) { if ($dx['avg_rating'] !== null) { $hasTravelerRating = true; break; } } ?>
     <?php if (!$hasTravelerRating): ?>
-      <p class="callout" style="margin:-10px 0 24px">No traveler ratings yet, so this list is still A to Z. Official reviews never fill the ranking.</p>
+      <p class="callout" style="margin:-10px 0 24px">Listed A to Z. Only traveler ratings change this order, never our own reviews.</p>
     <?php endif; ?>
   <?php endif; ?>
   <?php if (!empty($countries)): ?>

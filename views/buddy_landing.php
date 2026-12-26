@@ -87,7 +87,8 @@ $meetOn = 'going'; include __DIR__ . '/_meet_nav.php';
         <?php foreach ($cities as $d): ?>
           <li>
             <a class="bl-city" href="<?= e(url('d/' . $d['slug'])) ?>"><?= e($d['name']) ?></a>
-            <span class="muted"><?= $d['going'] ? $d['going'] . ' going' : 'Nobody posted yet' ?><?= $d['meetups'] ? ', ' . $d['meetups'] . ' ' . ($d['meetups'] === 1 ? 'meetup' : 'meetups') : '' ?></span>
+            <?php $clBits = array_filter([$d['going'] ? $d['going'] . ' going' : '', $d['meetups'] ? $d['meetups'] . ($d['meetups'] === 1 ? ' meetup' : ' meetups') : '']);
+              if ($clBits): ?><span class="muted"><?= e(implode(', ', $clBits)) ?></span><?php endif; ?>
             <a href="<?= e(url('d/' . $d['slug'] . '/travelers')) ?>">Travelers in <?= e($d['name']) ?></a>
           </li>
         <?php endforeach; ?>

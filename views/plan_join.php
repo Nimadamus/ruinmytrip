@@ -38,7 +38,7 @@ $what = $review ? 'review' : ($question ? 'question' : 'trip');
       <p style="margin:12px 0 4px;font-size:1.05rem"><b><?= $people ?> <?= $people === 1 ? 'traveler is' : 'travelers are' ?> in <?= e($destName) ?> on your dates.</b></p>
       <p class="muted" style="margin:0 0 14px">Make an account to see who, and they will see you too.</p>
     <?php else: ?>
-      <p style="margin:12px 0 4px;font-size:1.05rem"><b>You would be the first traveler with these dates in <?= e($destName) ?>.</b></p>
+      <p style="margin:12px 0 4px;font-size:1.05rem"><b>Post your dates for <?= e($destName) ?>.</b></p>
       <p class="muted" style="margin:0 0 14px">Anyone who posts overlapping dates later is shown your trip, and you get a notification the moment they do.</p>
     <?php endif; ?>
     <?php if ((int) $ov['locals'] > 0): ?>

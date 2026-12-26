@@ -103,7 +103,7 @@ $shown = array_filter($sailings, static fn($s) => count($s['cards']) > 1);
   <div class="buddy-layout">
     <section class="buddy-results" aria-label="Travel buddy results">
       <div class="buddy-count">
-        <h2><?php if ($n === 0): ?>Be the first traveler <?= $place !== '' ? 'heading to ' . e($place) : 'here' ?><?php else: ?><?= $n ?> <?= $n === 1 ? 'traveler' : 'travelers' ?><?= $place !== '' ? ' for ' . e($place) : '' ?><?php endif; ?></h2>
+        <h2><?php if ($n === 0): ?><?= $place !== '' ? 'Find a travel buddy for ' . e($place) : 'Find a travel buddy' ?><?php else: ?><?= $n ?> <?= $n === 1 ? 'traveler' : 'travelers' ?><?= $place !== '' ? ' for ' . e($place) : '' ?><?php endif; ?></h2>
         <?php
           $blMatch = null;
           if (($bf['country'] ?? '') !== '' && function_exists('rmt_buddy_landing_for_country')) {
@@ -138,13 +138,13 @@ $shown = array_filter($sailings, static fn($s) => count($s['cards']) > 1);
 
       <?php if ($n === 0 && $examples): ?>
         <div class="buddy-first">
-          <p><b><?= $place !== '' ? 'Be the first real traveler people find for ' . e($place) . '.' : 'Be the first real traveler people find.' ?></b>
+          <p><b><?= $place !== '' ? 'Going to ' . e($place) . '?' : 'Going somewhere?' ?></b>
             Post where you are going and when, and you will be told the moment somebody lines up with you.</p>
           <a class="btn btn-accent btn-sm" href="<?= e($postHref) ?>">Post your trip</a>
         </div>
       <?php elseif ($n === 0): ?>
         <div class="empty-cta">
-          <h3><?= $place !== '' ? 'Be the first traveler people find for ' . e($place) . '.' : 'Be the first traveler people find.' ?></h3>
+          <h3><?= $place !== '' ? 'Going to ' . e($place) . '?' : 'Going somewhere?' ?></h3>
           <p class="muted">Post where you are going and when. When somebody posts a trip that lines up with yours, you get told, and they can find you here.</p>
           <p><a class="btn btn-accent" href="<?= e($postHref) ?>">Post your trip</a>
             <?php if (rmt_buddy_filters_active($bf)): ?><a class="btn btn-ghost" href="<?= e(url('buddies')) ?>">Clear the search</a><?php endif; ?></p>

@@ -43,8 +43,8 @@ $storeKey = $ok ? 'rmt-cp:' . rmt_sailing_ship_slug($ship) . ':' . $date : '';
       </p>
       <?php if ($path !== null): ?>
         <p><?php if ($members): ?><strong><?= count($members) ?> member<?= count($members) === 1 ? ' is' : 's are' ?> on this sailing.</strong>
-          <?php else: ?>Nobody has joined this sailing yet.<?php endif; ?>
-          <a class="cp-room" href="<?= e(url(ltrim($path, '/'))) ?>"><?= $members ? 'See who is on it' : 'Open the room and be first' ?></a></p>
+          <?php else: ?>Sailing on this one?<?php endif; ?>
+          <a class="cp-room" href="<?= e(url(ltrim($path, '/'))) ?>"><?= $members ? 'See who is on it' : 'Open its room' ?></a></p>
       <?php endif; ?>
       <?php $lk = rmt_cp_line($ship); if ($lk !== null && $days >= 0): $r = RMT_CRUISE_LINE_RULES[$lk]; ?>
         <div class="cp-line">

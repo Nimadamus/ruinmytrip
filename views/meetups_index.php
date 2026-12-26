@@ -29,7 +29,7 @@ $anything = (bool) $items; ?>
   <div class="callout"><b>Optional, public, and safety-first.</b> Meetups are a way to meet fellow travelers in a destination, <b>not hookups</b>. We never share precise or real-time location. <a href="<?= e(url('safety')) ?>">Read the safety guidance →</a></div>
   <?php if (!$anything): ?>
     <div class="empty-cta" style="margin:14px 0 50px">
-      <h3>No upcoming public meetups yet</h3>
+      <h3>Meet travelers on your dates</h3>
       <p class="muted" style="margin:0">Check who is traveling on your dates. Adults can also host a public meetup or open a plan from an existing trip.</p>
       <form data-buddy-search class="trip-filter" action="<?= e(url('buddies')) ?>" method="get" role="search" aria-label="Find travel buddies">
         <label>City or country<input name="where" type="text" maxlength="80" placeholder="Where are you going?"></label>

@@ -9,7 +9,7 @@ $bygWhat = RMT_BYG_TOPICS[$byg['topic']] ?? 'updates';
 $bygName = (string) ($byg['name'] ?? '');
 $bygMe = function_exists('current_user') ? current_user() : null;
 ?>
-<section class="card byg" id="byg" style="margin:18px 0;border-left:4px solid #0f766e"><div class="card-body">
+<section class="card byg" id="byg" style="margin:18px 0;border-left:4px solid #0b5f86"><div class="card-body">
   <h2 class="h-card" style="margin:0 0 6px"><?= $bygName !== '' ? 'Going to ' . e($bygName) . '? Hear if the ' . e($bygWhat) . ($byg['topic'] === 'scams' ? ' change.' : ' changes.') : 'Hear when a ' . e($bygWhat === 'tourist tax' ? 'tourist tax' : 'warning') . ' changes' ?></h2>
   <p class="hint" style="margin:0 0 10px">One email to confirm, then we only write when <?= $bygName !== '' ? 'it' : 'one of them' ?> changes at the official source. No newsletter, and you can stop it from any email.</p>
   <form method="post" action="<?= e(url('updates')) ?>" class="ma-form">

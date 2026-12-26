@@ -207,14 +207,14 @@ $stats = array_values(array_filter([
            href="<?= e($me ? url('trip/new?destination_id=' . (int) $d['id']) : url('plan?cta=cta_dates&d=' . rawurlencode((string) $d['slug']))) ?>">I'm going here</a>
       </div>
       <div>
-        <h3>What went wrong in <?= e($cityName) ?></h3>
+        <h3><?= $ccX['warnings'] ? 'What went wrong in ' . e($cityName) : 'Been to ' . e($cityName) . '?' ?></h3>
         <?php if ($ccX['warnings']): ?>
           <ul><?php foreach ($ccX['warnings'] as $w): ?>
             <li><a href="<?= e(url(ltrim(rmt_review_path($w), '/'))) ?>">“<?= e(excerpt((string) $w['what_ruined'], 140)) ?>”</a>
               <span class="hint"><?= $w['role'] === $ed ? 'RuinMyTrip research' : '@' . e((string) $w['username']) ?><?= !empty($w['place_name']) ? ' · ' . e((string) $w['place_name']) : '' ?></span></li>
           <?php endforeach; ?></ul>
         <?php else: ?>
-          <p class="hint" style="margin:0 0 8px">No warnings yet. Been? Tell the next traveler what to avoid.</p>
+          <p class="hint" style="margin:0 0 8px">Tell the next traveler what to avoid.</p>
         <?php endif; ?>
         <a class="btn btn-ghost btn-sm" data-cta="cta_avoid" data-destination-id="<?= (int) $d['id'] ?>" href="<?= e(url('d/' . $d['slug'] . '?ask=avoid') . '#city-ask') ?>">What should tourists avoid?</a>
         <a class="btn btn-ghost btn-sm" data-cta="cta_ruined" data-destination-id="<?= (int) $d['id'] ?>" href="<?= e(url('d/' . $d['slug'] . '?ask=ruined') . '#city-ask') ?>">Post what went wrong</a>

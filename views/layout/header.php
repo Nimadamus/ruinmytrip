@@ -42,13 +42,16 @@
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width:701px)" href="<?= e(url('assets/img/hero-santorini.webp')) ?>">
 <?php endif; ?>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="<?= e(url('assets/fonts/inter-latin.woff2')) ?>">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= e(url('assets/fonts/fraunces-latin.woff2')) ?>">
-<link rel="stylesheet" href="<?= e(rmt_asset('assets/css/app.css')) ?>">
+<?php if (!rmt_design_v2('nav')): ?><link rel="preload" as="font" type="font/woff2" crossorigin href="<?= e(url('assets/fonts/fraunces-latin.woff2')) ?>">
+<?php endif; ?><link rel="stylesheet" href="<?= e(rmt_asset('assets/css/app.css')) ?>">
 <?php if (rmt_design_v2_any() || getenv('RMT_CITY_TOP_PLACES') === '1'): /* the redesign's own sheet (app/design_v2.php), all .v2- classes */ ?>
 <link rel="stylesheet" href="<?= e(rmt_asset('assets/css/design-v2.css')) ?>">
 <?php endif; ?>
 <?php if (function_exists('rmt_phase1_on') && rmt_phase1_on()): /* Phase 1 (app/phase1.php) */ ?>
 <link rel="stylesheet" href="<?= e(rmt_asset('assets/css/phase1.css')) ?>">
+<?php endif; ?>
+<?php if (rmt_design_v2('nav')): /* one look for every page */ ?>
+<link rel="stylesheet" href="<?= e(rmt_asset('assets/css/brand.css')) ?>">
 <?php endif; ?>
 <?php foreach ((array) ($__meta['css'] ?? []) as $__css): /* a page's own stylesheet, after the shared one */ ?>
 <link rel="stylesheet" href="<?= e(rmt_asset((string) $__css)) ?>">

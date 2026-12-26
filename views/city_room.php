@@ -31,7 +31,7 @@ $cityUrl = url('d/' . (string) $d['slug'] . '/travelers');
     <div class="card" style="margin:18px 0"><div class="card-body">
       <p style="margin:0"><?= $count > 0
           ? (int) $count . ($count === 1 ? ' traveler is' : ' travelers are') . ' checked in to ' . e((string) $d['name']) . ' right now.'
-          : 'Nobody is checked in to ' . e((string) $d['name']) . ' yet. Be the first and the room opens with you.' ?>
+          : 'Check in to ' . e((string) $d['name']) . ' to open the room.' ?>
         The room is for people who are in the city today. When a check-in runs out, that traveler and everything they said leave the room.</p>
     </div></div>
     <?php $ckDest = $d; $ckBack = '/city-room/' . (int) $d['id']; include __DIR__ . '/_checkin_card.php'; ?>

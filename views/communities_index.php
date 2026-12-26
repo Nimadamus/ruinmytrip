@@ -25,7 +25,7 @@
            the first stranger who finds it, and that stranger does not come back. A community earns
            its place here by having something in it and somebody besides its founder. */ ?>
   <?php if (!$communities): ?>
-    <p class="muted">No community is ready to be listed yet. They appear here once they have
+    <p class="muted">Communities are listed here once they have
       <?= RMT_COMMUNITY_MIN_ITEMS ?> things in them and <?= RMT_COMMUNITY_MIN_MEMBERS ?> members, so that
       the first person through the door finds something worth staying for.</p>
   <?php endif; ?>

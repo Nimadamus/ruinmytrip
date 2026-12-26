@@ -168,8 +168,8 @@
     </div>
     <p class="hint" style="margin:0">Destination and date range only. Never a precise or live location.</p>
   <?php else: ?>
-    <p class="muted" style="margin:0 0 12px">Be the first traveler with dates on the board. Add where and
-      when, and we tell you the moment anyone's dates overlap yours. Everybody arriving after you sees you first.</p>
+    <p class="muted" style="margin:0 0 12px">Add where and when, and we tell you the moment anyone's dates
+      overlap yours.</p>
     <p style="margin:0"><a class="btn btn-accent" data-cta="home_dates" href="<?= e(current_user() ? url('going') : url('plan?cta=home_dates')) ?>">Add your trip</a></p>
   <?php endif; ?>
 

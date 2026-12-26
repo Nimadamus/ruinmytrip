@@ -60,8 +60,8 @@ $filtered = $flt['lang'] !== '' || $flt['interest'] !== '' || $flt['offer'] !== 
       <div class="hl-people"><?php foreach ($locals as $lc) include __DIR__ . '/_hl_local.php'; ?></div>
     <?php else: ?>
       <div class="hl-empty">
-        <h3><?= $filtered ? 'Nobody matches those filters yet' : 'No locals in ' . e((string) $d['name']) . ' yet' ?></h3>
-        <p>Live in <?= e((string) $d['name']) ?>? Be the first local travelers can meet here. Only the city shows, and you choose who you meet.</p>
+        <h3><?= $filtered ? 'Nobody matches those filters yet' : 'Live in ' . e((string) $d['name']) . '?' ?></h3>
+        <p>Meet travelers who are coming to your city. Only the city shows, and you choose who you meet.</p>
         <a class="btn btn-primary" href="<?= e(url($me ? 'hosts-locals/me#local' : 'register?return=%2Fhosts-locals%2Fme')) ?>">Become a local</a>
       </div>
     <?php endif; ?>
@@ -77,8 +77,8 @@ $filtered = $flt['lang'] !== '' || $flt['interest'] !== '' || $flt['offer'] !== 
       <p><a class="v2-link" href="<?= e(url('buddies?dest=' . rawurlencode((string) $d['slug']))) ?>">Search every travel buddy in <?= e((string) $d['name']) ?> &rarr;</a></p>
     <?php else: ?>
       <div class="hl-empty">
-        <h3>Nobody has posted dates for <?= e((string) $d['name']) ?> yet</h3>
-        <p>Going? Post your dates and you will be told when somebody lines up with you.</p>
+        <h3>Going to <?= e((string) $d['name']) ?>?</h3>
+        <p>Post your dates and you will be told when somebody lines up with you.</p>
         <a class="btn btn-primary" href="<?= e(is_logged_in() ? url('buddies/new?dest=' . rawurlencode((string) $d['slug'])) : url('plan?buddy=1&cta=cta_buddy&d=' . rawurlencode((string) $d['slug']))) ?>">Post your trip</a>
       </div>
     <?php endif; ?>
@@ -97,7 +97,7 @@ $filtered = $flt['lang'] !== '' || $flt['interest'] !== '' || $flt['offer'] !== 
         <h3>No host is free on those dates</h3>
         <p>Try other dates, or meet a local instead.</p>
         <?php else: ?>
-        <h3>No hosts in <?= e((string) $d['name']) ?> yet</h3>
+        <h3>Host a traveler in <?= e((string) $d['name']) ?></h3>
         <p>Have a spare room or couch? Apply early. A moderator reviews every application before anybody sees it.</p>
         <a class="btn btn-primary" href="<?= e(url('hosts-locals/become-a-host')) ?>">Become a host</a>
         <?php endif; ?>

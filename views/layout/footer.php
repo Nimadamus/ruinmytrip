@@ -15,35 +15,21 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="<?= e(url()) ?>"><span class="brand-mark">◈</span> Ruin<span>My</span>Trip</a>
-      <p class="muted"><?php if (rmt_social_on('meetups')): ?>Real trips. Honest reviews. Safe, optional meetups. A travel community built on trust.<?php else: ?>Hidden fees, scams and tourist traps, flagged by official sources and travelers before you go.<?php endif; ?></p>
+      <a class="brand" href="<?= e(url()) ?>"><svg class="v2-brand-plane" viewBox="0 0 64 40" width="44" height="28" aria-hidden="true" focusable="false"><path d="M3 35c12 3 30-2 45-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M61 3c-2-1.6-5-1.4-7.4.3L44.8 9.6 27 6.4l-4 2.8 13.7 6.6-7.4 5.4-6.2-1.3-2.8 2.1 7.3 3.1 3.5 6.9 2.8-2.1-.6-6.3 7.4-5.4 4.6 14.6 4-2.8-.3-18 8.6-6.6c2.3-1.8 3-4.7 2.1-6z" fill="currentColor"/></svg> Ruin<span>My</span>Trip</a>
+      <p class="muted">Hidden fees, tourist taxes, scams and traps, checked against official sources before you go.</p>
     </div>
     <div>
-      <h4>Explore</h4>
-      <?php if (rmt_social_on('going')): ?><a href="<?= e(url('buddies')) ?>">Travel buddies</a><?php endif; ?>
-      <?php if (rmt_social_on('going')): ?><a href="<?= e(url('buddies/cruise')) ?>">Cruise buddies</a><?php endif; ?>
-      <a href="<?= e(url('map')) ?>">Travel map</a>
+      <h4>Fees and taxes</h4>
       <a href="<?= e(url('tourist-tax-calculator')) ?>">Tourist tax calculator</a>
-      <a href="<?= e(url('cruise-planner')) ?>">Cruise checklist planner</a>
+      <a href="<?= e(url('tourist-tax-2027')) ?>">2027 tourist tax changes</a>
+      <a href="<?= e(url('blog/us-hotel-taxes-2026')) ?>">US hotel taxes by city</a>
       <a href="<?= e(url('cruise-gratuities')) ?>">Cruise gratuity calculator</a>
       <a href="<?= e(url('cruise-port-fees')) ?>">Cruise port fees</a>
-      <a href="<?= e(url('blog/trip-went-wrong-what-you-can-claim')) ?>">Trip went wrong? What to claim</a>
+      <a href="<?= e(url('cruise-planner')) ?>">Cruise checklist planner</a>
       <a href="<?= e(url('ruined')) ?>">Travel warnings</a>
-      <?php if (rmt_social_on('going')): ?><a href="<?= e(url('travelers')) ?>">Travelers</a><?php endif; ?>
-      <?php if (rmt_social_on('going')): ?><a href="<?= e(url('going')) ?>">Who's going</a><?php endif; ?>
-      <?php if (rmt_social_on('meetups')): ?><a href="<?= e(url('meetups')) ?>">Meetups</a><?php endif; ?>
-      <?php if (rmt_social_on('talk')): ?><a href="<?= e(url('talk')) ?>">Travel talk</a><?php endif; ?>
       <a href="<?= e(url('explore')) ?>">Destinations</a>
-      <?php if (rmt_social_on('events')): ?><a href="<?= e(url('events')) ?>">Upcoming events</a><?php endif; ?>
-      <a href="<?= e(url('contribute')) ?>">Write a review</a>
-      <a href="<?= e(url('reviews')) ?>">Reviews</a>
-      <?php if (rmt_social_on('communities')): ?><a href="<?= e(url('communities')) ?>">Communities</a><?php endif; ?>
-      <?php if (rmt_social_on('collections')): ?><a href="<?= e(url('collections')) ?>">Collections</a><?php endif; ?>
-<?php /* Signed out this is a redirect to /login, which is a link worth nothing to a reader
-             and a wasted crawl to everybody else. */ ?>
+      <?php if (rmt_social_on('going')): ?><a href="<?= e(url('buddies')) ?>">Travel buddies</a><?php endif; ?>
       <?php if (current_user()): ?><a href="<?= e(url('matches')) ?>">Your matches</a><?php endif; ?>
-      <?php if (rmt_social_on('reviewers')): ?><a href="<?= e(url('leaderboard')) ?>">Top Reviewers</a><?php endif; ?>
-      <a href="<?= e(url('tags')) ?>">Topics</a>
     </div>
     <div>
       <?php if (rmt_social_on('meetups')): ?><h4>Community</h4>
