@@ -56,7 +56,7 @@ ok(str_contains($sv, '&& empty($events)'), 'an event match alone is not "no resu
 ok(str_contains($acq, "\$ev['label'] . ' ' . \$ev['city']"), 'the matcher reads name, city and campaign');
 
 echo "\n-- it is reachable --\n";
-foreach (['views/layout/header.php' => 'the header', 'views/layout/footer.php' => 'the footer',
+foreach (['views/layout/header.php' => 'the header', 'views/layout/nav_v2.php' => 'the menu',
           'views/explore.php' => 'explore'] as $file => $where) {
     ok(str_contains((string) file_get_contents(BASE_PATH . '/' . $file), "url('events')"),
        "linked from $where");

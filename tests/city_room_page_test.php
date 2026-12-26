@@ -41,7 +41,7 @@ $card = static function (int $uid, ?array $ckDest, array $dests = []): string {
 
 /* ---- before anybody checks in ---- */
 $h = $page($id('crana'), $cid);
-ok(str_contains($h, 'Nobody is checked in to') && str_contains($h, 'action="' . e(url('checkin')) . '"'), 'an empty room shows the way in');
+ok(!str_contains($h, 'Nobody is checked in to') && str_contains($h, 'action="' . e(url('checkin')) . '"'), 'an empty room shows the way in and does not advertise that it is empty');
 ok(!str_contains($h, 'msg-composer'), 'and no composer');
 ok(str_contains($h, 'noindex'), 'the room page is never indexed');
 $c = $card($id('crana'), null, $dests);
@@ -95,7 +95,7 @@ ok(!str_contains($h, 'Leo here') && !str_contains($h, '@crleo'), 'an expired tra
 ok(str_contains($h, '>1</span> checked in'), 'the count follows');
 $expire($id('crana'));
 $h = $page($id('crana'), $cid);
-ok(!str_contains($h, 'msg-composer') && str_contains($h, 'Nobody is checked in to'), 'and an expired reader is shown the way in, not the room');
+ok(!str_contains($h, 'msg-composer') && str_contains($h, 'action="' . e(url('checkin')) . '"'), 'and an expired reader is shown the way in, not the room');
 
 /* ---- words ---- */
 ok(rmt_checkin_left('2026-01-01 05:00:00', '2026-01-01 00:00:00') === '5 hours'

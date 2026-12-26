@@ -67,6 +67,8 @@ $tiers = $city ? array_filter($city['tiers'], static fn(array $t) => ($t['label'
     <button class="btn btn-accent tt-wide" type="submit"><?= $city ? 'Work it out' : 'Next' ?></button>
   </form>
 
+  <?php $embedKey = 'tourist-tax'; include __DIR__ . '/_embed_button.php'; ?>
+
   <?php if ($stayError): ?>
     <p role="alert">Enter a valid arrival date. Every night must fall between <?= $slug === 'tokyo' ? '1 January 2026' : '1 July 2026' ?> and 31 December 2027.<?= $slug === 'tokyo' ? ' Use whole yen.' : '' ?></p>
   <?php endif; ?>

@@ -95,7 +95,10 @@ ok(str_contains($src, "rmt_feedback_submit('trip_story'"), 'the report controlle
 
 echo "\nFeature flags:\n";
 $foot = (string) file_get_contents(BASE_PATH . '/views/layout/footer.php');
-foreach (['buddies', 'events', 'communities', 'leaderboard', 'travelers'] as $lnk) {
+foreach (['events', 'communities', 'leaderboard', 'travelers'] as $lnk) {
+    ok(!str_contains($foot, "url('$lnk')"), "footer no longer lists /$lnk (trimmed 2026-12-26, still in the menu)");
+}
+foreach (['buddies'] as $lnk) {
     ok(str_contains($foot, "): ?><a href=\"<?= e(url('$lnk')) ?>\"") && !str_contains($foot, "      <a href=\"<?= e(url('$lnk')) ?>\""), "footer /$lnk sits behind a flag");
 }
 ok(rmt_phase1_on(), 'Phase 1 is on by default');

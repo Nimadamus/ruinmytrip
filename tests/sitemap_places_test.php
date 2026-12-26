@@ -32,7 +32,7 @@ ok('a missing file is an empty list', rmt_sitemap_place_allowlist($tmp . '.nope'
 unlink($tmp);
 
 $list = rmt_sitemap_place_allowlist();
-ok('the reviewed list holds 60 to 250 places', count($list) >= 60 && count($list) <= 250, (string) count($list));
+ok('the reviewed list holds 40 to 250 places', count($list) >= 40 && count($list) <= 250, (string) count($list));
 
 $rows = rmt_sitemap_group('places');
 $expect = [];

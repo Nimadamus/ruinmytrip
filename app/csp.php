@@ -26,7 +26,9 @@ function rmt_csp_nonce(): string {
 const RMT_CSP_FORM_ACTION = "'self' https://accounts.google.com";
 
 function rmt_csp_enforced(): string {
-    return "object-src 'none'; base-uri 'self'; form-action " . RMT_CSP_FORM_ACTION . "; frame-ancestors 'self'";
+    // The three calculators made to be framed by other sites (app/embeds.php), and nothing else.
+    $frames = function_exists('rmt_embed_request') && rmt_embed_request() ? '*' : "'self'";
+    return "object-src 'none'; base-uri 'self'; form-action " . RMT_CSP_FORM_ACTION . "; frame-ancestors " . $frames;
 }
 
 function rmt_csp_report_only(string $nonce): string {

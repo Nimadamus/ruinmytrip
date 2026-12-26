@@ -83,7 +83,7 @@ ok('the board has no visitor id', !str_contains((string) $json, 'v1') && !str_co
 
 $welcome = (string) file_get_contents(BASE_PATH . '/views/welcome.php');
 ok('welcome can collect a name and a sentence', str_contains($welcome, 'name="display_name"') && str_contains($welcome, 'name="bio"'));
-ok('welcome says when the trip list is empty', str_contains($welcome, 'first listing'));
+ok('welcome says what posting dates does, with no empty room copy', str_contains($welcome, "when somebody's dates line up with yours") && !str_contains($welcome, 'first listing'));
 ok('welcome offers the map without an account step in the copy', str_contains($welcome, "url('map')"));
 
 echo $fails ? "\nacquire_board_test: $fails FAILED\n" : "\nacquire_board_test: all passed\n";

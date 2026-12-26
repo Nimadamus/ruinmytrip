@@ -54,6 +54,24 @@ function rmt_tips_money(float $v): string {
     return '$' . (fmod($v, 1.0) === 0.0 ? number_format($v, 0) : number_format($v, 2));
 }
 
+/** Questions shown on the page and repeated word for word in its FAQPage data. Worked out from the table. */
+function rmt_tips_faq(): array {
+    $all = []; $std = [];
+    foreach (RMT_CRUISE_TIPS as $l) {
+        foreach ($l['tiers'] as $t) $all[] = $t[1];
+        $std[$l['name']] = $l['tiers'][count($l['tiers']) - 1][1];
+    }
+    asort($std);
+    $lo = array_key_first($std); $hi = array_key_last($std);
+    $per = [];
+    foreach ($std as $n => $r) $per[] = $n . ' ' . rmt_tips_money($r);
+    return [
+        ['How much are cruise gratuities per day?', 'Across the ' . count($std) . ' lines here the daily charge runs from ' . rmt_tips_money(min($all)) . ' to ' . rmt_tips_money(max($all)) . ' per guest, depending on the line and cabin. For a regular cabin: ' . implode(', ', $per) . '.'],
+        ['What do gratuities come to for two people on a 7 night cruise?', 'In a regular cabin, from ' . rmt_tips_money(rmt_tips_total($std[$lo], 2, 7)) . ' on ' . $lo . ' to ' . rmt_tips_money(rmt_tips_total($std[$hi], 2, 7)) . ' on ' . $hi . '. That is the daily rate times two guests times seven nights.'],
+        ['Is there also a gratuity on drinks and dining?', 'Often. Royal Caribbean and Disney state 18% on beverages, and Carnival, Norwegian, Holland America and Celebrity state 20% on beverages or drink packages. It is charged on top of the daily amount.'],
+    ];
+}
+
 /** GET /cruise-gratuities */
 function cruise_tips_page(array $a): void {
     // One select, "line-tier" (royal-1), so the cabin list always matches the line without script.
@@ -72,6 +90,13 @@ function cruise_tips_page(array $a): void {
         'title' => 'Cruise gratuity calculator 2026: daily tips by cruise line | RuinMyTrip',
         'description' => 'What Royal Caribbean, Carnival, Norwegian, Princess, Holland America and Celebrity add per guest per day, from each line\'s own page, and the total for your cabin, guests and nights.',
         'canonical' => url('cruise-gratuities'),
+        'jsonld' => rmt_tool_jsonld('cruise-gratuities', 'Cruise gratuity calculator', [
+            'name' => 'Daily cruise gratuities by line and cabin',
+            'description' => 'The daily gratuity or crew charge per guest on ' . count(RMT_CRUISE_TIPS) . ' cruise lines, by cabin type, in US dollars, each read on the line\'s own US page.',
+            'dateModified' => RMT_CRUISE_TIPS_READ,
+            'variableMeasured' => ['Cruise line', 'Cabin type', 'Gratuity per guest per day (USD)'],
+        ], rmt_tips_faq()),
     ];
+    if ((string) ($_SERVER['QUERY_STRING'] ?? '') !== '') $meta['robots'] = 'noindex, follow';
     view('cruise_tips', compact('line', 'tier', 'guests', 'nights', 'result'), $meta);
 }

@@ -274,9 +274,11 @@ function rmt_merged_guides(): array {
     return $m;
 }
 
-/** '/d/<city>' for a merged guide, or null when it is not merged or the city page does not exist. */
-function rmt_merged_guide_target(string $slug): ?string {
+/** '/d/<city>' for a merged guide, or null when it is not merged or the city page does not exist.
+ *  A page that has already loaded its own city passes it as $known, which saves the lookup. */
+function rmt_merged_guide_target(string $slug, ?string $known = null): ?string {
     static $seen = [];
+    if ($known !== null) $seen[$known] = true;
     $city = rmt_merged_guides()['guides'][$slug] ?? null;
     if ($city === null) return null;
     $seen[$city] ??= (bool) q_one('SELECT 1 x FROM destinations WHERE slug = ?', [$city]);

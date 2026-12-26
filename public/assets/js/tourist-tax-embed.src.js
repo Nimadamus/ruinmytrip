@@ -10,7 +10,7 @@
     '.rmt-ttc .rmt-row{display:flex;gap:10px}.rmt-ttc .rmt-row label{flex:1}' +
     '.rmt-ttc .rmt-out{margin:6px 0 10px;padding:12px;background:#f4f6fa;border-radius:8px}' +
     '.rmt-ttc .rmt-total{font-size:26px;font-weight:700;margin:0}.rmt-ttc .rmt-sub{margin:4px 0 0;font-size:13px;color:#4a5468}' +
-    '.rmt-ttc .rmt-credit{margin:8px 0 0;font-size:12px;color:#4a5468}.rmt-ttc .rmt-credit a{color:#b3261e}';
+    '.rmt-ttc .rmt-credit{margin:8px 0 0;font-size:12px;color:#4a5468}.rmt-ttc .rmt-credit a{color:#0b5f86}';
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function money(v, cur) {

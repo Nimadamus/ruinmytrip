@@ -113,6 +113,8 @@ $routes = [
     ['GET',  '#^/tourist-tax-calculator$#',    'tourist_tax_page'],
     ['GET',  '#^/tourist-tax-calculator/embed$#', 'tourist_tax_embed_page'],
     ['GET',  '#^/embed/tourist-tax\.js$#',      'tourist_tax_embed_js'],
+    ['GET',  '#^/embed/(?<name>tourist-tax|cruise-gratuities|cruise-port-fees)$#', 'embed_page'],
+    ['GET',  '#^/llms\.txt$#',                 'llms_txt'],
     ['GET',  '#^/tourist-tax-2027$#',          'tourist_tax_2027_page'],
     ['GET',  '#^/tourist-tax-2027\.csv$#',     'tourist_tax_2027_csv'],
     ['POST', '#^/map/save$#',                  'travel_map_save'],

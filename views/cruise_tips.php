@@ -37,6 +37,8 @@
     <button class="btn btn-primary tt-wide" type="submit">Work it out</button>
   </form>
 
+  <?php $embedKey = 'cruise-gratuities'; include __DIR__ . '/_embed_button.php'; ?>
+
   <?php if ($result): ?>
     <section class="card cp-card" aria-live="polite">
       <h2><?= e(rmt_tips_money($result['total'])) ?> in gratuities</h2>
@@ -68,5 +70,13 @@
     </ul>
     <p>Ports add their own charges too: <a href="<?= e(url('cruise-port-fees')) ?>">see cruise port fees by country</a>.</p>
     <p>Already booked? <a href="<?= e(url('cruise-planner')) ?>">Get a dated checklist for your sailing</a>, free, no account.</p>
+  </section>
+
+  <section class="tt-faq">
+    <h2>Questions</h2>
+    <?php foreach (rmt_tips_faq() as [$q, $a]): ?>
+      <h3><?= e($q) ?></h3>
+      <p><?= e($a) ?></p>
+    <?php endforeach; ?>
   </section>
 </div>

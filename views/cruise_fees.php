@@ -8,6 +8,7 @@
     <h1>Cruise port fees 2026</h1>
     <p class="muted">Some countries and cities now charge cruise passengers per port, per day or per departure. Your line usually adds it to your onboard account, so it shows up on the last night, not in the fare.</p>
   </header>
+  <?php $embedKey = 'cruise-port-fees'; include __DIR__ . '/_embed_button.php'; ?>
 
   <?php foreach (RMT_CRUISE_FEES as $k => $f): ?>
     <section class="tt-table" id="<?= e($k) ?>">
@@ -29,5 +30,13 @@
     <h2>Before you sail</h2>
     <p>Each amount was read on the official page linked under it on <?= e(date('j F Y', strtotime(RMT_CRUISE_FEES_READ))) ?>, unless its note gives a later date. Places change these charges, so your booking and your line's notices are the final word.</p>
     <p>Daily crew charges are a separate line on the same bill: <a href="<?= e(url('cruise-gratuities')) ?>">see what your line adds per day</a>. Already booked? <a href="<?= e(url('cruise-planner')) ?>">Get a dated checklist for your sailing</a>, free, no account.</p>
+  </section>
+
+  <section class="tt-faq">
+    <h2>Questions</h2>
+    <?php foreach (rmt_fees_faq() as [$q, $a]): ?>
+      <h3><?= e($q) ?></h3>
+      <p><?= e($a) ?></p>
+    <?php endforeach; ?>
   </section>
 </div>

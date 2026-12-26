@@ -545,7 +545,7 @@
       <?php endif; ?>
 
       <?php /* The city's own guide, whole, when it is merged here (database/seo/merged_guides.json). */
-            if (!empty($cityGuide) && rmt_merged_guide_target((string) $cityGuide['slug']) !== null): ?>
+            if (!empty($cityGuide) && rmt_merged_guide_target((string) $cityGuide['slug'], (string) $d['slug']) !== null): ?>
         <section class="city-guide" id="<?= e($cityGuide['slug']) ?>">
           <div class="section-rule" style="margin-top:34px"><h2><?= e((string) $cityGuide['title']) ?></h2></div>
           <p class="hint" style="margin:0">Researched by the RuinMyTrip team from official sources. <?= rmt_editorial_badge() ?></p>

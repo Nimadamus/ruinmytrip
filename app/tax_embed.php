@@ -5,9 +5,8 @@ declare(strict_types=1);
  * The tourist tax calculator as a free embed (2026-11-17, plan weeks 6 to 9: "offer the calculator
  * as a free embed with a credit link for travel bloggers and city guides").
  *
- * A script, not an iframe. The whole site sends frame-ancestors 'self' and X-Frame-Options from
- * both PHP and Apache, and opening that up for one path would mean an Apache exception that every
- * later header change has to remember. A script tag needs none of it: GET /embed/tourist-tax.js
+ * A script, for sites that allow one. The iframe version is app/embeds.php (2026-12-26). This one
+ * needs no frame header exception: GET /embed/tourist-tax.js
  * returns the rates from rmt_tt_cities() and a small renderer, so the embed can never disagree with
  * the calculator, and the host page needs only:
  *
@@ -39,6 +38,8 @@ function rmt_tt_embed_data(): array {
 function tourist_tax_embed_js(array $a): void {
     $data = json_encode(['cities' => rmt_tt_embed_data(), 'home' => url('tourist-tax-calculator?utm_source=embed&utm_medium=widget'),
                          'year' => '2026'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
+    if (session_status() === PHP_SESSION_ACTIVE) session_abort();
+    header_remove('Set-Cookie');
     header('Content-Type: application/javascript; charset=utf-8');
     header('Cache-Control: public, max-age=3600');
     header('Access-Control-Allow-Origin: *');

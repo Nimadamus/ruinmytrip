@@ -19,17 +19,20 @@ for p in / /explore /travelers /founding /d/kyoto-japan /guides /reviews /meetup
          /login /register /terms /privacy /guidelines /safety /affiliate \
          /editorial-policy /sitemap.xml /robots.txt /travel-buddies/japan /start \
          /d/san-francisco-usa /d/manaus-brazil /d/buzios-brazil \
-         /blog /blog/tourist-taxes-2026 /blog/amsterdam-tourist-tax-2026 \
-         /blog/kyoto-lodging-tax-2026 /blog/edinburgh-visitor-levy-2026 \
+         /blog /blog/tourist-taxes-2026 \
+         /blog/edinburgh-visitor-levy-2026 \
          /p/anne-frank-house-amsterdam /p/basilica-de-la-sagrada-familia-barcelona \
-         /blog/barcelona-tourist-tax-2026 \
+         /llms.txt /embed/tourist-tax /embed/cruise-gratuities /embed/cruise-port-fees \
          /b7c4e91a2d8f4e0c9a1b6d5f3e8c2a70.txt /google415ee1e6530e2d0f.html; do check "$p" 200; done
+echo "-- merged notes and guides (expect 301) --"
+for p in /blog/amsterdam-tourist-tax-2026 /blog/kyoto-lodging-tax-2026 /blog/barcelona-tourist-tax-2026 \
+         /g/kyoto-japan-travel-guide; do check "$p" 301; done
 echo "-- editorial layer (expect 200) --"
 # These exist on any correctly published instance. They deliberately do NOT reference the demo
 # seed, which no longer exists anywhere: a smoke test that only passes against fabricated
 # fixtures tells you nothing about production.
 check /u/ruinmytrip 200
-check /g/kyoto-japan-travel-guide 200
+check /g/zanzibar-tanzania-travel-guide 200
 check /d/marrakech-morocco 200
 echo "-- negative (expect 404 / auth 302) --"
 check /this-page-does-not-exist 404

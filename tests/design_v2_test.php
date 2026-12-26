@@ -102,33 +102,33 @@ foreach ($pages as $path) {
 [$h1] = fetch($baseOff . '/explore');
 [$h2] = fetch($baseOn . '/explore');
 $navOld = preg_match('#<header class="site-header">(.*?)</header>#s', $h1, $m) ? $m[1] : '';
-$navNew = preg_match('#<header class="v2-header">(.*?)<main#s', $h2, $m) ? $m[1] : '';
+$navNew = preg_match('#<header class="v2-header[^"]*">(.*?)<main#s', $h2, $m) ? $m[1] : '';
 preg_match_all('#href="([^"]+)"#', $navOld, $o); preg_match_all('#href="([^"]+)"#', $navNew, $n);
 $lostNav = array_diff(array_unique($o[1]), array_unique($n[1]));
 ok('the redesigned navigation keeps every link the current one has', !$lostNav, implode(', ', $lostNav));
 
 // Home page v2: real places to rate, real cities, the embedded map.
 [$home] = fetch($baseOn . '/');
-ok('home v2 has the embedded travel map', str_contains($home, 'data-tm-embed'));
-ok('home v2 offers places to rate with one tap', (bool) preg_match('#review/new\?place=\d+&amp;rating=5&amp;src=home#', $home));
+ok('home v2 no longer loads the world map', !str_contains($home, 'data-tm-embed') && !str_contains($home, 'travel-map'));
+ok('home v2 leads with the fee tools', str_contains($home, '/tourist-tax-calculator') && str_contains($home, '/cruise-gratuities') && str_contains($home, '/cruise-port-fees') && str_contains($home, '/tourist-tax-2027'));
 ok('home v2 star links are nofollow', !preg_match('#<a href="[^"]*rating=\d[^"]*"(?![^>]*rel="nofollow")[^>]*>#', $home));
 
 // Preview and cookie.
 [$pv, $hdr] = fetch($baseOff . '/explore?design=v2');
-ok('a preview serves the redesign with the switches off', str_contains($pv, 'class="v2-header"'));
+ok('a preview serves the redesign with the switches off', str_contains($pv, 'class="v2-header'));
 ok('a preview still says index (never noindex, Nima 2026-11-18)', seo($pv)['robots'] === 'index, follow', (string) seo($pv)['robots']);
 ok('a preview sets the preview cookie', (bool) preg_grep('#^Set-Cookie: rmt_design=v2#i', $hdr));
 [$ck] = fetch($baseOff . '/d/lisbon-portugal', 'rmt_design=v2');
-ok('the cookie carries the preview to the next page', str_contains($ck, 'class="v2-header"') && str_contains($ck, 'v2-city-hero'));
+ok('the cookie carries the preview to the next page', str_contains($ck, 'class="v2-header') && str_contains($ck, 'v2-city-hero'));
 ok('a cookie preview keeps the page indexable', seo($ck)['robots'] === seo(fetch($baseOff . '/d/lisbon-portugal')[0])['robots']);
 [$back] = fetch($baseOn . '/explore?design=v1');
-ok('?design=v1 shows the current site with the switches on', !str_contains($back, 'class="v2-header"'));
+ok('?design=v1 shows the current site with the switches on', !str_contains($back, 'class="v2-header'));
 
 // The top places block on its own.
 [$c0] = fetch($baseOff . '/d/lisbon-portugal');
 [$c1] = fetch($baseTop . '/d/lisbon-portugal');
 ok('top places are off by default', !str_contains($c0, 'v2-top-places'));
-ok('RMT_CITY_TOP_PLACES=1 adds top places to the current city page', str_contains($c1, 'v2-top-places') && !str_contains($c1, 'class="v2-header"'));
+ok('RMT_CITY_TOP_PLACES=1 adds top places to the current city page', str_contains($c1, 'v2-top-places') && !str_contains($c1, 'class="v2-header'));
 $added = array_diff(links($c1), links($c0));
 ok('top places only adds place links', !array_filter($added, static fn($u) => !str_starts_with($u, '/p/')), implode(', ', $added));
 ok('top places keep every SEO signal', seo($c0) === seo($c1));

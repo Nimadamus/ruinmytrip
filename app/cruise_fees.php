@@ -75,12 +75,30 @@ const RMT_CRUISE_FEES = [
         'source_name' => 'City of Amsterdam tax rates 2027'],
 ];
 
+/** Questions shown on the page and repeated word for word in its FAQPage data. Taken from the table. */
+function rmt_fees_faq(): array {
+    $g = RMT_CRUISE_FEES['greece']['rows'];
+    return [
+        ['Which places charge cruise passengers a fee?', 'This page covers ' . implode(', ', array_map(fn($f) => $f['place'], array_slice(RMT_CRUISE_FEES, 0, -1))) . ' and ' . RMT_CRUISE_FEES[array_key_last(RMT_CRUISE_FEES)]['place'] . '. Other ports may charge too; we list a place only when its official or cruise line page could be read.'],
+        ['How much is the cruise fee in Mykonos and Santorini?', $g[0][1] . ' per person per port call from 1 June to 30 September, ' . $g[1][1] . ' in April, May and October, and ' . $g[2][1] . ' from 1 November to 31 March.'],
+        ['How much is the Barcelona cruise tax?', RMT_CRUISE_FEES['barcelona']['rows'][0][1] . ' per person when the ship stays 12 hours or less, and ' . RMT_CRUISE_FEES['barcelona']['rows'][2][1] . ' when it stays longer, per day or part of a day. The short stop total is set to rise to ' . RMT_CRUISE_FEES['barcelona']['rows'][1][1] . ' in 2027.'],
+        ['How do I pay a cruise port fee?', 'Your line usually adds it to your onboard account, so it shows up on the last night, not in the fare.'],
+    ];
+}
+
 /** GET /cruise-port-fees */
 function cruise_fees_page(array $a): void {
     $meta = [
         'title' => 'Cruise port fees 2026: passenger taxes in Greece, Iceland, Japan and Barcelona | RuinMyTrip',
         'description' => 'What a cruise passenger pays per port in Mykonos, Santorini and the rest of Greece, Iceland, Japan, Barcelona, Amsterdam and La Romana, read from official pages, with when it lands on your onboard bill.',
         'canonical' => url('cruise-port-fees'),
+        'jsonld' => rmt_tool_jsonld('cruise-port-fees', null, [
+            'name' => 'Cruise passenger fees by port',
+            'description' => 'Government and city charges on cruise passengers in ' . implode(', ', array_map(fn($f) => $f['place'], RMT_CRUISE_FEES)) . ', with the amount, when it applies and the source.',
+            // Amsterdam was read later than the rest; Barcelona's 2027 vote later still (see the notes).
+            'dateModified' => '2026-12-23',
+            'variableMeasured' => ['Place', 'When it applies', 'Amount per passenger'],
+        ], rmt_fees_faq()),
     ];
     view('cruise_fees', [], $meta);
 }

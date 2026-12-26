@@ -58,6 +58,14 @@ document.querySelectorAll('img[data-hide-broken]').forEach(function (img) {
 document.querySelectorAll('.site-nav a').forEach(a =>
   a.addEventListener('click', () => document.body.classList.remove('nav-open')));
 
+// "Embed this calculator" (views/_embed_button.php).
+document.addEventListener('click', function (e) {
+  const open = e.target.closest('[data-embed-open]');
+  if (open) { const d = document.getElementById(open.getAttribute('data-embed-open')); if (d && d.showModal) d.showModal(); return; }
+  const dlg = e.target.closest('dialog.em-dialog');
+  if (dlg && (e.target === dlg || e.target.closest('[data-embed-close]'))) dlg.close();
+});
+
 document.addEventListener('click', function (e) {
   const b = e.target.closest('[data-copy]');
   if (!b) return;

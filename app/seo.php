@@ -36,6 +36,21 @@ function rmt_jsonld_prune(array $data): array {
     return $out;
 }
 
+/**
+ * JSON-LD for a calculator or fee table: the tool, the table behind it, and the questions printed on
+ * the page. Every value comes from what the page shows; nothing is claimed here that is not there.
+ */
+function rmt_tool_jsonld(string $path, ?string $app, array $dataset, array $faq): string {
+    $out = $app === null ? '' : jsonld(['@context' => 'https://schema.org', '@type' => 'WebApplication', 'name' => $app,
+        'url' => url($path), 'applicationCategory' => 'TravelApplication', 'operatingSystem' => 'Any',
+        'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD']]);
+    return $out
+        . jsonld(['@context' => 'https://schema.org', '@type' => 'Dataset'] + $dataset + ['url' => url($path), 'isAccessibleForFree' => true,
+            'creator' => ['@type' => 'Organization', 'name' => 'RuinMyTrip', 'url' => url('')]])
+        . jsonld(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(
+            fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faq)]);
+}
+
 /** BreadcrumbList JSON-LD from [['name'=>,'url'=>], ...]. */
 function breadcrumb_jsonld(array $crumbs): string {
     $items = [];
