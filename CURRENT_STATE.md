@@ -1,4 +1,11 @@
-# 2026-12-23 READ FIRST: Google visibility collapsed on 12/13
+# 2026-12-26 READ FIRST: recovery sprint. Part A LIVE, Part B on DEV waiting for Nima's yes
+- LIVE = main d48c741: 181 fake accounts deleted 12/25 10:38 PM PST, sign up hardened 10:55 PM PST (hidden field, limits per connection and subnet, confirmation mail stop at 15/hour and 30/day, Turnstile ready behind TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY in /srv/env/ruinmytrip-web.env). Rollback: docker tag bl/ruinmytrip:rollback_20261225_ef88a99 bl/ruinmytrip:latest && cd /srv && docker compose up -d --no-build --no-deps ruinmytrip
+- DEV = branch dev/rmt-01-recovery (97581d1, 03e65f0, b1b2990, acf0525), not pushed, NOT live. Gate on acf0525: 200 suites green. 432 sitemap addresses: 131 redirect (82 guides, 49 notes), 32 places leave the sitemap only, 269 stay.
+- Review packet: OneDrive Desktop, RMT Review/rmt-01-recovery-and-reposition. Do not deploy Part B without his yes.
+- GO LIVE STEPS after his yes: (1) set merged_on in database/seo/merged_notes.json (later[0]) and merged_guides.json to that day; (2) gate, merge to main, build image with the changed files plus a separate COPY of docker/000-default.conf to /etc/apache2/sites-available/000-default.conf, tag the rollback; (3) in the container run rmt_upsert_editorial_blog() (save the changed rows first), rebuild the sitemap; NEVER the full publish_editorial.php --apply; (4) check /embed/* can be framed and other pages still send SAMEORIGIN, check the 301s, scripts/smoke_test.sh, then the IndexNow script.
+- Open: Resend bounce and complaint numbers need the Resend dashboard signed in; 253 "Test" contact messages from the bot flood are still in the live feedback table, deletion not authorized; KPI read Mon 12/28 (fake signups already excluded).
+
+# 2026-12-23: Google visibility collapsed on 12/13
 - Impressions per day: 12/12 292, 12/13 19, 12/14 to 12/22 between 1 and 5. Every page type fell together (blog 1,120 to 10, 10 days before vs after). Other sites on the same Search Console account did not drop.
 - Not technical, as far as checked 12/23: pages still indexed and crawled, live 200 with index/follow and right canonical, robots.txt fine, sitemap read 12/22, no manual action, no security issue, no removals.
 - Likely cause (inference, not proven): Google demoted the site. Dashboard: spam update 12/8 to 12/9, core update 11/24 to 12/18. Same pattern in September: spam update 9/24, impressions 752 to 171 the week of 9/28, back in November. The drop came before our 12/15 release.
