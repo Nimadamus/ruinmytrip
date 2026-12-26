@@ -86,7 +86,7 @@ function rmt_sitemap_group(string $group): array {
                Google. Forms, account doors, legal boilerplate and member lists stay open and
                indexable, they are just not submitted. A people page comes back below on its own once
                real members are on it. */
-            foreach (['/', '/tourist-tax-calculator', '/tourist-tax-2027', '/cruise-gratuities', '/cruise-port-fees', '/cruise-planner',
+            foreach (['/', '/tourist-tax-calculator', '/tourist-tax-2027', '/2027-travel-fees-index', '/trip-claim-checker', '/cruise-gratuities', '/cruise-port-fees', '/cruise-planner',
                       '/ruined', '/explore', '/buddies', '/buddies/cruise', '/about', '/editorial-policy', '/privacy', '/safety'] as $p) $add($p);
             foreach (array_keys(RMT_BUDDY_LANDING) as $bl) $add('/' . rmt_buddy_landing_path($bl));
             /* Hosts & Locals: a city page only when a real member is on it, and the hub only then too. */

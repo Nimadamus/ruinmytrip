@@ -12,7 +12,7 @@ $newCount = count(array_filter($rows, static fn(array $r) => $r['new']));
     <p class="tt-kicker">Data study<?= $checked !== '' ? ', checked ' . e(date('j F Y', (int) strtotime($checked))) : '' ?></p>
     <h1>Every European tourist tax change for 2027, ranked</h1>
     <p class="muted"><?= count($rows) ?> European cities change what visitors pay for a night in 2027<?= $newCount ? ', ' . $newCount . ' of them with a tax that did not exist before' : '' ?>. We priced the same trip in each and ranked them by how much more it pays. Every rate links to the city or government page it comes from.</p>
-    <p class="tt-links"><a href="<?= e(url('tourist-tax-2027.csv')) ?>">Download the table (CSV)</a> <a href="#method">How we worked it out</a></p>
+    <p class="tt-links"><a href="<?= e(url('2027-travel-fees-index')) ?>">All 2027 travel fees in one table</a> <a href="<?= e(url('tourist-tax-2027.csv')) ?>">Download the table (CSV)</a> <a href="#method">How we worked it out</a></p>
   </header>
 
   <section class="tt-table" id="ranking">

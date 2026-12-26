@@ -6,7 +6,7 @@
   <header class="tt-head">
     <p class="tt-kicker">Free travel tool</p>
     <h1>Cruise port fees 2026</h1>
-    <p class="muted">Some countries and cities now charge cruise passengers per port, per day or per departure. Your line usually adds it to your onboard account, so it shows up on the last night, not in the fare.</p>
+    <p class="muted">Some countries and cities now charge cruise passengers per port, per day or per departure. Your line usually adds it to your onboard account, so it shows up on the last night, not in the fare. <a href="<?= e(url('trip-claim-checker?problem=cruise')) ?>">Ship skipped a port?</a></p>
   </header>
   <?php $embedKey = 'cruise-port-fees'; include __DIR__ . '/_embed_button.php'; ?>
 

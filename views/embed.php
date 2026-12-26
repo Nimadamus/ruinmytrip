@@ -30,6 +30,7 @@ button{width:100%;min-height:44px;border:0;border-radius:8px;background:#071a35;
 .o b{display:block;font-size:26px;line-height:1.2;color:#071a35}.o p{margin:4px 0 0;font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 0;border-top:1px solid #eaf0f7;vertical-align:top}td:last-child{padding-left:12px;text-align:right;font-weight:700;white-space:nowrap}
 .n{margin:10px 0 0;font-size:12px;color:#52637a}a{color:#0b5f86}
+.t{max-height:330px;overflow:auto;padding-right:8px}.t small{display:block;font-size:12px;color:#52637a}
 .rmt-ttc{max-width:none!important;padding:0!important;border:0!important}
 </style>
 </head>
@@ -63,6 +64,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 0;border
   <div class="o"><b><?= e(rmt_tips_money(rmt_tips_total($rate, $guests, $nights))) ?></b>
     <p><?= e(RMT_CRUISE_TIPS[$line]['name'] . ', ' . $label) ?>: <?= e(rmt_tips_money($rate)) ?> a day x <?= $guests ?> guest<?= $guests === 1 ? '' : 's' ?> x <?= $nights ?> night<?= $nights === 1 ? '' : 's' ?>.</p></div>
   <p class="n">Rates read on each line's own page, <?= e(date('j F Y', strtotime(RMT_CRUISE_TIPS_READ))) ?>. <a href="<?= e($more) ?>" target="_blank" rel="noopener">Sources and every line on RuinMyTrip</a></p>
+<?php elseif ($key === 'travel-fees-2027'):
+    $type = (string) input('type');
+    if (!isset(RMT_TFI_TYPES[$type])) $type = 'tax2027';
+    $fees = array_filter(rmt_tfi_sorted(RMT_TFI_DEFAULT, 'high'), static fn($r) => $r['type'] === $type); ?>
+  <h1><?= e($embed['title']) ?></h1>
+  <form method="get" action="<?= e(url('embed/travel-fees-2027')) ?>">
+    <label>Charge
+      <select name="type"><?php foreach (RMT_TFI_TYPES as $k => $label): ?><option value="<?= e($k) ?>"<?= $k === $type ? ' selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?></select>
+    </label>
+    <button type="submit">Show</button>
+  </form>
+  <div class="o"><p><strong>Cost for a family of 4 (7 nights)</strong></p>
+    <div class="t" tabindex="0" role="region" aria-label="Rates"><table><?php foreach ($fees as $r): ?><tr><td><?= e($r['place']) ?><small><?= e($r['rate']) ?></small></td><td><?= e(rmt_tfi_range($r['cost'])) ?></td></tr><?php endforeach; ?></table></div></div>
+  <p class="n">Two adults, two children, one $<?= RMT_TFI_DEFAULT['price'] ?> room a night, or one port call. Checked <?= e(date('j F Y', (int) strtotime(RMT_TFI_CHECKED))) ?>. <a href="<?= e($more) ?>" target="_blank" rel="noopener">Sources and your own trip on RuinMyTrip</a></p>
 <?php else:
     $port = (string) input('port');
     if (!isset(RMT_CRUISE_FEES[$port])) $port = (string) array_key_first(RMT_CRUISE_FEES);

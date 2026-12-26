@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 /**
  * Calculators other sites can put on their own pages (2026-12-26):
- *   /embed/tourist-tax, /embed/cruise-gratuities, /embed/cruise-port-fees
+ *   /embed/tourist-tax, /embed/cruise-gratuities, /embed/cruise-port-fees, /embed/travel-fees-2027
  *
  * Each is a small standalone page meant for an iframe. It reads the same constants as the full
- * page, so an embed can never disagree with it. These three paths, and no others, may be framed by
+ * page, so an embed can never disagree with it. These four paths, and no others, may be framed by
  * another site: rmt_csp_enforced() answers "frame-ancestors *" for them, and docker/000-default.conf
- * leaves X-Frame-Options and its own frame-ancestors off for exactly the same three.
+ * leaves X-Frame-Options and its own frame-ancestors off for exactly the same four.
  *
  * They are noindex with a canonical to the full page: a second copy of a calculator is not a page a
  * search engine needs. They set no cookies. The credit link lives in the copied snippet, in the host
@@ -18,9 +18,10 @@ const RMT_EMBEDS = [
     'tourist-tax' => ['page' => 'tourist-tax-calculator', 'title' => 'Tourist tax calculator', 'height' => 520],
     'cruise-gratuities' => ['page' => 'cruise-gratuities', 'title' => 'Cruise gratuity calculator', 'height' => 440],
     'cruise-port-fees' => ['page' => 'cruise-port-fees', 'title' => 'Cruise port fees', 'height' => 480],
+    'travel-fees-2027' => ['page' => '2027-travel-fees-index', 'title' => 'The 2027 travel fees index', 'height' => 680],
 ];
 
-/** Is this request one of the three framed pages? Exact paths only. */
+/** Is this request one of the four framed pages? Exact paths only. */
 function rmt_embed_request(?string $uri = null): bool {
     $path = (string) parse_url($uri ?? (string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
     return (bool) preg_match('#^/embed/(?:' . implode('|', array_keys(RMT_EMBEDS)) . ')$#', $path);

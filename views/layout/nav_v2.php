@@ -37,6 +37,8 @@ $nv2On = static fn(string $p): string => ($p === '/' ? $nv2Path === '/' : str_st
         <div class="v2-more-panel">
           <a href="<?= e(url('explore')) ?>">Cities</a>
           <a href="<?= e(url('cruise-port-fees')) ?>">Cruise port fees</a>
+          <a href="<?= e(url('2027-travel-fees-index')) ?>">2027 travel fees index</a>
+          <a href="<?= e(url('trip-claim-checker')) ?>">What can I claim?</a>
           <a href="<?= e(url('reviews')) ?>">Reviews</a>
           <a data-cta="nav_report" href="<?= e(url('report-a-trap')) ?>">Report a Trap</a>
           <a href="<?= e(url('map')) ?>">Travel map</a>
@@ -100,6 +102,10 @@ $nv2On = static fn(string $p): string => ($p === '/' ? $nv2Path === '/' : str_st
       <span><b>Hotel &amp; tourist tax calculator</b><small>What the city adds to your room bill</small></span></a>
     <a class="v2-sheet-item" href="<?= e(url('tourist-tax-2027')) ?>"><span class="v2-si-ico" aria-hidden="true">↗</span>
       <span><b>2027 fee changes</b><small>New and rising tourist taxes, with dates</small></span></a>
+    <a class="v2-sheet-item" href="<?= e(url('2027-travel-fees-index')) ?>"><span class="v2-si-ico" aria-hidden="true">$</span>
+      <span><b>2027 travel fees index</b><small>Taxes, tips and port fees in one table</small></span></a>
+    <a class="v2-sheet-item" href="<?= e(url('trip-claim-checker')) ?>"><span class="v2-si-ico" aria-hidden="true">✓</span>
+      <span><b>What can I claim?</b><small>Flights, bags, cruises and hotel fees</small></span></a>
     <a class="v2-sheet-item" href="<?= e(url('cruise-gratuities')) ?>"><span class="v2-si-ico" aria-hidden="true">⚓</span>
       <span><b>Cruise gratuities</b><small>Daily tips by cruise line</small></span></a>
     <a class="v2-sheet-item" href="<?= e(url('cruise-port-fees')) ?>"><span class="v2-si-ico" aria-hidden="true">⚑</span>

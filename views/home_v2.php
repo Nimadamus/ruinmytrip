@@ -117,6 +117,7 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
         <?php endforeach; ?>
         </ul>
         <a class="v2-link" href="<?= e(url('tourist-tax-2027')) ?>" data-cta="home_tax_changes">Every 2027 change →</a>
+        <a class="v2-link" href="<?= e(url('trip-claim-checker')) ?>" data-cta="home_claims">Trip already ruined? See what you can claim →</a>
       </div>
       <?php endif; ?>
     </div>

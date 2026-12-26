@@ -22,7 +22,7 @@ for p in / /explore /travelers /founding /d/kyoto-japan /guides /reviews /meetup
          /blog /blog/tourist-taxes-2026 \
          /blog/edinburgh-visitor-levy-2026 \
          /p/anne-frank-house-amsterdam /p/basilica-de-la-sagrada-familia-barcelona \
-         /llms.txt /embed/tourist-tax /embed/cruise-gratuities /embed/cruise-port-fees \
+         /llms.txt /embed/tourist-tax /embed/cruise-gratuities /embed/cruise-port-fees /embed/travel-fees-2027 /2027-travel-fees-index /trip-claim-checker \
          /b7c4e91a2d8f4e0c9a1b6d5f3e8c2a70.txt /google415ee1e6530e2d0f.html; do check "$p" 200; done
 echo "-- merged notes and guides (expect 301) --"
 for p in /blog/amsterdam-tourist-tax-2026 /blog/kyoto-lodging-tax-2026 /blog/barcelona-tourist-tax-2026 \

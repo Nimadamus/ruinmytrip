@@ -22,6 +22,8 @@
       <h4>Fees and taxes</h4>
       <a href="<?= e(url('tourist-tax-calculator')) ?>">Tourist tax calculator</a>
       <a href="<?= e(url('tourist-tax-2027')) ?>">2027 tourist tax changes</a>
+      <a href="<?= e(url('2027-travel-fees-index')) ?>">2027 travel fees index</a>
+      <a href="<?= e(url('trip-claim-checker')) ?>">What can I claim?</a>
       <a href="<?= e(url('blog/us-hotel-taxes-2026')) ?>">US hotel taxes by city</a>
       <a href="<?= e(url('cruise-gratuities')) ?>">Cruise gratuity calculator</a>
       <a href="<?= e(url('cruise-port-fees')) ?>">Cruise port fees</a>

@@ -7,7 +7,7 @@
  *   - the sitemap index carries the newest real date of each part, and no merged address
  *   - login, register and forgot password are noindex, follow; real pages stay index, follow
  *   - /llms.txt answers 200 as text, and every address in it is a page
- *   - the three embeds may be framed, set no cookie and are noindex; no other page may be framed
+ *   - the four embeds may be framed, set no cookie and are noindex; no other page may be framed
  *   - the calculators show the button and the exact code
  *   - FAQ markup repeats words that are on the page
  *   - the home page stays under 80 KB and says nothing about being empty
@@ -101,7 +101,7 @@ $robots = static fn(string $h): string => preg_match('#<meta name="robots" conte
 foreach (['/login', '/register', '/forgot-password'] as $p) ok("$p is noindex, follow", $robots(get($p)[1]) === 'noindex, follow');
 [, $home] = get('/');
 $pages = ['/' => $home];
-foreach (['/tourist-tax-calculator', '/cruise-gratuities', '/cruise-port-fees', '/tourist-tax-2027', '/d/rome-italy', '/explore', '/blog'] as $p) $pages[$p] = get($p)[1];
+foreach (['/tourist-tax-calculator', '/cruise-gratuities', '/cruise-port-fees', '/tourist-tax-2027', '/2027-travel-fees-index', '/trip-claim-checker', '/d/rome-italy', '/explore', '/blog'] as $p) $pages[$p] = get($p)[1];
 foreach ($pages as $p => $h) ok("$p stays index, follow", $robots($h) === 'index, follow', $robots($h));
 
 /* ---- llms.txt ---- */
@@ -116,7 +116,7 @@ foreach (array_unique($m[1]) as $u) {
     if ($c !== 200) $bad[] = path_of($u) . " $c";
 }
 ok(count(array_unique($m[1])) . ' addresses in llms.txt are live pages', count($m[1]) > 5 && !$bad, implode('; ', array_slice($bad, 0, 4)));
-foreach (['tourist-tax-calculator', 'tourist-tax-2027', 'cruise-gratuities', 'cruise-port-fees', 'us-hotel-taxes-2026'] as $s) ok("llms.txt names $s", str_contains($txt, $s));
+foreach (['tourist-tax-calculator', 'tourist-tax-2027', 'cruise-gratuities', 'cruise-port-fees', 'us-hotel-taxes-2026', '2027-travel-fees-index', 'trip-claim-checker'] as $s) ok("llms.txt names $s", str_contains($txt, $s));
 
 /* ---- embeds ---- */
 foreach (RMT_EMBEDS as $key => $e) {
@@ -132,10 +132,10 @@ foreach (RMT_EMBEDS as $key => $e) {
 ok('an unknown embed is a 404', get('/embed/nothing')[0] === 404);
 ok('a lookalike path gets no framing', !rmt_embed_request('/embed/tourist-tax/x') && !rmt_embed_request('/login?x=/embed/tourist-tax'));
 $conf = (string) file_get_contents($root . '/docker/000-default.conf');
-ok('Apache leaves the frame headers off for the same three paths', str_contains($conf, '/embed/(' . implode('|', array_keys(RMT_EMBEDS)) . ')'));
+ok('Apache leaves the frame headers off for the same four paths', str_contains($conf, '/embed/(' . implode('|', array_keys(RMT_EMBEDS)) . ')'));
 
 /* ---- markup says what the page says ---- */
-foreach (['/tourist-tax-calculator', '/cruise-gratuities', '/cruise-port-fees'] as $p) {
+foreach (['/tourist-tax-calculator', '/cruise-gratuities', '/cruise-port-fees', '/2027-travel-fees-index', '/trip-claim-checker'] as $p) {
     preg_match_all('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $pages[$p], $m);
     $types = []; $missing = []; $text = text_of($pages[$p]);
     $walk = static function ($n) use (&$walk, &$types, &$missing, $text): void {

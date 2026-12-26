@@ -70,6 +70,7 @@ function rmt_tt27_rows(): array {
             'cur' => $cur, 'status' => (string) $r['status'],
             'date' => (string) ($r['effective_date'] ?? ''), 'rate_2026' => (string) ($r['rate_2026'] ?? ''),
             'rate_2027' => (string) ($r['rate_2027'] ?? ''), 'notes' => (string) ($r['who_pays_notes'] ?? ''),
+            'calc' => $r['calc_2027'], 'cap' => $cap27,
             'now' => $now, 'next' => $next,
             'rise_pct' => $now > 0 ? round(($next - $now) / $now * 100, 1) : null,
             'new' => $now <= 0 && $next > 0,

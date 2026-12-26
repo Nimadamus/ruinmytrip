@@ -1,6 +1,6 @@
 <?php /** "Embed this calculator": the button and its dialog. @var string $embedKey a key of RMT_EMBEDS */
 $embedCode = rmt_embed_snippet($embedKey); ?>
-<p class="em-bar"><button class="btn btn-ghost btn-sm" type="button" data-embed-open="embed-<?= e($embedKey) ?>"><?= $embedKey === 'cruise-port-fees' ? 'Embed this fee table' : 'Embed this calculator' ?></button>
+<p class="em-bar"><button class="btn btn-ghost btn-sm" type="button" data-embed-open="embed-<?= e($embedKey) ?>"><?= ['cruise-port-fees' => 'Embed this fee table', 'travel-fees-2027' => 'Embed this 2027 table'][$embedKey] ?? 'Embed this calculator' ?></button>
   <span class="muted">Free for travel blogs, cruise groups and agents.</span></p>
 <dialog class="em-dialog" id="embed-<?= e($embedKey) ?>" aria-labelledby="em-h-<?= e($embedKey) ?>">
   <button class="em-x" type="button" data-embed-close aria-label="Close">&times;</button>
