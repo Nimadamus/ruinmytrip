@@ -100,7 +100,7 @@ $hxSvg = static fn(string $k, int $s = 24): string => '<svg viewBox="0 0 24 24" 
         <?php foreach ($rxStay as $r): ?>
           <tr><th scope="row"><a href="<?= e(url('tourist-tax-calculator?city=' . $r['key'])) ?>" rel="nofollow" data-cta="home_tax_city"><?= e($r['name']) ?></a></th>
             <td class="num"><?= e(rmt_tt_money($r['now'], 'EUR')) ?></td>
-            <td class="num<?= $r['next'] !== null ? ' rx-up' : '' ?>"><?= $r['next'] !== null ? e(rmt_tt_money((float) $r['next'], 'EUR')) . (stripos((string) $r['status'], 'estimate') !== false ? ' (estimate)' : '') : 'No change listed' ?></td></tr>
+            <td class="num<?= $r['next'] !== null ? ' rx-up' : '' ?>"><?= $r['next'] !== null ? e(rmt_tt_money((float) $r['next'], 'EUR')) . (stripos((string) $r['status'], 'estimate') !== false ? ' <small>estimate</small>' : '') : 'No change listed' ?></td></tr>
         <?php endforeach; ?>
         </tbody></table>
         <a class="v2-link" href="<?= e(url('tourist-tax-calculator')) ?>" data-cta="home_tax">All <?= count($rxAll) ?> cities and their sources →</a>

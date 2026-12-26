@@ -22,12 +22,18 @@ html.rmt-light{
 body:not(:has(.v2-hx)) .v2-header.v2-header-home{background:#071a35}
 .v2-header-home .v2-links>a .v2-li{color:#00e5ff!important;fill:none!important}
 .v2-header-home .v2-links>a:nth-child(4) .v2-li{color:#ff6b75!important}
-@media (min-width:901px) and (max-width:1340px){.v2-header-home .v2-links>a .v2-li{display:none}}
+@media (min-width:900.02px) and (max-width:1199px){.v2-header-home .v2-brand small{display:none}}
+@media (min-width:900.02px) and (max-width:1000px){.v2-header-home .v2-links>a,.v2-header-home .v2-more>summary{font-size:.86rem!important;padding:10px 5px!important}.v2-header-home .v2-brand-plane{display:none}}
+@media (min-width:1200px){.v2-header-home .v2-links>a,.v2-header-home .v2-more>summary{white-space:nowrap}}
+@media (min-width:900.02px) and (max-width:1560px){.v2-header-home .v2-links>a,.v2-header-home .v2-more>summary{font-size:.93rem;padding:10px 7px;gap:7px}.v2-header-home .v2-links{gap:2px}}
+@media (min-width:900.02px) and (max-width:1340px){.v2-header-home .v2-links>a .v2-li{display:none}}
 
 /* footer */
 .rmt-light .site-footer{background:#071a35}
 .v2-nav .site-footer .brand{display:inline-flex;align-items:center;gap:10px;font-style:italic;font-weight:800}
 .v2-nav .site-footer .brand span{color:#00e5ff}
+.v2-nav .site-footer .brand b{font-weight:800;color:#fff}
+.v2-nav .site-footer .footer-base a{color:#7fd8ee}
 .site-footer .v2-brand-plane{display:block;filter:none}
 
 /* sign up, log in and the other short forms */
@@ -54,6 +60,7 @@ body:not(:has(.v2-hx)) .v2-header.v2-header-home{background:#071a35}
 .rx-table thead th{font-size:.8rem;color:var(--muted)}
 .rx-table .num{text-align:right;padding-right:0;padding-left:8px;font-variant-numeric:tabular-nums}
 .rx-table td{font-weight:500}
+.rx-table th,.rx-table td{overflow-wrap:normal;word-break:normal}
 .rx-table small{display:block;font-weight:400;color:var(--muted);font-size:.84rem;line-height:1.4}
 .rx-table .rx-up{color:#b42318;font-weight:700}
 .rx-changes{list-style:none;margin:0;padding:0}
@@ -87,3 +94,4 @@ body:not(:has(.v2-hx)) .v2-header.v2-header-home{background:#071a35}
 .em-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface-3);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
 .em-code{display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical;overflow-wrap:anywhere}
 .em-actions{display:flex;flex-wrap:wrap;gap:10px}
+.v2-header-home ~ main .v2-home-chips{margin-top:18px}

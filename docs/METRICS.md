@@ -94,3 +94,9 @@ Measured with `scripts/ci/proof_load_check.php` under the production limit of 25
 | Revenue signals | `partner_clicks` in `/cron/kpi`, then the partner's own dashboard | Zero until a program is switched on (docs/PARTNERS.md); no revenue is assumed from clicks |
 | Title change (2026-11-07) | CTR for the 214 URLs in docs/research_20261107/title_fix_baseline.csv, 28 days before against 28 days after deploy | Read no earlier than 4 weeks after the deploy |
 | Snippet test | `scripts/gsc_snippet_test.py`, read on 2026-11-25 | Its pages were left untouched |
+
+## Bot flood of 2026-12-24 and 2026-12-25
+
+181 automated accounts were deleted on 2026-12-25 at 10:38 PM PST. None was confirmed and none had a trip or a review.
+Their 1,045 tracked events are marked `acq_content = 'selfcheck'`, the same mark our own checks carry, so `/cron/kpi`,
+`/cron/proof` and `scripts/kpi_snapshot.py` leave them out. Read on 2026-12-26: both days show 0 signups.

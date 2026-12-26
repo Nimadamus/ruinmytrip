@@ -15,7 +15,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="<?= e(url()) ?>"><svg class="v2-brand-plane" viewBox="0 0 64 40" width="44" height="28" aria-hidden="true" focusable="false"><path d="M3 35c12 3 30-2 45-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M61 3c-2-1.6-5-1.4-7.4.3L44.8 9.6 27 6.4l-4 2.8 13.7 6.6-7.4 5.4-6.2-1.3-2.8 2.1 7.3 3.1 3.5 6.9 2.8-2.1-.6-6.3 7.4-5.4 4.6 14.6 4-2.8-.3-18 8.6-6.6c2.3-1.8 3-4.7 2.1-6z" fill="currentColor"/></svg> Ruin<span>My</span>Trip</a>
+      <a class="brand" href="<?= e(url()) ?>"><svg class="v2-brand-plane" viewBox="0 0 64 40" width="44" height="28" aria-hidden="true" focusable="false"><path d="M3 35c12 3 30-2 45-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M61 3c-2-1.6-5-1.4-7.4.3L44.8 9.6 27 6.4l-4 2.8 13.7 6.6-7.4 5.4-6.2-1.3-2.8 2.1 7.3 3.1 3.5 6.9 2.8-2.1-.6-6.3 7.4-5.4 4.6 14.6 4-2.8-.3-18 8.6-6.6c2.3-1.8 3-4.7 2.1-6z" fill="currentColor"/></svg> <b>Ruin<span>My</span>Trip</b></a>
       <p class="muted">Hidden fees, tourist taxes, scams and traps, checked against official sources before you go.</p>
     </div>
     <div>
